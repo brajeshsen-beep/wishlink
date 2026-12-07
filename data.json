@@ -3,7 +3,272 @@
  "updated": "2026-12-07",
  "fx": {
   "USD": 93,
-  "EUR": 108
+  "EUR": 108,
+  "CHF": 109
  },
- "wishes": []
+ "wishes": [
+  {
+   "id": "xiaomi-sport-bottle",
+   "added": "2026-12-07T17:26:06+05:30",
+   "name": "Sport Water Bottle",
+   "brand": "Xiaomi",
+   "cat": "Everyday",
+   "sub": "Hydration",
+   "price": 2400,
+   "orig": "€21.95",
+   "india": "import",
+   "indiaNote": "Not on Xiaomi India's store yet. Buy from international retailers",
+   "desc": "A 1-litre Tritan bottle with a push-button flip lid that locks itself when you close it, a carry loop, and a removable strainer for tea leaves or fruit.",
+   "why": "A gym-bag bottle that won't leak in your bag, opens with one hand, and turns into an infuser when you're bored of plain water.",
+   "specs": [
+    [
+     "Capacity",
+     "1 L"
+    ],
+    [
+     "Body",
+     "BPA-free Tritan"
+    ],
+    [
+     "Temp range",
+     "−10 °C to 95 °C"
+    ],
+    [
+     "Extras",
+     "Auto-lock lid, tea strainer"
+    ]
+   ],
+   "links": [
+    {
+     "store": "Xiaomi Global",
+     "note": "Product page",
+     "url": "https://www.mi.com/global/product/xiaomi-sport-water-bottle/"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=xiaomi+sport+water+bottle+1l"
+    }
+   ],
+   "hero": "mibottle_hero",
+   "shots": [
+    [
+     "mibottle_orig",
+     2
+    ],
+    [
+     "mibottle_g0",
+     0
+    ],
+    [
+     "mibottle_g1",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mijia-massage-gun-mini-3",
+   "added": "2026-12-07T17:26:05+05:30",
+   "name": "Massage Gun Mini 3",
+   "brand": "Xiaomi Mijia",
+   "cat": "Everyday",
+   "sub": "Recovery",
+   "price": 5600,
+   "orig": "about $60, estimated",
+   "india": "import",
+   "indiaNote": "Just launched worldwide, not on Xiaomi India yet. Price estimated from the previous Mini",
+   "desc": "A pocket-size massage gun weighing 372 g. Its brushless motor delivers up to 12 kg of force, 6 mm into the muscle, with two modes of three speeds each, and a ring that glows white or orange to show how hard you're pressing.",
+   "why": "It sorts out desk-day stiffness and post-run calves in five minutes. It's small enough to live in a gym bag, and it remembers your last setting.",
+   "links": [
+    {
+     "store": "Xiaomi Global",
+     "note": "Product page",
+     "url": "https://www.mi.com/global/product/mijia-massage-gun-mini-3/"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=xiaomi+massage+gun+mini+3"
+    }
+   ],
+   "hero": "massagegun_hero",
+   "shots": [
+    [
+     "massagegun_orig",
+     2
+    ],
+    [
+     "massagegun_p1",
+     0
+    ],
+    [
+     "massagegun_p2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "evora-toy-v2",
+   "added": "2026-12-07T17:26:04+05:30",
+   "name": "Toy (v2)",
+   "brand": "Evora",
+   "cat": "Wear",
+   "sub": "Watch",
+   "price": 5500,
+   "orig": null,
+   "india": "in",
+   "stock": false,
+   "indiaNote": "Indian brand, sold direct. Sold out right now, so watch for a restock",
+   "desc": "A colour-blocked, distraction-free digital watch made for time offline: a yellow case with purple and red accents on a green woven band. Version 2 is slimmer, with swappable parts, quick-release band adapters and a new interface.",
+   "why": "It's the anti-smartwatch: no notifications, just time. It looks like a toy, and that's the point.",
+   "links": [
+    {
+     "store": "Evora",
+     "note": "Official · ₹5,500",
+     "url": "https://www.evoracompany.com/products/toy-v2"
+    }
+   ],
+   "hero": "toy_hero",
+   "shots": [
+    [
+     "toy_orig",
+     2
+    ],
+    [
+     "toy_p1",
+     0
+    ],
+    [
+     "toy_p2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mnmlst-phantom-2-grandmaster",
+   "added": "2026-12-07T17:26:03+05:30",
+   "name": "The Phantom 2.0 Grandmaster",
+   "brand": "MNMLST",
+   "cat": "Wear",
+   "sub": "Watch",
+   "price": 4999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Indian brand, in stock on mnmlst.in",
+   "desc": "A chess-inspired dress watch: a 40 mm squared brass case only 9 mm thin, a minimal black dial with slim indices and a date, a Miyota 2035 movement and a leather strap. It's MNMLST's first watch made in India.",
+   "why": "Clean enough for a suit and slim enough to slip under a cuff, and it's made in India.",
+   "links": [
+    {
+     "store": "MNMLST",
+     "note": "Official · ₹4,999",
+     "url": "https://www.mnmlst.in/products/the-phantom-2-0-grandmaster"
+    }
+   ],
+   "hero": "grandmaster_hero",
+   "shots": [
+    [
+     "grandmaster_orig",
+     2
+    ],
+    [
+     "grandmaster_p1",
+     0
+    ],
+    [
+     "grandmaster_p2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "berninox-316-ocean",
+   "added": "2026-12-07T17:26:02+05:30",
+   "name": "316 Toothbrush, Ocean",
+   "brand": "Berninox",
+   "cat": "Everyday",
+   "sub": "Personal care",
+   "price": 3600,
+   "orig": "CHF 32.90",
+   "india": "import",
+   "indiaNote": "Swiss brand. Ships from Berninox's online store",
+   "desc": "A Swiss-made toothbrush with a 316L surgical stainless-steel handle and replaceable heads. It's dishwasher-safe and can be steam-sterilised. Comes in medium, soft or super-soft.",
+   "why": "You buy the handle once and only replace the heads, so you never throw away plastic again. And it's the one object in the bathroom you use twice a day.",
+   "specs": [
+    [
+     "Handle",
+     "316L surgical steel"
+    ],
+    [
+     "Heads",
+     "Interchangeable"
+    ],
+    [
+     "Bristles",
+     "Medium · Soft · Super soft"
+    ],
+    [
+     "Made in",
+     "Switzerland"
+    ]
+   ],
+   "links": [
+    {
+     "store": "Berninox",
+     "note": "Official · CHF 32.90",
+     "url": "https://berninox.com/en/products/berninox-316-ocean"
+    }
+   ],
+   "hero": "berninox_hero",
+   "shots": [
+    [
+     "berninox_orig",
+     2
+    ],
+    [
+     "berninox_g1",
+     0
+    ],
+    [
+     "berninox_g2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "samurai-incense-holder",
+   "added": "2026-12-07T17:26:01+05:30",
+   "name": "Samurai Incense Holder",
+   "brand": "Amazon find",
+   "cat": "Home",
+   "sub": "Decor",
+   "price": 299,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "On Amazon.in at ₹299 (MRP ₹999), in stock",
+   "desc": "A resin samurai figurine that holds an incense stick like a sword, standing on a long oval tray that catches the ash.",
+   "why": "It turns a daily ritual into a bit of theatre, and the tray keeps the desk clean. At ₹299, it's the easiest want on the list.",
+   "links": [
+    {
+     "store": "Amazon.in",
+     "note": "₹299 · MRP ₹999",
+     "url": "https://www.amazon.in/dp/B0HDHPLYC2"
+    }
+   ],
+   "hero": "samurai_hero",
+   "shots": [
+    [
+     "samurai_orig",
+     2
+    ],
+    [
+     "samurai_p1",
+     0
+    ],
+    [
+     "samurai_p2",
+     0
+    ]
+   ]
+  }
+ ]
 }
