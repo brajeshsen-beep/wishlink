@@ -8,6 +8,306 @@
  },
  "wishes": [
   {
+   "id": "airpods-pro-3",
+   "added": "2026-12-07T17:52:08+05:30",
+   "name": "AirPods Pro 3",
+   "brand": "Apple",
+   "cat": "Tech",
+   "sub": "Audio",
+   "price": 27900,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Apple India store, free delivery",
+   "desc": "Apple's latest earbuds, with active noise cancellation, Transparency mode, and built-in heart-rate sensing for workouts.",
+   "why": "One pair for the commute, calls and runs, and they move between your Apple devices without re-pairing.",
+   "links": [
+    {
+     "store": "Apple India",
+     "note": "Official · ₹27,900",
+     "url": "https://www.apple.com/in/shop/buy-airpods/airpods-pro-3"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=airpods+pro+3"
+    }
+   ],
+   "hero": "airpods_hero",
+   "shots": [
+    [
+     "airpods_s1",
+     2
+    ],
+    [
+     "airpods_s2",
+     2
+    ],
+    [
+     "airpods_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "marshall-acton-iii-burgundy",
+   "added": "2026-12-07T17:52:07+05:30",
+   "name": "Acton III, Burgundy",
+   "brand": "Marshall",
+   "cat": "Tech",
+   "sub": "Audio",
+   "price": 20892,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "In stock at Mahajan Electronics, ₹20,892 against an MRP of ₹31,999",
+   "desc": "A home Bluetooth speaker in Marshall's classic amp styling, here in burgundy. It has stereo sound, Bluetooth 5.2, RCA and 3.5 mm inputs, and real knobs for volume, bass and treble.",
+   "why": "It sounds bigger than it looks and reads as furniture rather than a gadget. The burgundy is warmer than the usual black.",
+   "links": [
+    {
+     "store": "Mahajan Electronics",
+     "note": "₹20,892 · MRP ₹31,999",
+     "url": "https://mahajanelectronics.com/products/marshall-acton-iii-bluetooth-home-speaker-burgundy"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=marshall+acton+iii+burgundy"
+    }
+   ],
+   "hero": "acton_hero",
+   "shots": [
+    [
+     "acton_s1",
+     2
+    ],
+    [
+     "acton_s2",
+     0
+    ],
+    [
+     "acton_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nike-pegasus-42-gore-tex",
+   "added": "2026-12-07T17:52:06+05:30",
+   "name": "Pegasus 42 GORE-TEX",
+   "brand": "Nike",
+   "cat": "Wear",
+   "sub": "Running",
+   "price": 15995,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Nike India, sold by Nykaa Fashion. Sizes UK 6 to 11",
+   "desc": "Nike's everyday road-running shoe, winterised: a full-length Air Zoom unit and ReactX foam underfoot, and a waterproof GORE-TEX upper with reflective details. In light smoke grey and smoky blue.",
+   "why": "Monsoon runs without soggy socks. It's the reliable Pegasus ride, built to keep going when it pours.",
+   "links": [
+    {
+     "store": "Nike India",
+     "note": "Official · ₹15,995",
+     "url": "https://www.nike.in/nike-pegasus-42-gore-tex-men-s-waterproof-road-running-shoes/p/29403028"
+    }
+   ],
+   "hero": "pegasus_hero",
+   "shots": [
+    [
+     "pegasus_s1",
+     2
+    ],
+    [
+     "pegasus_s2",
+     0
+    ],
+    [
+     "pegasus_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "nike-air-max-excee",
+   "added": "2026-12-07T17:52:05+05:30",
+   "name": "Air Max Excee",
+   "brand": "Nike",
+   "cat": "Wear",
+   "sub": "Sneakers",
+   "price": 8695,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Nike India, sold by Nykaa Fashion. Sizes UK 5.5 to 12",
+   "desc": "An everyday sneaker inspired by the Air Max 90, with stretched-out lines, exaggerated proportions and a visible Air unit in the heel. In light pumice with chrome-yellow accents.",
+   "why": "You get the Air Max 90 look for everyday wear, in a grey-and-yellow colourway that goes with jeans.",
+   "links": [
+    {
+     "store": "Nike India",
+     "note": "Official · ₹8,695",
+     "url": "https://www.nike.in/nike-air-max-excee-men-s-shoes/p/29404255"
+    }
+   ],
+   "hero": "excee_hero",
+   "shots": [
+    [
+     "excee_s1",
+     2
+    ],
+    [
+     "excee_s2",
+     0
+    ],
+    [
+     "excee_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "plaud-notepin-s",
+   "added": "2026-12-07T17:52:04+05:30",
+   "name": "NotePin S",
+   "brand": "Plaud",
+   "cat": "Tech",
+   "sub": "Gadgets",
+   "price": 19990,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Plaud India store, in black, silver and purple",
+   "desc": "A 17.4 g wearable AI voice recorder. Press the button to record a meeting or call, and Plaud's app transcribes it in 112 languages and summarises it, with speaker labels and ready-made templates.",
+   "why": "It's made for back-to-back meetings: clip it on, press once, and get notes you'd never have had time to write.",
+   "links": [
+    {
+     "store": "Plaud India",
+     "note": "Official · ₹19,990",
+     "url": "https://in.plaud.ai/products/plaud-notepin-s"
+    }
+   ],
+   "hero": "notepin_hero",
+   "shots": [
+    [
+     "notepin_s1",
+     2
+    ],
+    [
+     "notepin_s2",
+     0
+    ],
+    [
+     "notepin_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fujifilm-x-t50",
+   "added": "2026-12-07T17:52:03+05:30",
+   "name": "X-T50 with 15–45mm",
+   "brand": "Fujifilm",
+   "cat": "Tech",
+   "sub": "Camera",
+   "price": 144999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Amazon.in at ₹1,44,999 (MRP ₹1,60,999), only 2 left",
+   "desc": "A compact, retro-styled mirrorless camera with a 40 MP APS-C X-Trans 5 sensor, in-body stabilisation, a dedicated film-simulation dial and 6.2K video. This is the silver body with the XC 15–45mm kit lens.",
+   "why": "You get Fujifilm colour straight out of the camera, in a body small enough to take everywhere, and the film-simulation dial makes shooting feel like play.",
+   "links": [
+    {
+     "store": "Amazon.in",
+     "note": "₹1,44,999 · MRP ₹1,60,999",
+     "url": "https://www.amazon.in/dp/B0DFGZH3V8"
+    },
+    {
+     "store": "Fujifilm X India",
+     "note": "Official store",
+     "url": "https://fujifilmxindia.com/collections/x-series"
+    }
+   ],
+   "hero": "xt50_hero",
+   "shots": [
+    [
+     "xt50_s1",
+     2
+    ],
+    [
+     "xt50_s2",
+     2
+    ],
+    [
+     "xt50_s3",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "magnetic-double-sided-wall-clock",
+   "added": "2026-12-07T17:52:02+05:30",
+   "name": "Double-Sided Wall Clock",
+   "brand": "NobleHarbor",
+   "cat": "Home",
+   "sub": "Decor",
+   "price": 13561,
+   "orig": null,
+   "india": "import",
+   "indiaNote": "Imported via desertcart, which handles customs and delivery to India",
+   "desc": "A railway-station-style wall clock in bright orange-red. It has two faces, so you can read the time from either side, a quiet quartz movement, and magnetic faces that come off for adjusting.",
+   "why": "It's a platform clock for the hallway: a talking point that tells the time from both rooms.",
+   "links": [
+    {
+     "store": "desertcart India",
+     "note": "₹13,561 · customs handled",
+     "url": "https://www.desertcart.in/products/917199574-magnetic-double-sided-wall-clock-for-hallways-kitchens-and-office"
+    }
+   ],
+   "hero": "clock_hero",
+   "shots": [
+    [
+     "clock_s1",
+     2
+    ],
+    [
+     "clock_hero",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "nuphy-air75-v3-raycast",
+   "added": "2026-12-07T17:52:01+05:30",
+   "name": "Air75 V3, Raycast Edition",
+   "brand": "NuPhy",
+   "cat": "Tech",
+   "sub": "Workspace",
+   "price": 13900,
+   "orig": "$149.95",
+   "india": "import",
+   "stock": false,
+   "indiaNote": "Ships from NuPhy's global store. Sold out right now",
+   "desc": "A low-profile wireless mechanical keyboard made with Raycast: Nebula Dark with Blush nano switches and Raycast icons on the keys. You use NuPhyIO to map your Raycast shortcuts, and it comes with a month of Raycast Pro.",
+   "why": "Your Mac shortcuts become one key each. It's slim enough to carry, and nicer to type on than a laptop keyboard.",
+   "links": [
+    {
+     "store": "NuPhy",
+     "note": "Official · $149.95",
+     "url": "https://nuphy.com/products/nuphy-air75-v3-raycast-edition"
+    }
+   ],
+   "hero": "air75_hero",
+   "shots": [
+    [
+     "air75_s1",
+     2
+    ],
+    [
+     "air75_s2",
+     0
+    ],
+    [
+     "air75_s3",
+     2
+    ]
+   ]
+  },
+  {
    "id": "xiaomi-sport-bottle",
    "added": "2026-12-07T17:26:06+05:30",
    "name": "Sport Water Bottle",
