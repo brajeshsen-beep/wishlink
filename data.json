@@ -1,6 +1,6 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-07",
+ "updated": "2026-12-07T18:48:02+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
@@ -789,6 +789,80 @@
     ],
     [
      "pen_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dailyobjects-commute-messenger-large-mustard",
+   "added": "2026-12-07T18:48:02+05:30",
+   "owned": true,
+   "name": "Commute Messenger Bag, Large, All Mustard",
+   "brand": "DailyObjects",
+   "cat": "Everyday",
+   "sub": "Bags",
+   "price": 3499,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "DailyObjects, free delivery, 30-day returns",
+   "desc": "A 17-litre cotton-canvas work bag with leather handles. It has a padded sleeve for a laptop up to 14.5 in (or a 16 in MacBook), organiser pockets inside, a hidden back pocket and a luggage sleeve.",
+   "why": "It carries a full workday and looks good doing it. The mustard canvas stands out among the black laptop bags.",
+   "links": [
+    {
+     "store": "DailyObjects",
+     "note": "Official · ₹3,499",
+     "url": "https://www.dailyobjects.com/all-mustard-commute-messenger-large/dp?f=pid~ALL-MSTRD-CMUTE-MSG-LARGE"
+    }
+   ],
+   "hero": "commute_hero",
+   "shots": [
+    [
+     "commute_s1",
+     2
+    ],
+    [
+     "commute_s2",
+     2
+    ],
+    [
+     "commute_s3",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "dailyobjects-turf-desk-mat-black",
+   "added": "2026-12-07T18:48:01+05:30",
+   "owned": true,
+   "name": "Turf Vegan Leather Desk Mat, Black",
+   "brand": "DailyObjects",
+   "cat": "Home",
+   "sub": "Workspace",
+   "price": 999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "DailyObjects, made in India",
+   "desc": "An 85 × 45 cm desk mat in water-resistant vegan leather. It's reversible and wide enough for a laptop, keyboard and mouse together.",
+   "why": "One clean surface makes the whole desk look put together, and it keeps the desk and your things free of scratches.",
+   "links": [
+    {
+     "store": "DailyObjects",
+     "note": "Official · ₹999",
+     "url": "https://www.dailyobjects.com/turf-vegan-leather-desk-mat-black/dp?f=pid~TURF-LETHER-DESK-MAT-BLK"
+    }
+   ],
+   "hero": "turfmat_hero",
+   "shots": [
+    [
+     "turfmat_s1",
+     0
+    ],
+    [
+     "turfmat_s2",
+     0
+    ],
+    [
+     "turfmat_s3",
      0
     ]
    ]
