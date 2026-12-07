@@ -35,7 +35,7 @@ button:active,.tile:active,.row:active,.cat-inner:active{transform:scale(.985)}
 .logo small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:17px;letter-spacing:0;color:var(--muted)}
 .lft{display:flex;align-items:center;gap:10px;min-width:0}
 .back{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 8px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;animation:pop .45s var(--spring)}
-.back[hidden]{display:none}
+.back,.back[hidden]{display:none!important}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .hamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .45s var(--ease)}
 .hamt.on{opacity:1;transform:none}
@@ -346,7 +346,6 @@ const BRK = [[0,5000,'Under ₹5k'],[5000,20000,'₹5k – 20k'],[20000,50000,'�
 const store = (() => { try { localStorage.setItem('__wl','1'); localStorage.removeItem('__wl'); return localStorage; } catch(e) { return null; } })();
 const isOwned = w => !!w.owned;
 const S = { view:'categories', cat:'All', sort:'random', brk:new Set(), india:false };
-try { const v = store?.getItem('wishlink.view2'); if (['categories','products','own'].includes(v)) S.view = v; } catch(e) {}
 
 const ALL = WL.wishes.slice().sort((a,b) => new Date(b.added) - new Date(a.added));
 const newest = new Date(ALL[0]?.added || 0).getTime();
