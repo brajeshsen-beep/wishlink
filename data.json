@@ -755,6 +755,43 @@
      2
     ]
    ]
+  },
+  {
+   "id": "mi-high-capacity-ink-pen",
+   "added": "2026-12-07T18:32:00+05:30",
+   "owned": true,
+   "name": "High-capacity Ink Pen, 10-pack",
+   "brand": "Xiaomi",
+   "cat": "Everyday",
+   "sub": "Stationery",
+   "price": 900,
+   "orig": "under $1 a pen, estimated",
+   "india": "import",
+   "indiaNote": "Not on Xiaomi India's store. Price estimated from Xiaomi's 'under $1 per pen'",
+   "desc": "A 10-pack of black 0.5 mm gel pens. Each one holds about four times the ink of a normal gel pen, good for roughly 1,600 m of line, with quick-drying Japanese MiKuni ink and a spring-sealed tip that doesn't leak.",
+   "why": "One box lasts a year of notes and signatures, and they write as smoothly as pens that cost five times as much.",
+   "links": [
+    {
+     "store": "Xiaomi Global",
+     "note": "Product page",
+     "url": "https://www.mi.com/global/product/mi-high-capacity-lnk-pen/"
+    }
+   ],
+   "hero": "pen_hero",
+   "shots": [
+    [
+     "pen_s1",
+     2
+    ],
+    [
+     "pen_s2",
+     0
+    ],
+    [
+     "pen_s3",
+     0
+    ]
+   ]
   }
  ]
 }
