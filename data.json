@@ -569,6 +569,192 @@
      0
     ]
    ]
+  },
+  {
+   "id": "sony-gtk-pg10",
+   "added": "2026-12-07T18:06:05+05:30",
+   "owned": true,
+   "name": "GTK-PG10 Party Speaker",
+   "brand": "Sony",
+   "cat": "Tech",
+   "sub": "Audio",
+   "price": 20890,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Flipkart at ₹20,890 (MRP ₹21,990)",
+   "desc": "An outdoor party speaker with a built-in battery, a top panel that doubles as a drinks tray, Bluetooth, and a mic and guitar input for karaoke.",
+   "why": "It turns a terrace into a party, and the cup-holder top is a genuinely clever detail.",
+   "links": [
+    {
+     "store": "Flipkart",
+     "note": "₹20,890 · MRP ₹21,990",
+     "url": "https://www.flipkart.com/sony-gtk-pg10-built-in-battery-bluetooth-party-speaker/p/itm8b951d6036a8a"
+    }
+   ],
+   "hero": "sonypg10_hero",
+   "shots": [
+    [
+     "sonypg10_s1",
+     2
+    ],
+    [
+     "sonypg10_s2",
+     2
+    ],
+    [
+     "sonypg10_s3",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "xiaomi-air-purifier-4-lite",
+   "added": "2026-12-07T18:06:04+05:30",
+   "owned": true,
+   "name": "Smart Air Purifier 4 Lite",
+   "brand": "Xiaomi",
+   "cat": "Home",
+   "sub": "Appliances",
+   "price": 10990,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Croma at ₹10,990 (MRP ₹14,999)",
+   "desc": "A smart air purifier with a three-layer HEPA filter for rooms up to about 462 sq ft. It has a quiet sleep mode and works with Alexa and Google Home, plus a remote.",
+   "why": "Cleaner air at home, and it's quiet enough to leave on all night.",
+   "links": [
+    {
+     "store": "Croma",
+     "note": "₹10,990 · MRP ₹14,999",
+     "url": "https://www.croma.com/xiaomi-4-lite-smart-air-purifier-with-remote-control-alexa-google-home-enabled-white-/p/303011"
+    }
+   ],
+   "hero": "purifier_hero",
+   "shots": [
+    [
+     "purifier_s1",
+     2
+    ],
+    [
+     "purifier_s2",
+     0
+    ],
+    [
+     "purifier_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mijia-kettle-3-pro",
+   "added": "2026-12-07T18:06:03+05:30",
+   "owned": true,
+   "name": "Mijia Kettle 3 Pro",
+   "brand": "Xiaomi",
+   "cat": "Home",
+   "sub": "Kitchen",
+   "price": 8999,
+   "orig": null,
+   "india": "import",
+   "indiaNote": "Imported via furper.com at ₹8,999",
+   "desc": "A 2-litre smart kettle with a 316L stainless-steel inner pot, a temperature display in the base, and settings that hold the water at the temperature you choose, for tea, coffee or baby formula.",
+   "why": "Water at exactly the right temperature, all day, and the base display looks good on the counter.",
+   "links": [
+    {
+     "store": "furper",
+     "note": "₹8,999",
+     "url": "https://furper.com/products/xiaomi-mijia-constant-temperature-electric-kettle-3pro-smart-electric-water-kettle-constant-temperature-mjjysh03ym"
+    }
+   ],
+   "hero": "kettle_hero",
+   "shots": [
+    [
+     "kettle_s1",
+     2
+    ],
+    [
+     "kettle_s2",
+     0
+    ],
+    [
+     "kettle_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ipad-10th-gen-silver",
+   "added": "2026-12-07T18:06:02+05:30",
+   "owned": true,
+   "name": "iPad (10th generation), Silver",
+   "brand": "Apple",
+   "cat": "Tech",
+   "sub": "Tablet",
+   "price": 34900,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Last sold by Apple India at ₹34,900 (64 GB, Wi-Fi). Replaced by the iPad (A16) in 2025",
+   "desc": "A 10.9-inch iPad with a Liquid Retina display, the A14 Bionic chip, USB-C, and a front camera on the landscape edge for video calls.",
+   "why": "It's the do-everything screen for reading, video calls and the occasional sketch.",
+   "links": [
+    {
+     "store": "Apple India",
+     "note": "Compare with the current iPad",
+     "url": "https://www.apple.com/in/ipad/compare/?modelList=ipad-10th-gen,ipad-11th-a16"
+    }
+   ],
+   "hero": "ipad10_hero",
+   "shots": [
+    [
+     "ipad10_s1",
+     2
+    ],
+    [
+     "ipad10_s2",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "ipod-touch-7th-gen-pink",
+   "added": "2026-12-07T18:06:01+05:30",
+   "owned": true,
+   "name": "iPod touch (7th gen), 256 GB, Pink",
+   "brand": "Apple",
+   "cat": "Tech",
+   "sub": "Music",
+   "price": 38900,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Discontinued in 2022. It launched in India at ₹38,900 for 256 GB",
+   "desc": "The last iPod: a 4-inch Retina display, the A10 Fusion chip, 256 GB for an offline music library, and a headphone jack.",
+   "why": "It's a piece of Apple history: a dedicated music player that never buzzes with a notification.",
+   "links": [
+    {
+     "store": "desertcart",
+     "note": "Refurbished listing",
+     "url": "https://www.desertcart.com.sa/products/901111294"
+    },
+    {
+     "store": "Apple Support",
+     "note": "Tech specs",
+     "url": "https://support.apple.com/en-in/111961"
+    }
+   ],
+   "hero": "ipod_hero",
+   "shots": [
+    [
+     "ipod_pink",
+     2
+    ],
+    [
+     "ipod_s1",
+     0
+    ],
+    [
+     "ipod_s3",
+     2
+    ]
+   ]
   }
  ]
 }

@@ -154,7 +154,7 @@ main{padding:16px clamp(10px,2vw,28px) 40px;min-height:60vh}
 .tm .p small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--muted);font-size:14px;margin-left:4px}
 .av{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;border-radius:99px;font-size:11.5px;font-weight:620;background:rgba(255,255,255,.8);white-space:nowrap}
 .av::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.av.in{color:var(--ok)} .av.import{color:var(--warn)} .av.out{color:var(--muted)}
+.av.in{color:var(--ok)} .av.import{color:var(--warn)} .av.out{color:var(--muted)} .av.mine{color:var(--ink)}
 .av.dot{padding:0;width:20px;height:20px;justify-content:center}
 .av.dot::before{width:8px;height:8px}
 
@@ -201,7 +201,7 @@ footer{padding:70px clamp(16px,3vw,36px) 70px;overflow:hidden}
 .info{overflow-y:auto;padding:28px clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
 .info-top{display:flex;justify-content:space-between;align-items:center}
 .x{width:46px;height:46px;border-radius:50%;background:var(--stage);display:grid;place-items:center}
-.info h3{font-size:clamp(34px,3.8vw,58px);font-weight:720;letter-spacing:-.055em;line-height:.92}
+.info h3{font-size:clamp(34px,3.8vw,58px);font-weight:720;letter-spacing:-.055em;line-height:.92;overflow-wrap:anywhere}
 .info .pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .info .pr b{font-size:clamp(32px,3vw,42px);font-weight:680;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .info .pr span{color:var(--muted);font-size:13.5px}
@@ -219,8 +219,6 @@ footer{padding:70px clamp(16px,3vw,36px) 70px;overflow:hidden}
 .buy a .st{font-weight:620;letter-spacing:-.01em}
 .buy a .nt{font-size:12.5px;color:var(--muted);display:block;margin-top:1px}
 .buy a svg{width:18px;height:18px}
-.own{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;border:1px dashed rgba(17,17,16,.22);font-size:14.5px}
-.own .sw{width:auto;padding:4px 0}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 .nav2 button{flex:1;min-width:0;padding:14px;border-radius:16px;background:var(--bg);text-align:left;font-size:13px;color:var(--muted)}
 .nav2 button:last-child{text-align:right}
@@ -267,7 +265,7 @@ footer{padding:70px clamp(16px,3vw,36px) 70px;overflow:hidden}
   .row .th{width:52px;height:52px;border-radius:12px}
   .row .pr{font-size:15px}
   footer{padding-bottom:60px}
-  .sheet{inset:4svh 0 0 0;border-radius:26px 26px 0 0;grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto;transform:translateY(100%);opacity:1;transition:transform .55s var(--ease)}
+  .sheet{inset:4svh 0 0 0;border-radius:26px 26px 0 0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;overflow-y:auto;transform:translateY(100%);opacity:1;transition:transform .55s var(--ease)}
   .sheet.on{transform:translateY(var(--drag,0px))}
   .gal{height:min(56svh,520px);flex:none}
   .info{overflow:visible;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
@@ -341,7 +339,7 @@ const CAT_COL = {Tech:'#151514', Home:'#E5481E', Wear:'#26473A', Everyday:'#2F4B
 const EXTRA = ['#8C6A43','#7A4FD0','#0E8A8A','#B23A6F'];
 const catColor = c => CAT_COL[c] || (CAT_COL[c] = EXTRA[Object.keys(CAT_COL).length % EXTRA.length]);
 const AV = {in:['in','Available in India'], import:['import','Import']};
-const avOf = w => w.stock === false ? ['out', 'Sold out'] : AV[w.india] || AV.import;
+const avOf = w => w.owned ? ['mine', 'Owned ✓'] : w.stock === false ? ['out', 'Sold out'] : AV[w.india] || AV.import;
 const BRK = [[0,5000,'Under ₹5k'],[5000,20000,'₹5k – 20k'],[20000,50000,'₹20k – 50k'],[50000,Infinity,'Over ₹50k']];
 
 /* ---------- state ---------- */
@@ -572,11 +570,11 @@ function openSheet(id, srcEl) {
       <div class="info-top"><span class="mono" style="color:var(--muted)">${esc(w.cat)} — ${esc(w.sub||'')} · ${pad(i+1)}/${pad(list.length)}</span>
         <button class="x" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
       <div><div class="mono" style="color:var(--ink2);margin-bottom:10px">${esc(w.brand)}</div><h3>${esc(w.name)}</h3></div>
-      <div class="pr"><b>${inr(w.price)}</b><span>${w.orig ? `≈ converted from ${esc(w.orig)}, before shipping &amp; duty` : 'Indian retail price'}</span></div>
+      <div class="pr"><b>${inr(w.price)}</b><span>${w.orig ? `≈ converted from ${esc(w.orig)}, before shipping &amp; duty` : w.owned ? 'Indian price' : 'Indian retail price'}</span></div>
       <div class="avbox"><span class="av ${ac}">${esc(al)}</span><span>${esc(w.indiaNote||'')}</span></div>
       <p class="desc">${esc(w.desc)}</p>
       <div class="why"><h6>Why own one</h6><p>${esc(w.why)}</p></div>
-      <div class="buy"><h6>Where to buy</h6>${w.links.map((L,j) => `<a href="${esc(L.url)}" target="_blank" rel="noopener"><span class="k">${pad(j+1)}</span><span><span class="st">${esc(L.store)}</span><span class="nt">${esc(L.note||'')}</span></span>${ARROW}</a>`).join('')}</div>
+      <div class="buy"><h6>${w.owned ? 'Links' : 'Where to buy'}</h6>${w.links.map((L,j) => `<a href="${esc(L.url)}" target="_blank" rel="noopener"><span class="k">${pad(j+1)}</span><span><span class="st">${esc(L.store)}</span><span class="nt">${esc(L.note||'')}</span></span>${ARROW}</a>`).join('')}</div>
       ${list.length > 1 ? `<div class="nav2"><button data-goto="${prev.id}">← Previous<b>${esc(prev.name)}</b></button><button data-goto="${next.id}">Next →<b>${esc(next.name)}</b></button></div>` : ''}
     </div>`;
   const wasOpen = sheet.classList.contains('on');
