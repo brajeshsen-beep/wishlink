@@ -1,12 +1,94 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-07T18:48:02+05:30",
+ "updated": "2026-12-08T11:35:00+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "fossil-carraway-automatic-me3272",
+   "added": "2026-12-08T11:17:02+05:30",
+   "name": "Carraway Automatic ME3272",
+   "brand": "Fossil",
+   "cat": "Wear",
+   "sub": "Watch",
+   "price": 19995,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Sold by Just In Time at ₹19,995",
+   "desc": "A rectangular automatic dress watch: a steel case with a cream dial, Roman numerals and a skeleton window that shows the movement turning, on a brown croco-embossed leather strap. The back is open too.",
+   "why": "A tank-style watch that feels vintage and needs no battery. You can watch the gears work, and it's a different shape from every round watch on the list.",
+   "links": [
+    {
+     "store": "Just In Time",
+     "note": "₹19,995",
+     "url": "https://justintime.in/products/fossil-carraway-men-automatic-silver-dial-leather-watch-me3272"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=fossil+carraway+me3272"
+    }
+   ],
+   "hero": "fossil_hero",
+   "shots": [
+    [
+     "fossil_s1",
+     2
+    ],
+    [
+     "fossil_s2",
+     0
+    ],
+    [
+     "fossil_s3",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "nothing-ear-note",
+   "added": "2026-12-08T11:17:01+05:30",
+   "name": "Ear (note)",
+   "brand": "Nothing",
+   "cat": "Tech",
+   "sub": "Audio",
+   "price": 11999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Launches today, 8 Dec. Price and India date not announced yet, so ₹11,999 is an estimate",
+   "desc": "Nothing's first AI device: earbuds that record calls and online meetings, and a metal case with its own mics, a Talk button and a Record button that captures in-person meetings while sitting on the table. The Essential app turns recordings into transcripts, summaries and next steps.",
+   "why": "A notetaker you already carry. It doubles as your everyday earbuds, so there's no separate recorder pin to remember.",
+   "links": [
+    {
+     "store": "Nothing",
+     "note": "Official site",
+     "url": "https://nothing.tech"
+    },
+    {
+     "store": "Flipkart",
+     "note": "Search listings",
+     "url": "https://www.flipkart.com/search?q=nothing+ear+note"
+    }
+   ],
+   "hero": "earnote_hero",
+   "shots": [
+    [
+     "earnote_s1",
+     0
+    ],
+    [
+     "earnote_s2",
+     0
+    ],
+    [
+     "earnote_s3",
+     0
+    ]
+   ]
+  },
   {
    "id": "airpods-pro-3",
    "added": "2026-12-07T17:52:08+05:30",
@@ -566,6 +648,85 @@
     ],
     [
      "samurai_p2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "morphy-richards-ofr-13f",
+   "added": "2026-12-08T11:18:03+05:30",
+   "owned": true,
+   "name": "OFR 13F Oil Filled Radiator",
+   "brand": "Morphy Richards",
+   "cat": "Home",
+   "sub": "Heating",
+   "price": 10492,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Widely sold in India. MRP ₹22,599",
+   "desc": "A 13-fin oil-filled room heater with 2,500 W of radiator heat plus a 400 W fan, an adjustable thermostat, a tip-over switch and castor wheels.",
+   "why": "Silent, even warmth for a whole room through winter, without drying the air like a fan heater.",
+   "links": [
+    {
+     "store": "Amazon.in",
+     "note": "Product page",
+     "url": "https://www.amazon.in/dp/B00P8O4T3M"
+    },
+    {
+     "store": "Croma",
+     "note": "Product page",
+     "url": "https://www.croma.com/morphy-richards-2900w-oil-filled-radiator-room-heater-with-13-fins-adjustable-thermostat/p/311823"
+    }
+   ],
+   "hero": "heater_hero",
+   "shots": [
+    [
+     "heater_s1",
+     2
+    ],
+    [
+     "heater_s2",
+     0
+    ],
+    [
+     "heater_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "domyos-20kg-dumbbell-set",
+   "added": "2026-12-08T11:18:02+05:30",
+   "owned": true,
+   "name": "20 kg Cast Iron Dumbbell Set",
+   "brand": "Domyos",
+   "cat": "Everyday",
+   "sub": "Fitness",
+   "price": 5999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Decathlon India, ₹5,999 (MRP ₹8,999)",
+   "desc": "Decathlon's home weight-training kit: two threaded bars, partly recycled cast-iron plates adding up to 20 kg, and star-nut collars, all in a carry case.",
+   "why": "A whole home gym that fits under the bed. Change the plates and it goes from curls to presses.",
+   "links": [
+    {
+     "store": "Decathlon",
+     "note": "₹5,999 · MRP ₹8,999",
+     "url": "https://www.decathlon.in/p/8018574/weight-training-20-kg-partly-recycled-cast-iron-dumbbells-set"
+    }
+   ],
+   "hero": "dumbbell_hero",
+   "shots": [
+    [
+     "dumbbell_s1",
+     2
+    ],
+    [
+     "dumbbell_s2",
+     2
+    ],
+    [
+     "dumbbell_s3",
      0
     ]
    ]
