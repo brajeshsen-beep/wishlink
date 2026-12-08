@@ -12,6 +12,10 @@ data = json.loads((ROOT / "data.json").read_text())
 keys = set()
 for w in data["wishes"]:
     keys.add(w["hero"]); keys.update(g[0] for g in (w.get("shots") or w["gallery"]))
+for x in data.get("experiences", []):
+    keys.update(x["photos"])
+for m in data.get("memories", []):
+    keys.add(m["img"])
 missing = [k for k in keys if not (ROOT / "img" / f"{k}.webp").exists()]
 if missing: sys.exit(f"missing images: {missing}")
 
@@ -27,6 +31,9 @@ fonts = "".join([
     face("Inter Tight", "inter-tight-latin-wght-normal.woff2", "100 900"),
     face("Inter Tight", "inter-tight-latin-ext-wght-normal-rupee.woff2", "100 900", rng="U+20B9"),
     face("Instrument Serif", "instrument-serif-latin-400-italic.woff2", "400", "italic"),
+    face("Instrument Serif", "instrument-serif-latin-400-normal.woff2", "400"),
+    face("Caveat", "caveat-latin-500-normal.woff2", "400 500"),
+    face("Caveat", "caveat-latin-700-normal.woff2", "600 700"),
     face("Geist Mono", "geist-mono-latin-400-normal.woff2", "400"),
     face("Geist Mono", "geist-mono-latin-500-normal.woff2", "500 700"),
     face("Geist Mono", "geist-mono-latin-ext-400-normal-rupee.woff2", "400", rng="U+20B9"),
@@ -37,4 +44,5 @@ html = html.replace("/*__FONTS__*/", fonts)
 html = html.replace("/*__DATA__*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 html = html.replace("/*__IMG__*/", json.dumps(img))
 out.write_text(html)
-print(f"{out.name}: {out.stat().st_size/1e3:.0f} KB · {len(data['wishes'])} wishes · ₹{sum(w['price'] for w in data['wishes']):,}")
+xs = data.get("experiences", [])
+print(f"{out.name}: {out.stat().st_size/1e3:.0f} KB · {len(data['wishes'])} wishes · ₹{sum(w['price'] for w in data['wishes']):,} · {len(xs)} experiences ({sum(1 for x in xs if x.get('done'))} done)")

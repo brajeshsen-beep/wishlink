@@ -1074,5 +1074,406 @@
     ]
    ]
   }
+ ],
+ "experiences": [
+  {
+   "id": "sunrise-from-up-high",
+   "added": "2026-12-08T16:59:00+05:30",
+   "name": "Watch a sunrise from somewhere high",
+   "where": "a hilltop, a rooftop or a beach",
+   "type": "Outdoors",
+   "when": "any clear morning",
+   "photos": [
+    "x_sun_1",
+    "x_sun_2"
+   ],
+   "why": "Get there before dawn and watch the sky go through every colour."
+  },
+  {
+   "id": "sleep-under-the-stars",
+   "added": "2026-12-08T16:58:00+05:30",
+   "name": "Sleep under the stars",
+   "where": "far from city lights",
+   "type": "Outdoors",
+   "price": 8000,
+   "when": "new-moon nights, Oct – Mar",
+   "photos": [
+    "x_stars_1",
+    "x_stars_2"
+   ],
+   "why": "Camp out and see the Milky Way with my own eyes."
+  },
+  {
+   "id": "swim-in-wild-water",
+   "added": "2026-12-08T16:57:00+05:30",
+   "name": "Swim in wild water",
+   "where": "a river, lake, waterfall pool or the sea",
+   "type": "Outdoors",
+   "when": "summer",
+   "photos": [
+    "x_swim_1",
+    "x_swim_2"
+   ],
+   "why": "It feels completely different from a swimming pool."
+  },
+  {
+   "id": "long-train-journey",
+   "added": "2026-12-08T16:56:00+05:30",
+   "name": "A long train journey, no agenda",
+   "where": "window seat, for hours",
+   "type": "Travel",
+   "price": 5000,
+   "when": "any time",
+   "photos": [
+    "x_train_1",
+    "x_train_2"
+   ],
+   "why": "Sit by the window and watch the landscape change for hours."
+  },
+  {
+   "id": "get-lost-in-a-new-city",
+   "added": "2026-12-08T16:55:00+05:30",
+   "name": "Get lost in a new city",
+   "where": "on foot, map in pocket",
+   "type": "Travel",
+   "when": "any time",
+   "photos": [
+    "x_city_1",
+    "x_city_2"
+   ],
+   "why": "Leave the map in my pocket and follow whichever lanes look interesting."
+  },
+  {
+   "id": "cook-with-a-grandmother",
+   "added": "2026-12-08T16:54:00+05:30",
+   "name": "Cook with someone's grandmother",
+   "where": "one dish, learnt by hand",
+   "type": "People",
+   "photos": [
+    "x_cook_1",
+    "x_cook_2"
+   ],
+   "why": "Come away with the recipe and the stories that go with it."
+  },
+  {
+   "id": "volunteer-somewhere-new",
+   "added": "2026-12-08T16:53:00+05:30",
+   "name": "Volunteer somewhere new",
+   "where": "a shelter, an animal rescue, a community kitchen",
+   "type": "People",
+   "photos": [
+    "x_vol_1",
+    "x_vol_2"
+   ],
+   "why": "Somewhere that has nothing to do with my life. It changes how you see things."
+  },
+  {
+   "id": "handwritten-letter",
+   "added": "2026-12-08T16:52:00+05:30",
+   "name": "Write a handwritten letter",
+   "where": "to someone who shaped me",
+   "type": "People",
+   "when": "soon",
+   "photos": [
+    "x_letter_1",
+    "x_letter_2"
+   ],
+   "why": "Tell them exactly what they did for me, while they're still around to read it."
+  },
+  {
+   "id": "climb-a-mountain",
+   "added": "2026-12-08T16:51:00+05:30",
+   "name": "Climb a mountain",
+   "where": "even a small one",
+   "type": "Adventure",
+   "price": 12000,
+   "when": "Oct – Jun",
+   "photos": [
+    "x_climb_1",
+    "x_climb_2"
+   ],
+   "why": "Earning the view on my own legs makes it feel different."
+  },
+  {
+   "id": "learn-pottery",
+   "added": "2026-12-08T16:50:00+05:30",
+   "name": "Learn pottery",
+   "where": "hands in clay, on a wheel",
+   "type": "Make",
+   "price": 2500,
+   "when": "any weekend",
+   "photos": [
+    "x_pot_1",
+    "x_pot_2"
+   ],
+   "why": "Make something wonky with my own hands, then use it every day."
+  },
+  {
+   "id": "see-snowfall",
+   "added": "2026-12-08T16:49:00+05:30",
+   "name": "See a snowfall",
+   "where": "watch it come down",
+   "type": "Travel",
+   "price": 35000,
+   "when": "Dec – Feb",
+   "photos": [
+    "x_snow_1",
+    "x_snow_2"
+   ],
+   "why": "Stand still while the whole world goes quiet and white."
+  },
+  {
+   "id": "travel-solo",
+   "added": "2026-12-08T16:48:00+05:30",
+   "name": "Travel solo",
+   "where": "even for a weekend",
+   "type": "Travel",
+   "price": 15000,
+   "when": "any weekend",
+   "photos": [
+    "x_solo_1",
+    "x_solo_2"
+   ],
+   "why": "Every decision is mine, and I find out who I am without anyone else around."
+  },
+  {
+   "id": "plant-a-tree",
+   "added": "2026-12-08T16:47:00+05:30",
+   "name": "Plant a tree",
+   "where": "and watch it grow",
+   "type": "Outdoors",
+   "price": 500,
+   "when": "monsoon",
+   "photos": [
+    "x_tree_1",
+    "x_tree_2"
+   ],
+   "why": "A tree is ideal, since it will outlive me."
+  },
+  {
+   "id": "watch-live-cricket",
+   "added": "2026-12-08T16:46:00+05:30",
+   "name": "Watch a live cricket match",
+   "where": "from the stands",
+   "type": "Sport",
+   "price": 3000,
+   "when": "IPL season, Mar – May",
+   "photos": [
+    "x_cricket_1",
+    "x_cricket_2"
+   ],
+   "why": "Fifty thousand people holding their breath on the same ball."
+  },
+  {
+   "id": "walk-in-the-rain",
+   "added": "2026-12-08T16:45:00+05:30",
+   "name": "Walk in the rain on purpose",
+   "where": "no umbrella, no rush",
+   "type": "Calm",
+   "when": "monsoon, Jul – Sep",
+   "photos": [
+    "x_rain_1",
+    "x_rain_2"
+   ],
+   "why": "Skip the umbrella and don't rush."
+  },
+  {
+   "id": "helicopter-ride",
+   "added": "2026-12-08T16:44:00+05:30",
+   "name": "Take a helicopter ride",
+   "where": "see it all from above",
+   "type": "Adventure",
+   "price": 6000,
+   "photos": [
+    "x_heli_1",
+    "x_heli_2"
+   ],
+   "why": "Lift straight up and watch everything below turn into a map."
+  },
+  {
+   "id": "sit-by-the-water",
+   "added": "2026-12-08T16:43:00+05:30",
+   "name": "Sit by the water for an hour",
+   "where": "a river or the sea, doing nothing",
+   "type": "Calm",
+   "when": "any time",
+   "photos": [
+    "x_water_1",
+    "x_water_2"
+   ],
+   "why": "No photos, no music. Just water and my thoughts."
+  },
+  {
+   "id": "ladakh-bike-ride",
+   "added": "2026-12-08T17:04:00+05:30",
+   "name": "Bike ride across Ladakh",
+   "where": "Manali–Leh, Khardung La, Pangong",
+   "type": "Adventure",
+   "photos": [
+    "x_bike_1",
+    "x_bike_2"
+   ],
+   "why": "Manali to Leh on two wheels, over Khardung La and out to Pangong Lake.",
+   "price": 45000,
+   "when": "Jun – Sep"
+  },
+  {
+   "id": "bir-billing-paragliding",
+   "added": "2026-12-08T17:03:00+05:30",
+   "name": "Paragliding",
+   "where": "Bir Billing, Himachal",
+   "type": "Adventure",
+   "photos": [
+    "x_para_1",
+    "x_para_2"
+   ],
+   "why": "Take off from Billing and fly down to Bir.",
+   "price": 3500,
+   "when": "Oct – Nov, Mar – May"
+  },
+  {
+   "id": "havelock-scuba",
+   "added": "2026-12-08T17:02:00+05:30",
+   "name": "Scuba diving",
+   "where": "Havelock Island, Andamans",
+   "type": "Adventure",
+   "photos": [
+    "x_scuba_1",
+    "x_scuba_2"
+   ],
+   "why": "Go under, among the reefs off Havelock.",
+   "price": 6000,
+   "when": "Nov – Apr"
+  },
+  {
+   "id": "alleppey-houseboat",
+   "added": "2026-12-08T17:01:00+05:30",
+   "name": "Houseboat stay",
+   "where": "Kerala backwaters, Alleppey",
+   "type": "Travel",
+   "photos": [
+    "x_house_1",
+    "x_house_2"
+   ],
+   "why": "Sleep on a houseboat, drifting through the Alleppey backwaters.",
+   "price": 10000,
+   "when": "Sep – Mar"
+  }
+ ],
+ "memories": [
+  {
+   "img": "m_01",
+   "caption": "sea sunset",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:59:00+05:30"
+  },
+  {
+   "img": "m_02",
+   "caption": "tractor day",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:58:00+05:30"
+  },
+  {
+   "img": "m_03",
+   "caption": "beer by the sea",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:57:00+05:30"
+  },
+  {
+   "img": "m_04",
+   "caption": "ropeway ride",
+   "ratio": 0.8,
+   "added": "2026-12-08T18:56:00+05:30"
+  },
+  {
+   "img": "m_05",
+   "caption": "har ki pauri",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:55:00+05:30"
+  },
+  {
+   "img": "m_06",
+   "caption": "lit bridge, haridwar",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:54:00+05:30"
+  },
+  {
+   "img": "m_07",
+   "caption": "ready to swim",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:53:00+05:30"
+  },
+  {
+   "img": "m_08",
+   "caption": "auto ride, jabalpur",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:52:00+05:30"
+  },
+  {
+   "img": "m_09",
+   "caption": "lone tree",
+   "ratio": 0.8,
+   "added": "2026-12-08T18:51:00+05:30"
+  },
+  {
+   "img": "m_10",
+   "caption": "rooftop sky",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:50:00+05:30"
+  },
+  {
+   "img": "m_11",
+   "caption": "village gathering",
+   "ratio": 0.947,
+   "added": "2026-12-08T18:49:00+05:30"
+  },
+  {
+   "img": "m_12",
+   "caption": "camel in the dunes",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:48:00+05:30"
+  },
+  {
+   "img": "m_13",
+   "caption": "monsoon beach",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:47:00+05:30"
+  },
+  {
+   "img": "m_14",
+   "caption": "boat ride, bhedaghat",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:46:00+05:30"
+  },
+  {
+   "img": "m_15",
+   "caption": "into the hills",
+   "ratio": 1.333,
+   "added": "2026-12-08T18:45:00+05:30"
+  },
+  {
+   "img": "m_16",
+   "caption": "bullock cart",
+   "ratio": 0.451,
+   "added": "2026-12-08T18:44:00+05:30"
+  },
+  {
+   "img": "m_17",
+   "caption": "deodar forest",
+   "ratio": 0.75,
+   "added": "2026-12-08T18:43:00+05:30"
+  },
+  {
+   "img": "m_18",
+   "caption": "foggy platform",
+   "ratio": 0.562,
+   "added": "2026-12-08T18:42:00+05:30"
+  },
+  {
+   "img": "m_19",
+   "caption": "boats, prayagraj",
+   "ratio": 1.333,
+   "added": "2026-12-08T18:40:00+05:30"
+  }
  ]
 }

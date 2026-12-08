@@ -19,3 +19,18 @@ Claude fetches the details, photos and Indian price, then:
 `id, added, name, brand, cat, sub, price (INR), orig (source price if converted), india ("in" | "import"),
 indiaNote, desc, why, links[{store, note, url}], hero, shots[[key, kind]], stock (false = sold out), owned`
 Prices for imports are converted at the `fx` rates in `data.json`, before shipping and customs.
+
+## Experiences
+Places, trips and firsts, kept in `experiences` in `data.json` and shown under the **Experiences** tab
+(nav order: Category · Product · Experiences · Own). The landing page is a scrapbook with no ₹ total at the top:
+a "top of the list" polaroid (newest to-do), a "someday soon" checklist, a board of taped polaroids that flip over
+for the why, season and budget, a torn-paper banner for the dream one (the priciest to-do), an "already lived"
+board with LIVED stamps (hidden while nothing is done), and a film-strip mood board.
+
+Fields: `id, added, name, where, type, why, photos[2 keys in img/], price (optional, rough INR estimate; shown on
+the card only when set), when (optional), desc (optional), links[{store, note, url}] (optional), done (true = lived)`.
+Photos are saved as `img/x_<key>_1.webp`, `_2.webp`. All 21 current entries are still to do; the "already lived"
+section appears once any entry has `done: true`. The mood board rolls on its own (press to pause).
+
+## Made memories
+Brajesh's own photos, in `memories` in `data.json`: `img` (key in img/, saved as `m_NN.webp`), `caption` (short, handwritten on the frame), `ratio` (width/height, frame shape), `added`. Shown in the film strip at the bottom of Experiences, newest first; it drifts on its own and can be swiped by hand.
