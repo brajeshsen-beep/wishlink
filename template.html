@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F1EFEA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishlink">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>wishlink — by Brajesh</title>
 <style>
 /*__FONTS__*/
@@ -17,7 +23,7 @@
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.4,.5,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -182,7 +188,7 @@ body[data-view=experiences] h1.head{font-family:var(--serif);font-weight:400;col
 body[data-view=experiences] h1.head em{font-family:var(--hand);font-weight:600;color:var(--ink);font-size:.6em;letter-spacing:-.01em;display:inline-block;transform:rotate(-6deg) translate(-.05em,.22em)}
 body[data-view=experiences] .money .label .dot{background:var(--red)}
 .hand{font-family:var(--hand)}
-.xp{position:relative;padding:4px 0 10px}
+.xp{position:relative;padding:4px 0 10px;touch-action:pan-y pinch-zoom}
 .tape{position:absolute;z-index:6;top:-12px;left:50%;width:84px;height:25px;margin-left:-42px;background-color:var(--tp,rgba(233,196,106,.8));transform:rotate(var(--tr,-4deg));pointer-events:none;
   background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 5px,transparent 5px 10px);
   clip-path:polygon(0 0,100% 0,96% 20%,100% 40%,96% 60%,100% 80%,96% 100%,0 100%,4% 80%,0 60%,4% 40%,0 20%)}
