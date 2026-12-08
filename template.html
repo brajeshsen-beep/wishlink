@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F1EFEA">
+<meta name="wl-build" content="/*__BUILD__*/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -919,6 +920,18 @@ function setHead() {
   h.innerHTML = walk(tmp); $$('.w>span', h).forEach((s,i) => s.style.transitionDelay = (i * 60) + 'ms');
   if (!first && !reduce) { h.classList.add('pre'); void h.offsetWidth; requestAnimationFrame(() => h.classList.remove('pre')); }
 }
+
+/* ---------- self-update: the home-screen web app keeps a cached copy, so look for a newer build on open ---------- */
+(() => {
+  if (!/^https?:/.test(location.protocol)) return;
+  const mine = document.querySelector('meta[name=wl-build]')?.content;
+  const check = async () => { try {
+    const r = await fetch(location.pathname + '?check=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return;
+    const m = (await r.text()).match(/name="wl-build" content="([^"]+)"/);
+    if (m && mine && m[1] !== mine) { const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.href); }
+  } catch (e) {} };
+  check(); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
 
 /* ---------- boot ---------- */
 document.body.dataset.view = S.view;

@@ -40,6 +40,8 @@ fonts = "".join([
     face("Geist Mono", "geist-mono-latin-ext-500-normal-rupee.woff2", "500 700", rng="U+20B9"),
 ])
 html = (ROOT / "template.html").read_text()
+import time
+html = html.replace("/*__BUILD__*/", time.strftime("%Y%m%d%H%M%S"))
 html = html.replace("/*__FONTS__*/", fonts)
 html = html.replace("/*__DATA__*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 html = html.replace("/*__IMG__*/", json.dumps(img))
