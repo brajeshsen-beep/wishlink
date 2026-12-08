@@ -1,12 +1,138 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-08T14:04:00+05:30",
+ "updated": "2026-12-08T21:36:03+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "xiaomi-smart-band-10-black",
+   "added": "2026-12-08T21:36:03+05:30",
+   "owned": true,
+   "name": "Smart Band 10, Midnight Black",
+   "brand": "Xiaomi",
+   "cat": "Tech",
+   "sub": "Wearables",
+   "price": 5499,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Global variant from Indian importers, ₹5,499 at Bank of Electronics (MRP ₹5,999)",
+   "desc": "Xiaomi's slim fitness band with a 1.72-inch AMOLED screen, heart-rate and SpO₂ tracking, sleep insights, 150+ sport modes and 5ATM water resistance. Up to 21 days on a charge.",
+   "why": "A featherweight band you forget you're wearing. Steps, sleep and swims logged for three weeks without thinking about a charger.",
+   "links": [
+    {
+     "store": "Bank of Electronics",
+     "note": "Global variant · ₹5,499",
+     "url": "https://bankofelectronics.com/xiaomi-bands/1092-xiaomi-mi-band-10-172-amoled-display-233-mah-battery-midnight-black-global-english-variant-6932554419707.html"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=xiaomi+smart+band+10"
+    }
+   ],
+   "hero": "miband10_hero",
+   "shots": [
+    [
+     "miband10_s1",
+     2
+    ],
+    [
+     "miband10_s2",
+     0
+    ],
+    [
+     "miband10_s3",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "amazfit-bip-max",
+   "added": "2026-12-08T21:36:02+05:30",
+   "owned": true,
+   "name": "Bip Max",
+   "brand": "Amazfit",
+   "cat": "Tech",
+   "sub": "Wearables",
+   "price": 10999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Amazfit India at ₹10,999 (MRP ₹11,999); sold out there right now",
+   "desc": "A big-screen smartwatch with a 2.07-inch, 3,000-nit AMOLED display, built-in GPS with offline maps, 4 GB for music and podcasts, and up to 20 days of battery.",
+   "why": "A huge, bright screen and real GPS for runs, with battery that lasts weeks instead of a day.",
+   "links": [
+    {
+     "store": "Amazfit India",
+     "note": "Official · ₹10,999",
+     "url": "https://in.amazfit.com/products/bip-max"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=amazfit+bip+max"
+    }
+   ],
+   "hero": "bipmax_hero",
+   "shots": [
+    [
+     "bipmax_s1",
+     2
+    ],
+    [
+     "bipmax_s2",
+     0
+    ],
+    [
+     "bipmax_s3",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "macbook-air-13-m3-starlight",
+   "added": "2026-12-08T21:36:01+05:30",
+   "owned": true,
+   "name": "MacBook Air 13″ M3 (2024), Starlight",
+   "brand": "Apple",
+   "cat": "Tech",
+   "sub": "Laptop",
+   "price": 78900,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Refurbished from iClusters, 8 GB / 256 GB, Good grade, ₹78,900",
+   "desc": "Apple's thin, fanless 13.6-inch laptop with the M3 chip, a Liquid Retina display, MagSafe charging, two Thunderbolt ports and up to 18 hours of battery.",
+   "why": "Silent, light and fast enough for everything, with battery that outlasts the workday.",
+   "links": [
+    {
+     "store": "iClusters",
+     "note": "Refurbished · ₹78,900",
+     "url": "https://iclusters.in/products/apple-macbook-air-13-m3-2024-a3113-refurbished?variant=58279242563887"
+    },
+    {
+     "store": "Apple India",
+     "note": "Current MacBook Air",
+     "url": "https://www.apple.com/in/macbook-air/"
+    }
+   ],
+   "hero": "mbam3_hero",
+   "shots": [
+    [
+     "mbam3_s1",
+     2
+    ],
+    [
+     "mbam3_s2",
+     2
+    ],
+    [
+     "mbam3_s3",
+     2
+    ]
+   ]
+  },
   {
    "id": "apple-magic-keyboard-touch-id-usbc",
    "added": "2026-12-08T14:04:00+05:30",
