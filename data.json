@@ -1,12 +1,58 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-08T11:35:00+05:30",
+ "updated": "2026-12-08T14:04:00+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "apple-magic-keyboard-touch-id-usbc",
+   "added": "2026-12-08T14:04:00+05:30",
+   "name": "Magic Keyboard with Touch ID (USB-C)",
+   "brand": "Apple",
+   "cat": "Tech",
+   "sub": "Workspace",
+   "price": 14500,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Apple India store, US English layout",
+   "desc": "Apple's slim wireless keyboard with a Touch ID fingerprint key in the top-right corner. It charges and pairs over USB-C, runs about a month per charge, and works with Macs on Apple silicon.",
+   "why": "Unlock the Mac, fill passwords and approve payments with a fingertip, even when the laptop is shut on a stand. One quiet, flat keyboard for the desk.",
+   "links": [
+    {
+     "store": "Apple India",
+     "note": "Official · ₹14,500",
+     "url": "https://www.apple.com/in/shop/product/mjly4hn/a/magic-keyboard-with-touch-id-for-mac-models-with-apple-silicon-usb-c-us-english"
+    },
+    {
+     "store": "Croma",
+     "note": "Search listings",
+     "url": "https://www.croma.com/searchB?q=magic%20keyboard%20with%20touch%20id"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=apple+magic+keyboard+with+touch+id+usb-c"
+    }
+   ],
+   "hero": "magickb_hero",
+   "shots": [
+    [
+     "magickb_s1",
+     2
+    ],
+    [
+     "magickb_s2",
+     2
+    ],
+    [
+     "magickb_s3",
+     2
+    ]
+   ]
+  },
   {
    "id": "fossil-carraway-automatic-me3272",
    "added": "2026-12-08T11:17:02+05:30",
