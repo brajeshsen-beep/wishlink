@@ -50,11 +50,12 @@ button:active,.tile:active,.row:active,.cat-inner:active{transform:scale(.985)}
 
 /* ---------- view switcher (top on desktop, bottom dock on phone) ---------- */
 .dock{position:fixed;z-index:50;left:50%;top:calc((var(--hdr) - 46px) / 2);transform:translateX(-50%)}
-.seg{display:flex;gap:2px;padding:4px;border-radius:999px;position:relative;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 0 rgba(0,0,0,.03),0 10px 30px -14px rgba(0,0,0,.28)}
+.seg{display:flex;gap:2px;padding:4px;border-radius:999px;position:relative;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px) saturate(1.8) brightness(1.12);backdrop-filter:blur(14px) saturate(1.8) brightness(1.12);border:1.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 14px rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.10),0 10px 26px -12px rgba(0,0,0,.35)}
 .seg button{position:relative;z-index:1;height:38px;padding:0 14px;border-radius:999px;font-weight:580;font-size:14px;letter-spacing:-.01em;color:var(--muted);transition:color .3s;display:flex;align-items:center;gap:6px}
 .seg button[aria-pressed=true]{color:var(--ink)}
+.seg button{color:var(--ink2)}
 .seg button sup{font-family:var(--mono);font-size:10px;font-weight:500;opacity:.8}
-.seg .blob{position:absolute;top:4px;bottom:4px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 .5px rgba(0,0,0,.04);transition:left .45s var(--spring),width .45s var(--spring)}
+.seg .blob{position:absolute;top:4px;bottom:4px;border-radius:999px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 0 12px rgba(255,255,255,.35),0 0 0 .5px rgba(0,0,0,.06),0 4px 12px -5px rgba(0,0,0,.22);transition:left .45s var(--spring),width .45s var(--spring)}
 
 /* ---------- hero ---------- */
 .hero{padding:calc(var(--hdr) + clamp(10px,2.5vh,32px)) clamp(16px,3vw,36px) clamp(22px,4vh,44px)}
@@ -393,7 +394,7 @@ footer{padding:70px clamp(16px,3vw,36px) 70px;overflow:hidden}
 /* ---------- phone ---------- */
 @media (max-width:900px){
   :root{--hdr:112px;--bar:54px;--r:24px}
-  .top{align-items:flex-start}
+  .top{align-items:flex-start;height:56px}
   .lft,.hamt{height:56px;justify-content:center}
   .logo{align-items:center}
   .back #backLbl{display:none}
