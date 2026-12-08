@@ -17,7 +17,7 @@
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.4,.5,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -44,11 +44,11 @@ button:active,.tile:active,.row:active,.cat-inner:active{transform:scale(.985)}
 
 /* ---------- view switcher (top on desktop, bottom dock on phone) ---------- */
 .dock{position:fixed;z-index:50;left:50%;top:calc((var(--hdr) - 46px) / 2);transform:translateX(-50%)}
-.seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.2);position:relative}
+.seg{display:flex;gap:2px;padding:4px;border-radius:999px;position:relative;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 0 rgba(0,0,0,.03),0 10px 30px -14px rgba(0,0,0,.28)}
 .seg button{position:relative;z-index:1;height:38px;padding:0 14px;border-radius:999px;font-weight:580;font-size:14px;letter-spacing:-.01em;color:var(--muted);transition:color .3s;display:flex;align-items:center;gap:6px}
 .seg button[aria-pressed=true]{color:var(--ink)}
 .seg button sup{font-family:var(--mono);font-size:10px;font-weight:500;opacity:.8}
-.seg .blob{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--stage);transition:left .45s var(--spring),width .45s var(--spring)}
+.seg .blob{position:absolute;top:4px;bottom:4px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 .5px rgba(0,0,0,.04);transition:left .45s var(--spring),width .45s var(--spring)}
 
 /* ---------- hero ---------- */
 .hero{padding:calc(var(--hdr) + clamp(10px,2.5vh,32px)) clamp(16px,3vw,36px) clamp(22px,4vh,44px)}
@@ -107,7 +107,7 @@ body[data-view=own] #filterBtn{display:none}
 .sortlist button{text-align:left;padding:9px 10px;margin:0 -10px;border-radius:10px;font-size:14.5px;color:var(--muted)}
 .sortlist button[aria-pressed=true]{color:var(--ink);background:var(--card);font-weight:600}
 
-main{padding:16px clamp(10px,2vw,28px) 40px;min-height:60vh}
+main{padding:16px clamp(10px,2vw,28px) 40px;min-height:60vh;overflow-x:clip}
 .empty{padding:90px 24px 110px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
 .empty b{display:block;font-size:clamp(34px,6vw,56px);letter-spacing:-.05em;color:var(--ink);font-weight:720;margin-bottom:10px;line-height:.95}
 
@@ -280,15 +280,17 @@ body[data-view=experiences] .money,body[data-view=experiences] .hamt{display:non
 .film{position:relative;margin:30px calc(-1 * clamp(10px,2vw,28px)) 10px;background:#16130f;padding:24px 0;transform:rotate(-1.2deg)}
 .film::before,.film::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 8px,#E9E1D0 8px 18px,transparent 18px 26px);opacity:.85}
 .film::before{top:8px}.film::after{bottom:8px}
-.reel{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
-.reel::-webkit-scrollbar{display:none}
+.reel{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.reel.drag{cursor:grabbing}
+.rail{display:flex;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+.rail img{pointer-events:none;-webkit-user-drag:none}
 .reel figure{flex:0 0 auto;height:clamp(150px,26vw,260px);aspect-ratio:3/2;position:relative;margin-right:12px;background:#24201b}
 .reel figure:first-child{margin-left:12px}
 .reel figure b{position:absolute;left:8px;bottom:6px;font-family:var(--hand);font-weight:600;font-size:19px;color:#F6EAD0;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .reel figure i{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#221e19 0 10px,#1c1915 10px 20px)}
 .film.blank .reel{cursor:default}
 .film .soon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);z-index:2;background:#FCF9F2;color:var(--ink);font-family:var(--hand);font-weight:700;font-size:24px;padding:8px 16px;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
-.reel img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.88) contrast(1.04)}
+.reel img{width:100%;height:100%;object-fit:cover}
 .reel figure span{position:absolute;right:6px;bottom:5px;font-family:var(--mono);font-size:10px;color:#F2D69B;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 
 @media (max-width:900px){
@@ -689,9 +691,9 @@ function renderExperiences() {
     ${done.length ? `<div class="xsec"><h2>already lived</h2><span class="mono">${pad(done.length)} done</span></div>${RULE}
     <div class="board">${done.map((x,i) => polaroid(x, i + 2)).join('')}</div>` : ''}
     <div class="xsec"><h2>made memories</h2><span class="mono">${M.length ? 'swipe or just watch' : 'first roll coming soon'}</span></div>${RULE}
-    <div class="film ${M.length ? '' : 'blank'}"><div class="reel">${M.length
+    <div class="film ${M.length ? '' : 'blank'}"><div class="reel"><div class="rail">${M.length
       ? M.map((m, k) => `<figure style="aspect-ratio:${Math.min(1.5, Math.max(.62, m.ratio || 1.5))}">${img(m.img, '', m.caption || 'memory').replace(' loading="lazy"', '')}${m.caption ? `<b>${esc(m.caption)}</b>` : ''}<span>${pad(k + 1)}A</span></figure>`).join('')
-      : Array.from({length: 8}, (_, k) => `<figure><i></i><span>${pad(k + 1)}A</span></figure>`).join('')}</div>${M.length ? '' : '<p class="soon">photos from the road, coming soon</p>'}</div>
+      : Array.from({length: 8}, (_, k) => `<figure><i></i><span>${pad(k + 1)}A</span></figure>`).join('')}</div></div>${M.length ? '' : '<p class="soon">photos from the road, coming soon</p>'}</div>
   </section>`;
 }
 function tear() {
@@ -703,35 +705,49 @@ function tear() {
   });
 }
 
-/* film strip: drifts slowly on its own, and can be scrolled by hand */
+/* film strip: drifts on its own (GPU transform, sub-pixel smooth) and can be dragged by hand */
 let reelRaf = 0, reelIO;
 function stopReel() { cancelAnimationFrame(reelRaf); reelIO?.disconnect(); }
 function rollReel() {
   stopReel();
-  const r = $('.film:not(.blank) .reel'); if (!r) return;
-  const set = [...r.children]; if (!set.length) return;
-  const setW = r.scrollWidth;                       // width of one full set of frames
-  const copies = Math.ceil(r.clientWidth / setW) + 1; // enough copies to wrap without a gap
-  for (let c = 0; c < copies; c++) set.forEach(f => { const n = f.cloneNode(true); n.setAttribute('aria-hidden', 'true'); r.appendChild(n); });
-  if (reduce) return;
-  const SPEED = 18;                                 // px per second, a slow drift
-  let pos = 0, last = 0, held = false, idleT, onScreen = false;
-  const wrap = () => { if (pos >= setW) pos -= setW; if (pos < 0) pos += setW; };
-  const hold = () => { held = true; clearTimeout(idleT); };
-  const release = () => { clearTimeout(idleT); idleT = setTimeout(() => { pos = r.scrollLeft; wrap(); r.scrollLeft = pos; held = false; }, 2500); };
-  r.addEventListener('pointerdown', hold); r.addEventListener('touchstart', hold, {passive:true});
-  r.addEventListener('pointerup', release); r.addEventListener('pointercancel', release); r.addEventListener('touchend', release);
-  r.addEventListener('wheel', () => { hold(); release(); }, {passive:true});
-  r.addEventListener('scroll', () => { if (held) { const p = r.scrollLeft; if (p >= setW || p <= 0) { r.scrollLeft = p >= setW ? p - setW : p + setW; } } }, {passive:true});
-  // mouse drag on desktop
-  let dx = null; r.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { dx = e.clientX; r.setPointerCapture(e.pointerId); } });
-  r.addEventListener('pointermove', e => { if (dx != null) { r.scrollLeft -= e.clientX - dx; dx = e.clientX; } });
-  r.addEventListener('pointerup', () => dx = null);
+  const r = $('.film:not(.blank) .reel'), rail = r && $('.rail', r); if (!rail) return;
+  const set = [...rail.children]; if (!set.length) return;
+  const setW = rail.scrollWidth;                         // width of one full set of frames
+  const copies = Math.ceil(r.clientWidth / setW) + 1;    // enough copies to loop without a gap
+  for (let c = 0; c < copies; c++) set.forEach(f => { const n = f.cloneNode(true); n.setAttribute('aria-hidden', 'true'); rail.appendChild(n); });
+  const SPEED = reduce ? 0 : 22;                         // px per second
+  let pos = 0, vel = 0, last = 0, drag = null, idleUntil = 0, onScreen = true;
+  const wrap = () => { pos = ((pos % setW) + setW) % setW; };
+  const paint = () => { rail.style.transform = `translate3d(${-pos}px,0,0)`; };
+  r.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = {x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: false}; vel = 0;
+  });
+  r.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, now = performance.now();
+    if (!drag.on) { if (Math.abs(dx) < 4 && Math.abs(e.clientY - drag.y) < 4) return;
+      if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }   // vertical: let the page scroll
+      drag.on = true; r.classList.add('drag'); try { r.setPointerCapture(e.pointerId); } catch(_) {} }
+    pos -= dx; wrap(); paint();
+    const dt = Math.max(1, now - drag.t); vel = vel * .6 + (-dx / dt * 1000) * .4;
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+  });
+  const end = () => { if (!drag) return; drag = null; r.classList.remove('drag'); idleUntil = performance.now() + 1600; };
+  r.addEventListener('pointerup', end); r.addEventListener('pointercancel', end); r.addEventListener('lostpointercapture', end);
+  r.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+    pos += e.deltaX; wrap(); paint(); vel = 0; idleUntil = performance.now() + 1600; }, {passive:false});
   reelIO = new IntersectionObserver(es => onScreen = es[0].isIntersecting); reelIO.observe(r);
-  const tick = t => { const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-    if (onScreen && !held && !document.hidden) { pos += SPEED * dt; wrap(); r.scrollLeft = pos; }
-    reelRaf = requestAnimationFrame(tick); };
-  reelRaf = requestAnimationFrame(tick);
+  const tick = t => {
+    const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    if (onScreen && !drag && !document.hidden) {
+      if (Math.abs(vel) > 4) { pos += vel * dt; vel *= Math.pow(.05, dt); }      // fling, easing out
+      else { vel = 0; if (t > idleUntil) pos += SPEED * dt; }
+      wrap(); paint();
+    }
+    reelRaf = requestAnimationFrame(tick);
+  };
+  paint(); reelRaf = requestAnimationFrame(tick);
 }
 
 let current = [];
