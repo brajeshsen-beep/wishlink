@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishlink">
+<title>Brajesh's 3-Month Home Workout & Diet Plan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:#f5f5f7;color:#1d1d1f;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 0 80px}
+.header{position:relative;background:linear-gradient(135deg,#1d1d1f,#2c2c2e);color:#fff;padding:calc(58px + env(safe-area-inset-top)) 24px 32px;text-align:center}
+.home{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
+.home svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.home:active{background:rgba(255,255,255,.22)}
+.header h1{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px}
+.header p{font-size:13px;color:rgba(255,255,255,0.6)}
+.tab-radio{position:absolute;top:0;left:0;width:0;height:0;opacity:0;pointer-events:none}
+.tabs{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #e5e5ea;position:sticky;top:0;z-index:10;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:block;padding:14px 18px;font-size:12px;font-weight:600;color:#86868b;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0;scroll-snap-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:color .15s}
+.tab:active{background:#f5f5f7}
+.content{padding:20px;max-width:700px;margin:0 auto}
+.phase{display:none}
+/* tab state driven by radios - works without JS */
+#t-month1:checked ~ .tabs label[for="t-month1"],
+#t-month2:checked ~ .tabs label[for="t-month2"],
+#t-month3:checked ~ .tabs label[for="t-month3"],
+#t-gear:checked ~ .tabs label[for="t-gear"],
+#t-bw:checked ~ .tabs label[for="t-bw"],
+#t-med:checked ~ .tabs label[for="t-med"],
+#t-diet:checked ~ .tabs label[for="t-diet"],
+#t-neck:checked ~ .tabs label[for="t-neck"],
+#t-preview:checked ~ .tabs label[for="t-preview"],
+#t-videos:checked ~ .tabs label[for="t-videos"],
+#t-checklist:checked ~ .tabs label[for="t-checklist"],
+#t-track:checked ~ .tabs label[for="t-track"]{color:#007aff;border-bottom-color:#007aff}
+#t-month1:checked ~ .content #month1,
+#t-month2:checked ~ .content #month2,
+#t-month3:checked ~ .content #month3,
+#t-gear:checked ~ .content #gear,
+#t-bw:checked ~ .content #bw,
+#t-med:checked ~ .content #med,
+#t-diet:checked ~ .content #diet,
+#t-neck:checked ~ .content #neck,
+#t-preview:checked ~ .content #preview,
+#t-videos:checked ~ .content #videos,
+#t-checklist:checked ~ .content #checklist,
+#t-track:checked ~ .content #track{display:block}
+
+.phase-title{font-size:20px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px}
+.phase-sub{font-size:13px;color:#86868b;margin-bottom:20px}
+.week{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.week-title{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.week-badge{font-size:10px;background:#e3f0ff;color:#007aff;padding:3px 10px;border-radius:12px;font-weight:600}
+.day{margin-bottom:20px;border-left:3px solid #007aff;padding-left:14px}
+.day:last-child{margin-bottom:0}
+.day-title{font-size:14px;font-weight:700;color:#007aff;margin-bottom:8px}
+
+.theme{margin-bottom:12px}
+.theme:last-child{margin-bottom:0}
+.theme-name{font-size:13px;font-weight:700;color:#1d1d1f;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.theme-tag{font-size:9px;padding:2px 7px;border-radius:6px;font-weight:600;text-transform:uppercase}
+.tag-compound{background:#e8f8ed;color:#34c759}
+.tag-isolation{background:#fff0f0;color:#ff3b30}
+.tag-core{background:#e3f0ff;color:#007aff}
+.tag-cardio{background:#fff8e1;color:#f9a825}
+.tag-mobility{background:#f3e8ff;color:#af52de}
+
+.option{display:flex;align-items:center;padding:4px 0 4px 16px;font-size:13px;color:#444;position:relative}
+.option::before{content:"•";position:absolute;left:4px;color:#86868b}
+.option span:first-child{flex:1;min-width:0}
+.ex-sets{color:#86868b;font-size:12px;white-space:nowrap;margin-left:8px;min-width:55px;text-align:right}
+.ex-video{margin-left:6px;flex-shrink:0;min-width:28px}
+.ex-video a{color:#ff3b30;font-size:11px;text-decoration:none;font-weight:600;background:#fff0f0;padding:2px 8px;border-radius:8px}
+
+.rest-note{font-size:11px;color:#86868b;font-style:italic;padding-left:16px;margin-top:2px}
+.cardio{background:#e8f8ed;border-radius:10px;padding:10px 14px;font-size:13px;color:#34c759;font-weight:600;margin-top:8px}
+.note{background:#fff8e1;border-radius:10px;padding:10px 14px;font-size:12px;color:#f9a825;margin-top:8px}
+.neck-box{background:#fce4ec;border-radius:12px;padding:16px;margin-bottom:16px}
+.neck-box h3{font-size:14px;color:#e53935;margin-bottom:8px}
+.neck-box li{font-size:13px;margin-bottom:4px;list-style:none}
+
+.exercise{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f5f5f7;font-size:13px}
+.exercise:last-child{border-bottom:none}
+.ex-name{flex:1}
+
+/* Diet */
+.meal{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.meal-time{font-size:11px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.meal-title{font-size:15px;font-weight:700;margin-bottom:8px}
+.meal-items{font-size:13px;color:#444}
+.meal-items li{margin-bottom:3px;list-style:none;padding-left:16px;position:relative}
+.meal-items li::before{content:"•";position:absolute;left:0;color:#007aff}
+.macro-bar{display:flex;gap:8px;margin-top:8px}
+.macro{font-size:11px;padding:3px 10px;border-radius:8px;font-weight:600}
+.macro.protein{background:#e3f0ff;color:#007aff}
+.macro.carb{background:#fff8e1;color:#f9a825}
+.macro.fat{background:#fce4ec;color:#e53935}
+.macro.fiber{background:#e8f8ed;color:#34c759}
+
+.food-list{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.food-pill{font-size:12px;padding:5px 12px;border-radius:20px;font-weight:500}
+.food-good{background:#e8f8ed;color:#34c759}
+.food-bad{background:#fce4ec;color:#e53935}
+
+.checklist{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f7;font-size:14px}
+.check-item:last-child{border-bottom:none}
+.check-item input{width:20px;height:20px;accent-color:#007aff}
+
+.progress{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.progress h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.progress-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f7;font-size:13px}
+
+.section-title{font-size:18px;font-weight:800;margin:24px 0 12px;letter-spacing:-0.3px}
+
+.overload-box{background:#e3f0ff;border-radius:12px;padding:14px;margin-bottom:16px;font-size:12px;color:#007aff}
+.overload-box strong{display:block;font-size:14px;margin-bottom:4px}
+
+/* Move preview cards */
+.anim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+@media(min-width:560px){.anim-grid{grid-template-columns:repeat(3,1fr)}}
+.anim-card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06);display:flex;flex-direction:column}
+.anim{width:100%;height:auto;display:block;background:#fafafa;border-radius:10px}
+.anim-name{font-size:12.5px;font-weight:700;margin-top:8px;line-height:1.25}
+.anim-cue{font-size:11px;color:#86868b;margin-top:3px;line-height:1.35;flex:1}
+.anim-link{margin-top:8px}
+.anim-link a{color:#ff3b30;font-size:10.5px;text-decoration:none;font-weight:600;background:#fff0f0;padding:3px 9px;border-radius:8px;display:inline-block}
+.fig{fill:none;stroke:#1d1d1f;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:#1d1d1f;stroke:none}
+.load{fill:#007aff;opacity:.85;stroke:none}
+.loadin{fill:#fff;stroke:none}
+.cable{fill:none;stroke:#c7c7cc;stroke-width:3}
+.rig{stroke:#c7c7cc;stroke-width:6;stroke-linecap:round;fill:none}
+.rig.f{fill:#c7c7cc;stroke:none}
+.floor{stroke:#d1d1d6;stroke-width:3;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.anim animate{animation-play-state:paused}}
+@media(max-width:400px){.content{padding:12px}.week{padding:14px}}
+.pill-blue{background:#e3f0ff;color:#007aff}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;color:#86868b;font-weight:600;text-transform:uppercase;letter-spacing:.3px;padding:0 6px 8px 0}
+.tbl td{padding:8px 6px 8px 0;border-top:1px solid #f0f0f2;vertical-align:top;color:#444}
+.tbl td:first-child{white-space:nowrap;color:#1d1d1f}
+.week .note{margin-top:12px}
+.med-step{border-left:3px solid #af52de;padding:4px 0 4px 14px;margin-bottom:16px;border-radius:2px;transition:background .2s}
+.med-step:last-child{margin-bottom:0}
+.med-step.active{background:#f3e8ff}
+.med-time{font-size:11px;font-weight:600;color:#86868b;letter-spacing:.3px}
+.med-name{font-size:14px;font-weight:700;color:#af52de;margin:1px 0 3px}
+.med-desc{font-size:13px;color:#444}
+.timer{background:#1d1d1f;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.timer-step{font-size:13px;color:rgba(255,255,255,.7);min-height:20px}
+.timer-clock{font-size:48px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.timer-btns{display:flex;gap:10px;justify-content:center}
+.timer-btns button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:22px;padding:10px 26px;background:#af52de;color:#fff;cursor:pointer;touch-action:manipulation}
+.timer-btns button.ghost{background:rgba(255,255,255,.15)}
+.timer-hint{font-size:11px;color:rgba(255,255,255,.5);margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="home" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5"/></svg>wishlink</a>
+  <h1>3-Month Home Workout & Diet Plan</h1>
+  <p>Dumbbells (2-12 kg) + bodyweight · 6 days + recovery | Neck pain · Energy · Cholesterol · Belly fat</p>
+</div>
+
+<input type="radio" name="tabnav" class="tab-radio" id="t-month1" checked>
+<input type="radio" name="tabnav" class="tab-radio" id="t-month2">
+<input type="radio" name="tabnav" class="tab-radio" id="t-month3">
+<input type="radio" name="tabnav" class="tab-radio" id="t-gear">
+<input type="radio" name="tabnav" class="tab-radio" id="t-bw">
+<input type="radio" name="tabnav" class="tab-radio" id="t-med">
+<input type="radio" name="tabnav" class="tab-radio" id="t-diet">
+<input type="radio" name="tabnav" class="tab-radio" id="t-neck">
+<input type="radio" name="tabnav" class="tab-radio" id="t-preview">
+<input type="radio" name="tabnav" class="tab-radio" id="t-videos">
+<input type="radio" name="tabnav" class="tab-radio" id="t-checklist">
+<input type="radio" name="tabnav" class="tab-radio" id="t-track">
+
+<div class="tabs" id="tabs">
+  <label class="tab" for="t-month1">Month 1</label>
+  <label class="tab" for="t-month2">Month 2</label>
+  <label class="tab" for="t-month3">Month 3</label>
+  <label class="tab" for="t-gear">My Dumbbells</label>
+  <label class="tab" for="t-bw">No-Equipment</label>
+  <label class="tab" for="t-med">Meditation</label>
+  <label class="tab" for="t-diet">Diet Plan</label>
+  <label class="tab" for="t-neck">Neck Routine</label>
+  <label class="tab" for="t-preview">Move Preview</label>
+  <label class="tab" for="t-videos">Form Videos</label>
+  <label class="tab" for="t-checklist">Daily Checklist</label>
+  <label class="tab" for="t-track">Track Progress</label>
+</div>
+
+<div class="content">
+
+<!-- ═══════ MONTH 1 ═══════ -->
+<div class="phase" id="month1">
+<div class="phase-title">Month 1 — Foundation</div>
+<div class="phase-sub">Home setup: dumbbells (2-12 kg) + bodyweight. Learn movements, fix posture, build the habit. Go LIGHT. Pick any option under each theme.</div>
+
+<div class="overload-box">
+<strong>How to progress</strong>
+Weeks 1-2: 2 sets x 12 reps, light (mostly 4-6 kg). Weeks 3-4: 3 sets x 12 reps, add 2 kg when the last 2 reps feel easy. Compounds first, then isolation. Rest 90 sec between compound sets, 60 sec between isolation. Not sure how to load a weight? See the <b>My Dumbbells</b> tab.
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 1 (Mon) — Push: Chest & Triceps</div>
+
+<div class="theme">
+<div class="theme-name">Chest Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Incline push-ups (hands on bed/sofa) or knee push-ups</span><span class="ex-sets">2-3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>DB floor press (6 kg each)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+press+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Shoulder Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Seated DB press (4 kg) — skip if neck hurts</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Tricep Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Chair dips (shallow, feet close)</span><span class="ex-sets">2x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6kALZikXxLc" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Overhead tricep extension (one 4 kg DB, both hands)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YbX7Wd8jQ-Q" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Posture Fix <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Wall angels</span><span class="ex-sets">2x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Prone Y-T-W raises (no weight, lying face down)</span><span class="ex-sets">2x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=prone+YTW+raises+exercise" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min brisk walk outside (or march in place + step-jacks indoors)</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 2 (Tue) — Pull: Back & Biceps</div>
+
+<div class="theme">
+<div class="theme-name">Rows <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>One-arm DB row, hand on chair (6 kg)</span><span class="ex-sets">2-3x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bent-over two-DB row (4 kg each)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bent+over+dumbbell+row+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Upper Back <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Reverse snow angels (lying face down)</span><span class="ex-sets">2x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=reverse+snow+angels+exercise" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>DB rear delt flyes (bars only, 2 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=EA7u4Q_8HQ0" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Bicep Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>DB curls (4-6 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Hammer curls (4 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=zC3nLlEvin4" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Grip & Posture <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Farmer's hold / walk (6 kg each)</span><span class="ex-sets">2x30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Fkzk_RqlYig" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Superman hold</span><span class="ex-sets">2x15 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=superman+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min easy stair climbing or brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 3 (Wed) — Legs: Quads & Glutes</div>
+
+<div class="theme">
+<div class="theme-name">Squat Pattern <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Bodyweight squats (focus on form)</span><span class="ex-sets">2-3x15</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bodyweight+squat+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Goblet squats (one 8 kg DB)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=MeIiIdhvXT4" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Lunge Pattern <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Reverse lunges (bodyweight)</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=xrPteyQLGAo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Step-ups on a stair or sturdy chair</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=dQqApCGd5Ss" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Glutes <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Glute bridge</span><span class="ex-sets">2x15</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=glute+bridge+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core Training <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Plank hold</span><span class="ex-sets">2x20-30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Dead bugs</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bird dogs</span><span class="ex-sets">2x8 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wiFNA3sqjCA" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">10 min brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 4 (Thu) — Push: Shoulders & Chest</div>
+
+<div class="theme">
+<div class="theme-name">Overhead Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Standing DB press (4 kg)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Arnold press (2-4 kg)</span><span class="ex-sets">2-3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6Z15_WdXmVw" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Chest <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Incline push-ups (hands on bed/sofa)</span><span class="ex-sets">2-3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>DB floor flyes (4 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+fly" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Lateral Raises <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>DB lateral raises (bars only, 2 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=3VcKaXpzqRo" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Posture Fix <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Wall angels</span><span class="ex-sets">2x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Prone Y-T-W raises (no weight, lying face down)</span><span class="ex-sets">2x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=prone+YTW+raises+exercise" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 5 (Fri) — Pull: Back Width & Arms</div>
+
+<div class="theme">
+<div class="theme-name">Lats & Rows <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB pullover lying on floor (one 6 kg DB)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+pullover+on+floor" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>One-arm DB row (6-8 kg)</span><span class="ex-sets">2-3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Farmer's walk (6-8 kg each)</span><span class="ex-sets">2x30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Fkzk_RqlYig" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Arm Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Hammer curls (4-6 kg)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=zC3nLlEvin4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse curls (bars only)</span><span class="ex-sets">2x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nRgxYX2Ve9w" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Posture <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Prone Y-T-W raises</span><span class="ex-sets">2x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=prone+YTW+raises+exercise" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Superman hold</span><span class="ex-sets">2x15 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=superman+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min brisk walk (pick a route with a slope or stairs)</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 6 (Sat) — Legs: Posterior Chain & Core</div>
+
+<div class="theme">
+<div class="theme-name">Hip Hinge <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB Romanian deadlift (6 kg each)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7j-2w4-P14I" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Good mornings (bodyweight)</span><span class="ex-sets">2-3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YA-h3n9L4YU" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Single-Leg Work <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Step-ups (4 kg DBs)</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=dQqApCGd5Ss" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Static split squats (bodyweight)</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=static+split+squat+form" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Glutes & Calves <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Glute bridge with one 6 kg DB on hips</span><span class="ex-sets">2x15</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+glute+bridge" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Calf raises on a stair</span><span class="ex-sets">2x15</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=gwLzBJYoWlI" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core Training <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Mountain climbers (slow)</span><span class="ex-sets">2x15 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nmwgirgXLYM" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bicycle crunches</span><span class="ex-sets">2x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=9FGilxCbdz8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Plank shoulder taps</span><span class="ex-sets">2x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=LEZq7QEJsKY" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 7 (Sun) — Active Recovery & Mobility</div>
+
+<div class="theme">
+<div class="theme-name">Light Movement <span class="theme-tag tag-cardio">cardio</span></div>
+<div class="option"><span>30-40 min brisk walk outside</span></div>
+<div class="option"><span>Easy cycling / swimming / badminton if you have access</span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Stretch & Mobility <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full-body stretching (15 min)</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=g_tea8ZNk5A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Yoga flow / Sun salutations</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=VoZGHkPINOE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Cat-cow + child's pose</span><span class="ex-sets">2 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=cat+cow+stretch+child%27s+pose" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Neck & Mind <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full 5-min neck routine (see Neck tab)</span></div>
+<div class="option"><span>10-min meditation (see Meditation tab)</span></div>
+</div>
+
+<div class="note">Recovery day — muscles grow during rest, not during workouts. Sleep 7-8 hrs, hydrate well.</div>
+</div>
+</div>
+
+</div>
+
+<!-- ═══════ MONTH 2 ═══════ -->
+<div class="phase" id="month2">
+<div class="phase-title">Month 2 — Build Strength</div>
+<div class="phase-sub">Heavier dumbbells (6-10 kg), harder bodyweight variations. Pick one option per theme. Push yourself.</div>
+
+<div class="overload-box">
+<strong>Progressive Overload</strong>
+3-4 sets x 8-12 reps. When you hit 12 clean reps on every set, add 2 kg next session. Lower every rep over 3 seconds. Rest 2 min between compound sets, 60-90 sec between isolation.
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 1 (Mon) — Push: Chest</div>
+
+<div class="theme">
+<div class="theme-name">Chest Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB floor press (10 kg each)</span><span class="ex-sets">4x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+press+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Full push-ups (or knee push-ups to finish the set)</span><span class="ex-sets">4x8-12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Shoulder Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Seated DB press (6-8 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Arnold press (6 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6Z15_WdXmVw" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Tricep Finisher <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Floor skull crushers (4-6 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+skull+crusher+on+floor" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Overhead extension (one 8 kg DB)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YbX7Wd8jQ-Q" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Diamond push-ups on knees</span><span class="ex-sets">3x8</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=diamond+push+ups+on+knees" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 60-90 sec</div>
+</div>
+
+<div class="cardio">20 min intervals: 1 min brisk / 1 min skipping or jog in place, x10</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 2 (Tue) — Pull: Back</div>
+
+<div class="theme">
+<div class="theme-name">Heavy Row <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>One-arm DB row (10-12 kg)</span><span class="ex-sets">4x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bent-over two-DB row (8 kg each)</span><span class="ex-sets">4x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bent+over+dumbbell+row+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Upper Back <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Rear delt flyes (4 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=EA7u4Q_8HQ0" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse snow angels</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=reverse+snow+angels+exercise" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Bicep Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>DB curls (8 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Hammer curls (8 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=zC3nLlEvin4" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Posture <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Superman hold</span><span class="ex-sets">3x20 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=superman+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Wall angels</span><span class="ex-sets">2x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min stair climbing or brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 3 (Wed) — Legs: Quads</div>
+
+<div class="theme">
+<div class="theme-name">Heavy Squat <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Goblet squat (12 kg, or one heavy 14 kg DB)</span><span class="ex-sets">4x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=MeIiIdhvXT4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Tempo bodyweight squats (3 sec down, 1 sec pause)</span><span class="ex-sets">4x15</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=tempo+squat+bodyweight" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Lunge Variation <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Bulgarian split squat, rear foot on sofa (bodyweight → 4 kg DBs)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=2C-uNgKwPLE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse lunges (6 kg DBs)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=xrPteyQLGAo" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Leg Isolation <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Wall sit</span><span class="ex-sets">3x30-45 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=wall+sit+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Single-leg calf raises on a stair</span><span class="ex-sets">3x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=gwLzBJYoWlI" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core Training <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Plank</span><span class="ex-sets">3x45 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Side plank</span><span class="ex-sets">3x20 sec each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=side+plank+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Dead bugs</span><span class="ex-sets">3x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 4 (Thu) — Push: Shoulders</div>
+
+<div class="theme">
+<div class="theme-name">Overhead Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Standing DB press (8 kg)</span><span class="ex-sets">4x8-10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Pike push-ups from knees — skip if neck flares</span><span class="ex-sets">3x6</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=pike+push+up+beginner" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Chest Volume <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Push-ups</span><span class="ex-sets">3x max</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>DB floor flyes (6 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+fly" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Lateral & Rear Delts <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Lateral raises (4 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=3VcKaXpzqRo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Rear delt flyes (4 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=EA7u4Q_8HQ0" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Tricep Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Chair dips</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6kALZikXxLc" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Tricep kickbacks (4 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6SS6K3lAwZ8" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min intervals (brisk walk / skipping)</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 5 (Fri) — Pull: Lats & Arms</div>
+
+<div class="theme">
+<div class="theme-name">Lats <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB pullover (one 10-12 kg DB)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+pullover+on+floor" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>One-arm row with 2-sec pause at top (10 kg)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Grip <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Farmer's walk (12 kg each)</span><span class="ex-sets">3x40 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Fkzk_RqlYig" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Arm Work <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Concentration curls (6 kg)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Jvj2wV0vOYU" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse curls (4 kg)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nRgxYX2Ve9w" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Wrist curls (4 kg)</span><span class="ex-sets">3x15</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7jz1SD-_MbQ" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 6 (Sat) — Legs: Posterior Chain & Core</div>
+
+<div class="theme">
+<div class="theme-name">Heavy Hip Hinge <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB Romanian deadlift (10-12 kg each)</span><span class="ex-sets">4x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7j-2w4-P14I" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 2 min between sets</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Single-Leg Strength <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Single-leg RDL, hand on wall (6 kg)</span><span class="ex-sets">3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=single+leg+romanian+deadlift+dumbbell" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Step-ups (8 kg DBs)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=dQqApCGd5Ss" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Glutes & Hamstrings <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Single-leg glute bridge</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=single+leg+glute+bridge" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>DB glute bridge (one 12 kg DB)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+glute+bridge" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core & Abs <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Russian twists (one 4-6 kg DB)</span><span class="ex-sets">3x15 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wkD8rjkodUI" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Mountain climbers</span><span class="ex-sets">3x20 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nmwgirgXLYM" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bicycle crunches</span><span class="ex-sets">3x15 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=9FGilxCbdz8" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min walk with stairs</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 7 (Sun) — Active Recovery</div>
+
+<div class="theme">
+<div class="theme-name">Light Movement <span class="theme-tag tag-cardio">cardio</span></div>
+<div class="option"><span>30-40 min brisk walk outside</span></div>
+<div class="option"><span>Easy cycling / swimming / badminton if you have access</span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Stretch & Mobility <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full-body stretching (15 min)</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=g_tea8ZNk5A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Yoga flow / Sun salutations</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=VoZGHkPINOE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Cat-cow + child's pose</span><span class="ex-sets">2 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=cat+cow+stretch+child%27s+pose" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Neck & Mind <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full 5-min neck routine (see Neck tab)</span></div>
+<div class="option"><span>10-min meditation (see Meditation tab)</span></div>
+</div>
+
+<div class="note">Recovery is when your muscles grow. Sleep 7-8 hrs, eat well, hydrate. Don't skip this day.</div>
+</div>
+</div>
+
+</div>
+
+<!-- ═══════ MONTH 3 ═══════ -->
+<div class="phase" id="month3">
+<div class="phase-title">Month 3 — Push Limits</div>
+<div class="phase-sub">Your dumbbells top out at 12 kg a hand, so now you make the same weight harder: tempo, pauses, single-limb work and supersets.</div>
+
+<div class="overload-box">
+<strong>Peak Performance (home edition)</strong>
+Compounds 4 sets x 10-12 at 10-12 kg with a 3-sec lowering. Isolation 3 x 12-15 as supersets. Rest 60-90 sec. Still too easy? Use the tricks on the My Dumbbells tab. Week 11: test day (see Day 7). Week 12: deload (2 sets, 2 kg lighter).
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 1 (Mon) — Push: Chest</div>
+
+<div class="theme">
+<div class="theme-name">Max Effort Chest <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB floor press (12 kg), 2-sec pause at bottom</span><span class="ex-sets">4x10-12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+press+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Decline push-ups (feet on bed)</span><span class="ex-sets">4x max</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=decline+push+up+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Flye + Push-up Superset <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB floor flyes (6-8 kg) + push-ups to failure</span><span class="ex-sets">3 rounds</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+fly" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Shoulder Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Arnold press (8-10 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6Z15_WdXmVw" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Tricep Burnout <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Floor skull crushers (8 kg) + close-grip push-ups</span><span class="ex-sets">3x10 + max</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+skull+crusher+on+floor" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Overhead extension (one 12-14 kg DB)</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YbX7Wd8jQ-Q" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min low-impact HIIT: 30 sec on / 30 sec off — squats, mountain climbers, skaters, high knees</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 2 (Tue) — Pull: Back</div>
+
+<div class="theme">
+<div class="theme-name">Max Effort Row <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>One-arm row (heavy single DB 14-16 kg, or 12 kg with 3-sec lowering)</span><span class="ex-sets">4x10-12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bent-over two-DB row (12 kg each)</span><span class="ex-sets">4x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bent+over+dumbbell+row+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Upper Back Superset <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Rear delt flyes (6 kg) + reverse snow angels</span><span class="ex-sets">3x12 + 10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=EA7u4Q_8HQ0" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Bicep Superset <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>DB curls (10 kg) + hammer curls (10 kg)</span><span class="ex-sets">3x10 + 10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min stair climbing</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 3 (Wed) — Legs: Quads</div>
+
+<div class="theme">
+<div class="theme-name">Max Effort Squat <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Goblet squat (one 16 kg DB if it loads safely, else 12 kg)</span><span class="ex-sets">4x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=MeIiIdhvXT4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>1.5-rep goblet squats (12 kg)</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=1.5+rep+goblet+squat" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Unilateral Leg Work <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Bulgarian split squat (10-12 kg DBs)</span><span class="ex-sets">4x8-10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=2C-uNgKwPLE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Walking lunges (10 kg DBs)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=L8fvypPrzzs" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Finisher <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Wall sit + 15 air squats</span><span class="ex-sets">3 rounds</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=wall+sit+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Single-leg calf raises holding a 12 kg DB</span><span class="ex-sets">4x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=gwLzBJYoWlI" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core Training <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Hollow body hold</span><span class="ex-sets">3x20 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=hollow+body+hold+beginner" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>V-ups / tuck-ups</span><span class="ex-sets">3x8</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=moyFIvRrS0s" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Plank with a 2 kg plate on your back</span><span class="ex-sets">3x45 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min stair climbing</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 4 (Thu) — Push: Shoulders</div>
+
+<div class="theme">
+<div class="theme-name">Max Effort Press <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Standing DB press (10-12 kg)</span><span class="ex-sets">4x8-10</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Pike push-ups, feet on floor — skip if neck flares</span><span class="ex-sets">3x8</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=pike+push+up+beginner" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Delt Superset <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Lateral raises + rear delt flyes (4-6 kg)</span><span class="ex-sets">4x12 + 12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=3VcKaXpzqRo" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Tricep Finisher <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Overhead extension (one 12 kg DB) + kickbacks (6 kg)</span><span class="ex-sets">3x12 + 12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YbX7Wd8jQ-Q" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Chair dips, feet further out</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6kALZikXxLc" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min intervals (walk / skip / jog in place)</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 5 (Fri) — Pull: Lats & Arms</div>
+
+<div class="theme">
+<div class="theme-name">Heavy Pull <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB pullover (one 14-16 kg DB)</span><span class="ex-sets">4x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+pullover+on+floor" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Renegade rows (6-8 kg), wide feet</span><span class="ex-sets">3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=renegade+row+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Grip <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Farmer's walk (12 kg each)</span><span class="ex-sets">3x60 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Fkzk_RqlYig" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Arm Superset <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Concentration curls + reverse curls</span><span class="ex-sets">3x10 + 12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Jvj2wV0vOYU" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Wrist curls</span><span class="ex-sets">3x15</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7jz1SD-_MbQ" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">20 min brisk walk</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 6 (Sat) — Legs: Posterior Chain & Core</div>
+
+<div class="theme">
+<div class="theme-name">Max Effort Hinge <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>DB Romanian deadlift (12 kg each), 3-sec lowering</span><span class="ex-sets">4x12</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7j-2w4-P14I" target="_blank" rel="noopener">▶</a></span></div>
+<div class="rest-note">Rest 90 sec</div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Posterior Chain <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Single-leg RDL (10 kg)</span><span class="ex-sets">3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=single+leg+romanian+deadlift+dumbbell" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Single-leg glute bridge, DB on hip (6 kg)</span><span class="ex-sets">3x12 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=single+leg+glute+bridge" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Hamstrings <span class="theme-tag tag-isolation">isolation</span></div>
+<div class="option"><span>Nordic curls, feet hooked under sofa (if possible)</span><span class="ex-sets">3x5</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=BnTFkntisoA" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Core Power <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Russian twists (one 8 kg DB)</span><span class="ex-sets">3x15 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wkD8rjkodUI" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Side plank with reach-through</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=side+plank+reach+through" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Mountain climbers (fast)</span><span class="ex-sets">3x30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nmwgirgXLYM" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="cardio">15 min walk (cool-down)</div>
+</div>
+</div>
+
+<div class="week">
+<div class="day">
+<div class="day-title">Day 7 (Sun) — Active Recovery</div>
+
+<div class="theme">
+<div class="theme-name">Light Movement <span class="theme-tag tag-cardio">cardio</span></div>
+<div class="option"><span>30-40 min brisk walk outside</span></div>
+<div class="option"><span>Easy cycling / swimming / badminton if you have access</span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Stretch & Mobility <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full-body stretching (15 min)</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=g_tea8ZNk5A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Yoga flow / Sun salutations</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=VoZGHkPINOE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Cat-cow + child's pose</span><span class="ex-sets">2 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=cat+cow+stretch+child%27s+pose" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="theme">
+<div class="theme-name">Neck & Mind <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Full 5-min neck routine (see Neck tab)</span></div>
+<div class="option"><span>10-min meditation (see Meditation tab)</span></div>
+</div>
+
+<div class="note"><strong>Week 11 test:</strong> max push-ups in one set, max goblet squats with your heaviest DB, longest plank, farmer's walk at 12 kg each. Write them down next to your Day 1 numbers.<br><strong>Week 12:</strong> deload — 2 sets, 2 kg lighter, same moves. Get blood work done. Compare your Day 1 photo with Day 84.</div>
+</div>
+</div>
+
+</div>
+
+<!-- ═══════ MY DUMBBELLS ═══════ -->
+<div class="phase" id="gear">
+<div class="phase-title">My Dumbbells</div>
+<div class="phase-sub">Decathlon Domyos set + 2 extra 2 kg plates. Everything you can load, and what to do with it.</div>
+
+<div class="food-list">
+<span class="food-pill pill-blue">2 bars × 2 kg</span>
+<span class="food-pill pill-blue">12 plates × 1 kg</span>
+<span class="food-pill pill-blue">4 plates × 2 kg</span>
+<span class="food-pill food-good">24 kg total · up to 12 kg per hand</span>
+</div>
+
+<div class="section-title">Pair loading (both dumbbells the same)</div>
+<div class="week">
+<table class="tbl">
+<tr><th>Each DB</th><th>Per side of the bar</th><th>Plates used (pair)</th></tr>
+<tr><td><b>2 kg</b></td><td>Bar only</td><td>—</td></tr>
+<tr><td><b>4 kg</b></td><td>1 | 1</td><td>4 × 1 kg</td></tr>
+<tr><td><b>6 kg</b></td><td>2 | 2  (or 1+1 | 1+1)</td><td>4 × 2 kg</td></tr>
+<tr><td><b>8 kg</b></td><td>2+1 | 2+1</td><td>4 × 2 kg + 4 × 1 kg</td></tr>
+<tr><td><b>10 kg</b></td><td>2+1+1 | 2+1+1</td><td>4 × 2 kg + 8 × 1 kg</td></tr>
+<tr><td><b>12 kg</b></td><td>2+1+1+1 | 2+1+1+1</td><td>Every plate</td></tr>
+</table>
+<div class="note">Odd weights (3, 5, 7, 9, 11 kg) leave one side 1 kg heavier. Fine for curls, presses and rows — turn the heavier side the other way each set.</div>
+</div>
+
+<div class="section-title">One heavy dumbbell (for legs & big moves)</div>
+<div class="week">
+<table class="tbl">
+<tr><th>Single DB</th><th>Per side of the bar</th><th>Use for</th></tr>
+<tr><td><b>14 kg</b></td><td>2+2+1+1 | 2+2+1+1</td><td>Goblet squat, pullover, one-arm row</td></tr>
+<tr><td><b>16 kg</b></td><td>2+2+1+1+1 | 2+2+1+1+1</td><td>Goblet squat, one-arm row — only if the star nut still grips fully</td></tr>
+</table>
+<div class="note">Load all the plates onto one bar and leave the other bar empty. Don't go past 16 kg: the bar gets crowded and the nut may not hold.</div>
+</div>
+
+<div class="section-title">What to lift with what</div>
+<div class="week">
+<table class="tbl">
+<tr><th>Exercise</th><th>Start</th><th>Aim by Month 3</th></tr>
+<tr><td>Lateral raise, rear delt fly</td><td>2 kg</td><td>4-6 kg</td></tr>
+<tr><td>Curls, hammer curls</td><td>4 kg</td><td>10 kg</td></tr>
+<tr><td>Shoulder press, Arnold press</td><td>4 kg</td><td>10-12 kg</td></tr>
+<tr><td>Floor press</td><td>6 kg</td><td>12 kg</td></tr>
+<tr><td>One-arm row</td><td>6 kg</td><td>12-16 kg (single)</td></tr>
+<tr><td>Romanian deadlift</td><td>6 kg each</td><td>12 kg each</td></tr>
+<tr><td>Goblet squat</td><td>8 kg (single)</td><td>16 kg (single)</td></tr>
+<tr><td>Lunges, Bulgarian split squat</td><td>Bodyweight</td><td>10-12 kg each</td></tr>
+<tr><td>Overhead tricep extension</td><td>4 kg (single)</td><td>12-14 kg (single)</td></tr>
+<tr><td>Pullover</td><td>6 kg (single)</td><td>14-16 kg (single)</td></tr>
+<tr><td>Farmer's walk</td><td>6 kg each</td><td>12 kg each</td></tr>
+</table>
+</div>
+
+<div class="section-title">When 12 kg feels light</div>
+<div class="week">
+<ul class="meal-items">
+<li><b>Slow down:</b> 3-4 sec on the way down every rep</li>
+<li><b>Pause:</b> hold 2 sec at the hardest point (bottom of a squat, chest of a floor press)</li>
+<li><b>1.5 reps:</b> go down, half up, down again, all the way up = 1 rep</li>
+<li><b>One side at a time:</b> single-leg RDL, Bulgarian split squat, one-arm press — doubles the load per limb</li>
+<li><b>Supersets:</b> two moves back to back with no rest</li>
+<li><b>Cut rest:</b> 90 → 60 sec</li>
+<li><b>More reps:</b> go up to 15-20 before adding anything else</li>
+</ul>
+</div>
+
+<div class="section-title">Worth adding later (optional)</div>
+<div class="week">
+<ul class="meal-items">
+<li><b>Resistance band set</b> — brings back face pulls, band pull-aparts and pulldowns, great for the neck</li>
+<li><b>Doorway pull-up bar</b> — the one thing dumbbells can't replace for your back</li>
+<li><b>More Domyos plates</b> — the hole must be 28 mm to fit your bars</li>
+<li><b>Yoga mat + skipping rope</b> — floor work and cardio</li>
+</ul>
+</div>
+
+<div class="neck-box">
+<h3>Safety with spinlock dumbbells</h3>
+<li>Tighten both star nuts before every set — they loosen as you train</li>
+<li>Heaviest plates closest to your hand</li>
+<li>Train on a mat, and set the dumbbells down; never drop them</li>
+</div>
+</div>
+
+<!-- ═══════ NO EQUIPMENT ═══════ -->
+<div class="phase" id="bw">
+<div class="phase-title">No-Equipment Workouts</div>
+<div class="phase-sub">For travel, busy days, or to add on top of the dumbbell plan. Easy → hard within each group.</div>
+
+<div class="overload-box">
+<strong>How to use this tab</strong>
+Short on time? Do one 20-min circuit instead of the day's plan. Want more? Swap any move in Months 1-3 for one from the same group below. Move up a level when you can do 15 clean reps.
+</div>
+
+<div class="section-title">20-min circuits</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Circuit A — Full Body (3-4 rounds, 40 sec work / 20 sec rest)</div>
+
+<div class="theme">
+<div class="theme-name">The moves <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Bodyweight squats</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bodyweight+squat+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Push-ups (incline or knee if needed)</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse lunges, alternating</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=xrPteyQLGAo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Superman hold</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=superman+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Plank</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Step-jacks or jumping jacks</span><span class="ex-sets">40 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=step+jacks+low+impact" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="note">Rest 1 min between rounds.</div>
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Circuit B — Core & Cardio (3 rounds, 30 sec work / 15 sec rest)</div>
+
+<div class="theme">
+<div class="theme-name">The moves <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Mountain climbers</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nmwgirgXLYM" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Dead bugs</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>High knees (or fast march)</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=high+knees+exercise" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Side plank (switch halfway)</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=side+plank+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Glute bridge</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=glute+bridge+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bear crawl hold</span><span class="ex-sets">30 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bear+plank+hold" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="note">Low-impact option: swap high knees for marching and jumping moves for step-backs.</div>
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Circuit C — Desk Break (5 min, any time)</div>
+
+<div class="theme">
+<div class="theme-name">The moves <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Chin tucks</span><span class="ex-sets">10 reps</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wQylqaCl8Zo" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Wall angels</span><span class="ex-sets">10 reps</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bodyweight squats</span><span class="ex-sets">15 reps</span></div>
+<div class="option"><span>Standing hip flexor stretch</span><span class="ex-sets">30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=standing+hip+flexor+stretch" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Thoracic rotations</span><span class="ex-sets">10 each side</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=thoracic+rotation+exercise" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="note">Do this between long meeting blocks — your neck will thank you.</div>
+</div>
+</div>
+
+<div class="section-title">Exercise library</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Push</div>
+
+<div class="theme">
+<div class="theme-name">Chest & triceps <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Wall push-ups</span><span class="ex-sets">→ level 1</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=a6YHbXD2XlU" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Incline push-ups (hands on bed/table)</span><span class="ex-sets">→ level 2</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Knee push-ups</span><span class="ex-sets">→ level 3</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=knee+push+ups+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Full push-ups</span><span class="ex-sets">→ level 4</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Decline push-ups (feet on bed)</span><span class="ex-sets">→ level 5</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=decline+push+up+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Diamond / close-grip push-ups</span><span class="ex-sets">triceps</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=diamond+push+ups" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Chair dips</span><span class="ex-sets">triceps</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6kALZikXxLc" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Pike push-ups — skip if neck flares</span><span class="ex-sets">shoulders</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=pike+push+up+beginner" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Pull & Upper Back</div>
+
+<div class="theme">
+<div class="theme-name">Back & posture <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Prone Y-T-W raises</span><span class="ex-sets">2-3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=prone+YTW+raises+exercise" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse snow angels</span><span class="ex-sets">2-3x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=reverse+snow+angels+exercise" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Superman hold / superman pulls</span><span class="ex-sets">3x20 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=superman+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Towel row isometric (pull a towel around a pole)</span><span class="ex-sets">3x20 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=towel+row+isometric" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+<div class="note">Pulling is the hardest thing to train without equipment. A band or doorway bar fixes it (see My Dumbbells).</div>
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Legs & Glutes</div>
+
+<div class="theme">
+<div class="theme-name">Lower body <span class="theme-tag tag-compound">compound</span></div>
+<div class="option"><span>Bodyweight squats → tempo squats (3 sec down)</span><span class="ex-sets">3x15</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bodyweight+squat+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Reverse lunges → walking lunges</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=L8fvypPrzzs" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Step-ups on stairs</span><span class="ex-sets">3x12 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=dQqApCGd5Ss" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bulgarian split squat (rear foot on sofa)</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=2C-uNgKwPLE" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Cossack squats</span><span class="ex-sets">3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=cossack+squat+beginner" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Wall sit</span><span class="ex-sets">3x30-60 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=wall+sit+exercise+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Glute bridge → single-leg glute bridge</span><span class="ex-sets">3x12</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=single+leg+glute+bridge" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Calf raises on a stair → single-leg</span><span class="ex-sets">3x15</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=gwLzBJYoWlI" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Core</div>
+
+<div class="theme">
+<div class="theme-name">Abs & stability <span class="theme-tag tag-core">core</span></div>
+<div class="option"><span>Dead bugs</span><span class="ex-sets">3x10 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bird dogs</span><span class="ex-sets">3x8 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wiFNA3sqjCA" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Plank → plank shoulder taps</span><span class="ex-sets">3x30-60 sec</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Side plank</span><span class="ex-sets">3x20-30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=side+plank+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Lying leg raises</span><span class="ex-sets">3x10</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=lying+leg+raises+form" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Hollow body hold</span><span class="ex-sets">3x20 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=hollow+body+hold+beginner" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Bicycle crunches</span><span class="ex-sets">3x15 each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=9FGilxCbdz8" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Cardio at Home</div>
+
+<div class="theme">
+<div class="theme-name">Fat-burn & heart health <span class="theme-tag tag-cardio">cardio</span></div>
+<div class="option"><span>Brisk walk outside (best for cholesterol + belly fat)</span><span class="ex-sets">30-45 min</span></div>
+<div class="option"><span>Stair climbing (building stairs)</span><span class="ex-sets">10-20 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=stair+climbing+workout" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Skipping rope</span><span class="ex-sets">10 x 1 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=jump+rope+for+beginners" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Shadow boxing</span><span class="ex-sets">3 x 3 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=shadow+boxing+for+beginners" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Low-impact HIIT (march, step-jacks, skaters)</span><span class="ex-sets">15-20 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=low+impact+hiit+beginner" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Mobility</div>
+
+<div class="theme">
+<div class="theme-name">Stretch & loosen <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Cat-cow</span><span class="ex-sets">10 reps</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=cat+cow+stretch" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>World's greatest stretch</span><span class="ex-sets">5 each side</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=world%27s+greatest+stretch" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Hip flexor stretch (half-kneeling)</span><span class="ex-sets">30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=half+kneeling+hip+flexor+stretch" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Thoracic rotations (side-lying)</span><span class="ex-sets">10 each side</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Xcx0LkO5J6Q" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Child's pose</span><span class="ex-sets">60 sec</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=child%27s+pose" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ═══════ MEDITATION ═══════ -->
+<div class="phase" id="med">
+<div class="phase-title">10-Minute Daily Meditation</div>
+<div class="phase-sub">Sit, breathe, reset. Best right after waking or right after your workout. Same time every day beats a long session once a week.</div>
+
+<div class="overload-box">
+<strong>Set up (30 sec)</strong>
+Sit on a chair or cushion, feet flat, spine tall. Chin slightly tucked so your ears sit over your shoulders — easier on the neck. Hands on thighs. Phone on Do Not Disturb. Eyes closed or soft gaze at the floor.
+</div>
+
+<div class="timer" id="medTimer" style="display:none">
+<div class="timer-step" id="tStep">Ready when you are</div>
+<div class="timer-clock" id="tClock">10:00</div>
+<div class="timer-btns"><button type="button" id="tStart">Start</button><button type="button" id="tReset" class="ghost">Reset</button></div>
+<div class="timer-hint">Keep the screen on. Phones that support it buzz at each step change.</div>
+</div>
+
+<div class="section-title">The core routine</div>
+<div class="week">
+<div class="med-step" id="med-0"><div class="med-time">0:00 – 1:00</div><div class="med-name">Arrive</div><div class="med-desc">Three slow breaths. Notice the sounds around you. Let your shoulders drop away from your ears.</div></div>
+<div class="med-step" id="med-1"><div class="med-time">1:00 – 3:00</div><div class="med-name">Box breathing</div><div class="med-desc">Breathe in 4, hold 4, out 4, hold 4. If the holds feel uncomfortable, just breathe in 4 and out 6.</div></div>
+<div class="med-step" id="med-2"><div class="med-time">3:00 – 6:00</div><div class="med-name">Body scan</div><div class="med-desc">Move attention slowly: top of head → face and jaw → neck and shoulders (release, don't stretch) → arms → chest and belly → hips → legs → feet. About 20 sec per area.</div></div>
+<div class="med-step" id="med-3"><div class="med-time">6:00 – 9:00</div><div class="med-name">Breath counting</div><div class="med-desc">Count each out-breath from 1 to 10, then start again. Lost count? Go back to 1, no judgement — noticing you drifted is the exercise.</div></div>
+<div class="med-step" id="med-4"><div class="med-time">9:00 – 10:00</div><div class="med-name">Close</div><div class="med-desc">Widen attention to your whole body and the room. Three deep breaths. Pick one intention for the day, then open your eyes slowly.</div></div>
+</div>
+
+<div class="section-title">Swap-ins for different days</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Morning energy</div>
+
+<div class="theme">
+<div class="theme-name">Replace box breathing with <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Alternate nostril breathing (nadi shodhana)</span><span class="ex-sets">2 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=nadi+shodhana+alternate+nostril+breathing" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">After a workout</div>
+
+<div class="theme">
+<div class="theme-name">Calm the body down <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>Long-exhale breathing: in 4, out 8</span><span class="ex-sets">2 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=extended+exhale+breathing" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Make the body scan longer, skip breath counting</span><span class="ex-sets">6 min</span></div>
+</div>
+
+</div>
+</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Bedtime wind-down</div>
+
+<div class="theme">
+<div class="theme-name">Do it lying down <span class="theme-tag tag-mobility">mobility</span></div>
+<div class="option"><span>4-7-8 breathing</span><span class="ex-sets">4 rounds</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=4+7+8+breathing" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Humming bee breath (bhramari)</span><span class="ex-sets">5 rounds</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=bhramari+pranayama" target="_blank" rel="noopener">▶</a></span></div>
+<div class="option"><span>Body scan, no intention at the end</span><span class="ex-sets">5 min</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=body+scan+meditation+10+minutes" target="_blank" rel="noopener">▶</a></span></div>
+</div>
+
+</div>
+</div>
+
+<div class="note">
+<strong>Make it stick:</strong> start with 5 min if 10 feels long. Tie it to something you already do (after brushing, after the cool-down). Tick it on the Daily Checklist.<br>
+<strong>If you feel dizzy or light-headed</strong> during breathwork, drop the holds and breathe normally.
+</div>
+</div>
+
+<!-- ═══════ DIET ═══════ -->
+<div class="phase" id="diet">
+<div class="phase-title">Diet Plan</div>
+<div class="phase-sub">Pure vegetarian (no egg). Indian home food friendly. Targets: lower cholesterol, reduce belly fat, boost energy.</div>
+
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+<span class="macro protein">Protein: 80-100g/day</span>
+<span class="macro fiber">Fiber: 25-30g/day</span>
+<span class="macro carb">Calories: ~1800-2000</span>
+<span class="macro fat">Water: 3-4L/day</span>
+</div>
+
+<div class="meal">
+<div class="meal-time">6:30 AM — Pre-workout</div>
+<div class="meal-title">Quick energy</div>
+<ul class="meal-items">
+<li>1 banana + 5 soaked almonds</li>
+<li>OR 1 slice whole wheat toast with peanut butter</li>
+<li>Black coffee or green tea (no sugar)</li>
+</ul>
+</div>
+
+<div class="meal">
+<div class="meal-time">8:00 AM — Post-workout breakfast</div>
+<div class="meal-title">Protein + complex carbs</div>
+<ul class="meal-items">
+<li>Paneer bhurji (100g paneer, minimal oil) OR tofu bhurji (150g)</li>
+<li>2 multigrain rotis OR 1 bowl oats with berries + 1 tbsp chia</li>
+<li>1 glass buttermilk OR 150g curd</li>
+<li>Rest days: Moong dal chilla (2) with curd</li>
+</ul>
+<div class="macro-bar"><span class="macro protein">~25g protein</span><span class="macro fiber">~5g fiber</span></div>
+</div>
+
+<div class="meal">
+<div class="meal-time">11:00 AM — Mid-morning snack</div>
+<div class="meal-title">Cholesterol fighters</div>
+<ul class="meal-items">
+<li>1 handful walnuts + almonds (increases HDL)</li>
+<li>1 fruit: apple, guava, or orange (high pectin fiber)</li>
+<li>Green tea</li>
+</ul>
+</div>
+
+<div class="meal">
+<div class="meal-time">1:00 PM — Lunch</div>
+<div class="meal-title">Balanced plate</div>
+<ul class="meal-items">
+<li>1 bowl dal (moong/masoor — high protein, heart-healthy)</li>
+<li>2 multigrain rotis OR 1 cup brown rice</li>
+<li>1 bowl sabzi (palak, lauki, bhindi — not fried)</li>
+<li>1 bowl salad (cucumber, tomato, carrot, beetroot)</li>
+<li>1 bowl raita/curd</li>
+</ul>
+<div class="macro-bar"><span class="macro protein">~20g protein</span><span class="macro fiber">~10g fiber</span><span class="macro carb">~50g carbs</span></div>
+</div>
+
+<div class="meal">
+<div class="meal-time">4:00 PM — Evening snack</div>
+<div class="meal-title">Energy refuel</div>
+<ul class="meal-items">
+<li>1 cup sprouts chaat (moong/chana)</li>
+<li>OR roasted chana (30g)</li>
+<li>OR 1 handful makhana (fox nuts)</li>
+<li>Green tea</li>
+</ul>
+</div>
+
+<div class="meal">
+<div class="meal-time">7:30 PM — Dinner (keep light)</div>
+<div class="meal-title">Protein-heavy, low carb</div>
+<ul class="meal-items">
+<li>Paneer tikka (150g) OR tofu stir-fry (200g) OR soya chunk curry (50g dry)</li>
+<li>OR rajma / chana bowl (1 cup cooked) on lighter days</li>
+<li>1 multigrain roti OR skip roti, have more protein</li>
+<li>1 bowl soup (tomato/mixed veg — not cream-based)</li>
+<li>1 bowl salad</li>
+</ul>
+<div class="macro-bar"><span class="macro protein">~30g protein</span><span class="macro fiber">~5g fiber</span></div>
+</div>
+
+<div class="meal">
+<div class="meal-time">9:30 PM — Before bed</div>
+<div class="meal-title">Recovery</div>
+<ul class="meal-items">
+<li>1 glass warm turmeric milk (low-fat milk)</li>
+<li>OR 10 soaked almonds</li>
+<li>On heavy training days: add 1 scoop whey or plant protein to the milk</li>
+</ul>
+</div>
+
+<div class="section-title">Eat More (lowers cholesterol)</div>
+<div class="food-list">
+<span class="food-pill food-good">Oats</span>
+<span class="food-pill food-good">Walnuts</span>
+<span class="food-pill food-good">Almonds</span>
+<span class="food-pill food-good">Flaxseeds (1 tbsp/day)</span>
+<span class="food-pill food-good">Chia seeds</span>
+<span class="food-pill food-good">Soya chunks</span>
+<span class="food-pill food-good">Tofu</span>
+<span class="food-pill food-good">Olive oil</span>
+<span class="food-pill food-good">Garlic (2 raw cloves)</span>
+<span class="food-pill food-good">Methi seeds</span>
+<span class="food-pill food-good">Green tea</span>
+<span class="food-pill food-good">Rajma/Chana</span>
+<span class="food-pill food-good">Apple/Guava</span>
+<span class="food-pill food-good">Curd</span>
+<span class="food-pill food-good">Sprouts</span>
+<span class="food-pill food-good">Peanuts (30g)</span>
+</div>
+
+<div class="section-title">Avoid / Reduce</div>
+<div class="food-list">
+<span class="food-pill food-bad">Fried food</span>
+<span class="food-pill food-bad">Sugar & sweets</span>
+<span class="food-pill food-bad">Cold drinks</span>
+<span class="food-pill food-bad">White bread/maida</span>
+<span class="food-pill food-bad">Fried paneer / pakoras</span>
+<span class="food-pill food-bad">Butter/ghee (1 tsp max)</span>
+<span class="food-pill food-bad">Chips & noodles</span>
+<span class="food-pill food-bad">Alcohol</span>
+<span class="food-pill food-bad">Cream / malai</span>
+<span class="food-pill food-bad">Full-fat dairy</span>
+</div>
+
+<div class="section-title">Hitting 80-100g protein without meat or egg</div>
+<div class="week">
+<div class="exercise"><span class="ex-name">Soya chunks — 50g dry</span><span class="ex-sets">26g</span></div>
+<div class="exercise"><span class="ex-name">Paneer — 100g</span><span class="ex-sets">18g</span></div>
+<div class="exercise"><span class="ex-name">Rajma / chana — 1 cup cooked</span><span class="ex-sets">15g</span></div>
+<div class="exercise"><span class="ex-name">Whey or plant protein — 1 scoop</span><span class="ex-sets">24g</span></div>
+<div class="exercise"><span class="ex-name">Tofu (firm) — 100g</span><span class="ex-sets">12g</span></div>
+<div class="exercise"><span class="ex-name">Dal — 1 bowl cooked</span><span class="ex-sets">9g</span></div>
+<div class="exercise"><span class="ex-name">Milk — 250ml</span><span class="ex-sets">8g</span></div>
+<div class="exercise"><span class="ex-name">Peanuts — 30g</span><span class="ex-sets">8g</span></div>
+<div class="exercise"><span class="ex-name">Sprouts — 1 cup</span><span class="ex-sets">7g</span></div>
+<div class="exercise"><span class="ex-name">Curd — 150g</span><span class="ex-sets">6g</span></div>
+<div class="exercise"><span class="ex-name">Roasted chana — 30g</span><span class="ex-sets">6g</span></div>
+<div class="exercise"><span class="ex-name">Multigrain roti — 1</span><span class="ex-sets">3g</span></div>
+<div class="note" style="margin-top:12px">
+<strong>The simple formula:</strong> one big source at breakfast (paneer/tofu) + dal at both meals + one big source at dinner (soya/paneer/rajma) + dairy through the day lands you around 85-95g. You don't need to count every day — just make sure two of the top-four items above appear daily.
+</div>
+</div>
+
+<div class="section-title">Two things vegetarians need to watch</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Vitamin B12</div>
+<ul class="meal-items">
+<li>Not reliably available from plant food; dairy alone often isn't enough</li>
+<li>Ask your doctor to test B12 (and vitamin D) at your next cholesterol check</li>
+<li>Supplement only if the test says so — don't self-prescribe</li>
+</ul>
+</div>
+<div class="day">
+<div class="day-title">Omega-3</div>
+<ul class="meal-items">
+<li>Flaxseeds, chia and walnuts give ALA — good, but the body converts it to EPA/DHA poorly</li>
+<li>Algal oil is the vegetarian EPA/DHA option if you want it</li>
+<li>Worth raising with your doctor since you're on cholesterol medication</li>
+</ul>
+</div>
+</div>
+
+<div class="section-title">Month-wise diet progression</div>
+<div class="week">
+<div class="day">
+<div class="day-title">Month 1 — Clean up</div>
+<ul class="meal-items">
+<li>Cut sugar from tea/coffee</li>
+<li>Replace white rice with brown rice</li>
+<li>Add flaxseeds + nuts daily</li>
+<li>No fried food on weekdays</li>
+</ul>
+</div>
+<div class="day">
+<div class="day-title">Month 2 — Optimize</div>
+<ul class="meal-items">
+<li>Increase protein to 100g/day</li>
+<li>Add soya chunks or tofu 3x/week</li>
+<li>Reduce roti count (3→2 per meal)</li>
+<li>No sugar at all (including hidden sugars)</li>
+</ul>
+</div>
+<div class="day">
+<div class="day-title">Month 3 — Fine-tune</div>
+<ul class="meal-items">
+<li>Consider intermittent fasting (16:8) if comfortable</li>
+<li>Track calories for 1 week to learn portions</li>
+<li>Increase water to 4L</li>
+<li>Pre-workout meal becomes optional</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════ NECK ROUTINE ═══════ -->
+<div class="phase" id="neck">
+<div class="phase-title">Daily Neck Routine</div>
+<div class="phase-sub">Do this every day — even rest days. 5 minutes. Fixes desk-worker neck.</div>
+
+<div class="neck-box">
+<h3>Stop any exercise if neck pain increases</h3>
+<li>Use pain as a signal, not something to push through</li>
+<li>If pain persists beyond 2 weeks, see a physiotherapist</li>
+</div>
+
+<div class="week">
+<div class="exercise"><span class="ex-name">1. Chin tucks — press chin back, hold 3 sec</span><span class="ex-sets">15 reps</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wQylqaCl8Zo" target="_blank">▶ Video</a></span></div>
+<div class="exercise"><span class="ex-name">2. Neck side stretches — ear to shoulder</span><span class="ex-sets">30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=SHe3yg5cMo0" target="_blank">▶ Video</a></span></div>
+<div class="exercise"><span class="ex-name">3. Neck rotation — slow circles</span><span class="ex-sets">10 each way</span></div>
+<div class="exercise"><span class="ex-name">4. Upper trap stretch</span><span class="ex-sets">30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=bFm8jJXLkqE" target="_blank">▶ Video</a></span></div>
+<div class="exercise"><span class="ex-name">5. Levator scapulae stretch</span><span class="ex-sets">30 sec each</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=CeOOkT2m8pY" target="_blank">▶ Video</a></span></div>
+<div class="exercise"><span class="ex-name">6. Thoracic spine rotation (lying)</span><span class="ex-sets">10 each side</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Xcx0LkO5J6Q" target="_blank">▶ Video</a></span></div>
+</div>
+</div>
+
+<!-- ═══════ MOVE PREVIEW ═══════ -->
+<div class="phase" id="preview">
+<div class="phase-title">Move Preview</div>
+<div class="phase-sub">Quick loop of the movement pattern for your main home moves. Glance at it between sets.</div>
+
+<div class="note" style="margin-bottom:16px">
+<strong>These show the path, not the technique.</strong> A simple loop can't teach bracing or knee tracking. Use it to recall which move is which, watch the full video, and film yourself from the side once a week to compare.
+</div>
+
+<div class="section-title">Dumbbell Upper Body</div>
+<div class="anim-grid">
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 101.5,64.0"><animate attributeName="points" dur="2.6s" values="100,106.0 101.5,64.0;100,106.0 101.5,64.0;100,106.0 101.5,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="101.5,64.0 114.7,85.2 122.4,61.5"><animate attributeName="points" dur="2.6s" values="101.5,64.0 114.7,85.2 122.4,61.5;101.5,64.0 104.1,39.2 104.1,14.2;101.5,64.0 114.7,85.2 122.4,61.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="101.8" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="101.8;101.8;101.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;54.0;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="122.4" cy="61.5" r="14"><animate attributeName="cx" dur="2.6s" values="122.4;104.1;122.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="61.5;14.2;61.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="122.4" cy="61.5" r="3.5"><animate attributeName="cx" dur="2.6s" values="122.4;104.1;122.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="61.5;14.2;61.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">DB Shoulder Press</div><div class="anim-cue">Brace core, press straight up, don't shrug</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.3 103.4,139.1 101.1,172.0"><animate attributeName="points" dur="2.6s" values="100,106.3 103.4,139.1 101.1,172.0;100,106.3 103.4,139.1 101.1,172.0;100,106.3 103.4,139.1 101.1,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.3 135.6,84.0"><animate attributeName="points" dur="2.6s" values="100,106.3 135.6,84.0;100,106.3 135.6,84.0;100,106.3 135.6,84.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="135.6,84.0 135.6,109.0 135.6,134.0"><animate attributeName="points" dur="2.6s" values="135.6,84.0 135.6,109.0 135.6,134.0;135.6,84.0 114.0,96.5 137.5,105.1;135.6,84.0 135.6,109.0 135.6,134.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="144.1" cy="78.7" r="10"><animate attributeName="cx" dur="2.6s" values="144.1;144.1;144.1" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="78.7;78.7;78.7" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="135.6" cy="134.0" r="7"><animate attributeName="cx" dur="2.6s" values="135.6;137.5;135.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="134.0;105.1;134.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="135.6" cy="134.0" r="3.5"><animate attributeName="cx" dur="2.6s" values="135.6;137.5;135.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="134.0;105.1;134.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Dumbbell Rows</div><div class="anim-cue">One hand braced, pull elbow to hip, no twisting</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 101.5,64.0"><animate attributeName="points" dur="2.6s" values="100,106.0 101.5,64.0;100,106.0 101.5,64.0;100,106.0 101.5,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="101.5,64.0 99.3,88.9 98.4,113.9"><animate attributeName="points" dur="2.6s" values="101.5,64.0 99.3,88.9 98.4,113.9;101.5,64.0 99.3,88.9 112.5,67.7;101.5,64.0 99.3,88.9 98.4,113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="101.8" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="101.8;101.8;101.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;54.0;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="98.4" cy="113.9" r="7"><animate attributeName="cx" dur="2.6s" values="98.4;112.5;98.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="113.9;67.7;113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="98.4" cy="113.9" r="3.5"><animate attributeName="cx" dur="2.6s" values="98.4;112.5;98.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="113.9;67.7;113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Bicep Curls</div><div class="anim-cue">Elbows locked at sides, no swinging</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+</div>
+
+<div class="section-title">Bodyweight</div>
+<div class="anim-grid">
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="153" x2="188" y2="153"/><polyline class="fig leg" points="120,118 149.1,133.5 178.3,149.0"><animate attributeName="points" dur="2.6s" values="120,118 149.1,133.5 178.3,149.0;120,128 150.6,140.4 181.2,152.7;120,118 149.1,133.5 178.3,149.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="120,118 80.5,103.6"><animate attributeName="points" dur="2.6s" values="120,118 80.5,103.6;120,128 80.5,113.6;120,118 80.5,103.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="80.5,103.6 81.4,128.6 80.5,153.6"><animate attributeName="points" dur="2.6s" values="80.5,103.6 81.4,128.6 80.5,153.6;80.5,113.6 68.0,135.3 82.0,156.0;80.5,103.6 81.4,128.6 80.5,153.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="71.1" cy="100.2" r="10"><animate attributeName="cx" dur="2.6s" values="71.1;71.1;71.1" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="100.2;110.2;100.2" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Push-ups</div><div class="anim-cue">Straight line head to heels, elbows ~45°</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="153" x2="188" y2="153"/><polyline class="fig leg" points="119,135 150.9,143.5 182.8,152.1"><animate attributeName="points" dur="2.6s" values="119,135 150.9,143.5 182.8,152.1;119,141 151.2,148.4 183.3,155.8;119,135 150.9,143.5 182.8,152.1" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="119,135 77.6,127.7"><animate attributeName="points" dur="2.6s" values="119,135 77.6,127.7;119,141 78.4,130.1;119,135 77.6,127.7" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="77.6,127.7 75.5,152.6 100.5,152.6"><animate attributeName="points" dur="2.6s" values="77.6,127.7 75.5,152.6 100.5,152.6;78.4,130.1 76.3,155.0 101.3,155.0;77.6,127.7 75.5,152.6 100.5,152.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="67.8" cy="126.0" r="10"><animate attributeName="cx" dur="2.6s" values="67.8;68.8;67.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="126.0;127.5;126.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Plank</div><div class="anim-cue">Ribs down, glutes tight, no sagging hips</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="153" x2="188" y2="153"/><polyline class="fig leg" points="120,148 120.0,115.0 153.0,115.0"><animate attributeName="points" dur="2.6s" values="120,148 120.0,115.0 153.0,115.0;120,148 148.6,131.5 181.1,125.8;120,148 120.0,115.0 153.0,115.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="120,148 78.0,148.0"><animate attributeName="points" dur="2.6s" values="120,148 78.0,148.0;120,148 78.0,148.0;120,148 78.0,148.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="78.0,148.0 78.9,123.0 78.9,98.0"><animate attributeName="points" dur="2.6s" values="78.0,148.0 78.9,123.0 78.9,98.0;78.0,148.0 61.9,128.8 40.3,116.3;78.0,148.0 78.9,123.0 78.9,98.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="68.0" cy="148.0" r="10"><animate attributeName="cx" dur="2.6s" values="68.0;68.0;68.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="148.0;148.0;148.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Dead Bugs</div><div class="anim-cue">Lower back glued to floor, move slow</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+</div>
+
+<div class="section-title">Lower Body</div>
+<div class="anim-grid">
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;96,137.2 128.3,144.0 110.8,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 101.5,64.0"><animate attributeName="points" dur="2.6s" values="100,106.0 101.5,64.0;96,137.2 107.6,96.8;100,106.0 101.5,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="101.5,64.0 114.0,85.7 132.5,68.9"><animate attributeName="points" dur="2.6s" values="101.5,64.0 114.0,85.7 132.5,68.9;107.6,96.8 120.1,118.4 138.7,101.7;101.5,64.0 114.0,85.7 132.5,68.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="101.8" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="101.8;110.3;101.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;87.2;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="132.5" cy="68.9" r="7"><animate attributeName="cx" dur="2.6s" values="132.5;138.7;132.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="68.9;101.7;68.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="132.5" cy="68.9" r="3.5"><animate attributeName="cx" dur="2.6s" values="132.5;138.7;132.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="68.9;101.7;68.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Goblet Squat</div><div class="anim-cue">Weight at chest, elbows inside knees, sit straight down</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=MeIiIdhvXT4" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;104,106.9 110.9,139.2 107.4,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 101.5,64.0"><animate attributeName="points" dur="2.6s" values="100,106.0 101.5,64.0;104,106.9 143.9,93.9;100,106.0 101.5,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="101.5,64.0 100.6,89.0 100.6,114.0"><animate attributeName="points" dur="2.6s" values="101.5,64.0 100.6,89.0 100.6,114.0;143.9,93.9 144.8,118.9 144.8,143.9;101.5,64.0 100.6,89.0 100.6,114.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="101.8" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="101.8;153.5;101.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;90.8;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="100.6" cy="114.0" r="14"><animate attributeName="cx" dur="2.6s" values="100.6;144.8;100.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="114.0;143.9;114.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="100.6" cy="114.0" r="3.5"><animate attributeName="cx" dur="2.6s" values="100.6;144.8;100.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="114.0;143.9;114.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Romanian Deadlift</div><div class="anim-cue">Soft knees, push hips back, feel the hamstrings</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=7j-2w4-P14I" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;100,123.9 128.0,141.4 115.6,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 101.5,64.0"><animate attributeName="points" dur="2.6s" values="100,106.0 101.5,64.0;100,123.9 102.9,82.0;100,106.0 101.5,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="101.5,64.0 99.3,88.9 98.4,113.9"><animate attributeName="points" dur="2.6s" values="101.5,64.0 99.3,88.9 98.4,113.9;102.9,82.0 100.8,106.9 99.9,131.9;101.5,64.0 99.3,88.9 98.4,113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="101.8" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="101.8;103.6;101.8" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;72.0;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="98.4" cy="113.9" r="7"><animate attributeName="cx" dur="2.6s" values="98.4;99.9;98.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="113.9;131.9;113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="98.4" cy="113.9" r="3.5"><animate attributeName="cx" dur="2.6s" values="98.4;99.9;98.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="113.9;131.9;113.9" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Walking Lunges</div><div class="anim-cue">Long step, back knee to floor, torso upright</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=L8fvypPrzzs" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,107.3 108.0,139.3 103.4,172.0"><animate attributeName="points" dur="2.6s" values="100,107.3 108.0,139.3 103.4,172.0;100,128.4 129.7,142.9 114.2,172.0;100,107.3 108.0,139.3 103.4,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,107.3 104.4,65.5"><animate attributeName="points" dur="2.6s" values="100,107.3 104.4,65.5;100,128.4 110.2,87.6;100,107.3 104.4,65.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="104.4,65.5 102.2,90.4 101.3,115.4"><animate attributeName="points" dur="2.6s" values="104.4,65.5 102.2,90.4 101.3,115.4;110.2,87.6 108.0,112.5 107.1,137.5;104.4,65.5 102.2,90.4 101.3,115.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="105.4" cy="55.6" r="10"><animate attributeName="cx" dur="2.6s" values="105.4;112.6;105.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="55.6;77.9;55.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="load" cx="101.3" cy="115.4" r="7"><animate attributeName="cx" dur="2.6s" values="101.3;107.1;101.3" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="115.4;137.5;115.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle><circle class="loadin" cx="101.3" cy="115.4" r="3.5"><animate attributeName="cx" dur="2.6s" values="101.3;107.1;101.3" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="115.4;137.5;115.4" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Bulgarian Split Squat</div><div class="anim-cue">Rear foot elevated, drop straight down</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=2C-uNgKwPLE" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+</div>
+
+<div class="section-title">Posture & Neck</div>
+<div class="anim-grid">
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><line class="rig" x1="150" y1="8" x2="150" y2="172"/><polyline class="fig leg" points="136,106.0 136.0,139.0 136.0,172.0"><animate attributeName="points" dur="2.6s" values="136,106.0 136.0,139.0 136.0,172.0;136,106.0 136.0,139.0 136.0,172.0;136,106.0 136.0,139.0 136.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="136,106.0 136.0,64.0"><animate attributeName="points" dur="2.6s" values="136,106.0 136.0,64.0;136,106.0 136.0,64.0;136,106.0 136.0,64.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="136.0,64.0 111.5,69.2 108.9,44.3"><animate attributeName="points" dur="2.6s" values="136.0,64.0 111.5,69.2 108.9,44.3;136.0,64.0 113.9,52.3 114.8,27.3;136.0,64.0 111.5,69.2 108.9,44.3" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="136.0" cy="54.0" r="10"><animate attributeName="cx" dur="2.6s" values="136.0;136.0;136.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="54.0;54.0;54.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Wall Angels</div><div class="anim-cue">Head, upper back and hips on the wall throughout</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+<div class="anim-card"><svg class="anim" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line class="floor" x1="12" y1="172" x2="188" y2="172"/><polyline class="fig leg" points="100,106.0 100.0,139.0 100.0,172.0"><animate attributeName="points" dur="2.6s" values="100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0;100,106.0 100.0,139.0 100.0,172.0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig spine" points="100,106.0 110.2,65.2"><animate attributeName="points" dur="2.6s" values="100,106.0 110.2,65.2;100,106.0 97.1,64.1;100,106.0 110.2,65.2" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><polyline class="fig arm" points="110.2,65.2 108.0,90.2 107.1,115.1"><animate attributeName="points" dur="2.6s" values="110.2,65.2 108.0,90.2 107.1,115.1;97.1,64.1 94.9,89.0 94.0,114.0;110.2,65.2 108.0,90.2 107.1,115.1" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></polyline><circle class="fig head" cx="112.6" cy="55.5" r="10"><animate attributeName="cx" dur="2.6s" values="112.6;96.4;112.6" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/><animate attributeName="cy" dur="2.6s" values="55.5;54.1;55.5" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.25 1;0.45 0 0.25 1" repeatCount="indefinite"/></circle></svg><div class="anim-name">Chin Tucks</div><div class="anim-cue">Slide the chin straight back, don't tilt down</div><div class="anim-link"><a href="https://www.youtube.com/watch?v=wQylqaCl8Zo" target="_blank" rel="noopener">&#9654; Full video</a></div></div>
+</div>
+</div>
+
+<!-- ═══════ FORM VIDEOS ═══════ -->
+<div class="phase" id="videos">
+<div class="phase-title">Exercise Form Videos</div>
+<div class="phase-sub">Watch these before your first session. Form > weight. Links marked with a search open YouTube results — pick a short demo from a coach.</div>
+<div class="section-title">Dumbbell Upper Body</div>
+<div class="week">
+<div class="exercise"><span class="ex-name">DB Floor Press (search)</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+floor+press+form" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Seated / Standing DB Shoulder Press</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Arnold Press</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6Z15_WdXmVw" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">One-arm DB Row</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">DB Pullover (search)</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=dumbbell+pullover+on+floor" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Bicep Curls</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Hammer Curls</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=zC3nLlEvin4" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Lateral Raises</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=3VcKaXpzqRo" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Rear Delt Flyes</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=EA7u4Q_8HQ0" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Overhead Tricep Extension</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=YbX7Wd8jQ-Q" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Tricep Kickbacks</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6SS6K3lAwZ8" target="_blank" rel="noopener">▶ Watch</a></span></div>
+</div>
+<div class="section-title">Dumbbell Lower Body</div>
+<div class="week">
+<div class="exercise"><span class="ex-name">Goblet Squat</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=MeIiIdhvXT4" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Romanian Deadlift</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=7j-2w4-P14I" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Walking Lunges</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=L8fvypPrzzs" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Reverse Lunges</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=xrPteyQLGAo" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Bulgarian Split Squat</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=2C-uNgKwPLE" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Step-ups</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=dQqApCGd5Ss" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Farmer's Walk</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=Fkzk_RqlYig" target="_blank" rel="noopener">▶ Watch</a></span></div>
+</div>
+<div class="section-title">Bodyweight & Core</div>
+<div class="week">
+<div class="exercise"><span class="ex-name">Push-ups (proper form)</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=IODxDxX7oi4" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Chair Dips</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=6kALZikXxLc" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Plank</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Dead Bugs</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=I5xbsA71v1A" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Bird Dogs</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wiFNA3sqjCA" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Mountain Climbers</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=nmwgirgXLYM" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Glute Bridge (search)</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=glute+bridge+exercise+form" target="_blank" rel="noopener">▶ Watch</a></span></div>
+</div>
+<div class="section-title">Posture & Neck</div>
+<div class="week">
+<div class="exercise"><span class="ex-name">Wall Angels</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=M3dMBCJn20E" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Chin Tucks</span><span class="ex-video"><a href="https://www.youtube.com/watch?v=wQylqaCl8Zo" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Prone Y-T-W Raises (search)</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=prone+YTW+raises+exercise" target="_blank" rel="noopener">▶ Watch</a></span></div>
+<div class="exercise"><span class="ex-name">Reverse Snow Angels (search)</span><span class="ex-video"><a href="https://www.youtube.com/results?search_query=reverse+snow+angels+exercise" target="_blank" rel="noopener">▶ Watch</a></span></div>
+</div>
+</div>
+
+<!-- ═══════ DAILY CHECKLIST ═══════ -->
+<div class="phase" id="checklist">
+<div class="phase-title">Daily Checklist</div>
+<div class="phase-sub">Tick these off every day. Consistency wins.</div>
+
+<div class="checklist">
+<div class="check-item"><input type="checkbox"> 3-4 liters water</div>
+<div class="check-item"><input type="checkbox"> 5 min neck routine</div>
+<div class="check-item"><input type="checkbox"> No sugar in tea/coffee</div>
+<div class="check-item"><input type="checkbox"> 1 serving nuts (almonds/walnuts)</div>
+<div class="check-item"><input type="checkbox"> 2-3 cups green tea</div>
+<div class="check-item"><input type="checkbox"> 1 tbsp flaxseeds</div>
+<div class="check-item"><input type="checkbox"> 2 raw garlic cloves</div>
+<div class="check-item"><input type="checkbox"> 7+ hours sleep</div>
+<div class="check-item"><input type="checkbox"> No screen 30 min before bed</div>
+<div class="check-item"><input type="checkbox"> 10,000 steps (including workout)</div>
+<div class="check-item"><input type="checkbox"> 10 min meditation</div>
+<div class="check-item"><input type="checkbox"> Protein in every meal</div>
+</div>
+</div>
+
+<!-- ═══════ TRACK PROGRESS ═══════ -->
+<div class="phase" id="track">
+<div class="phase-title">Track Progress</div>
+<div class="phase-sub">Measure on Day 1 and every Sunday morning (empty stomach).</div>
+
+<div class="progress">
+<h3>What to measure</h3>
+<div class="progress-row"><span>Weight</span><span>Morning, empty stomach</span></div>
+<div class="progress-row"><span>Waist (at navel)</span><span>Tape measure</span></div>
+<div class="progress-row"><span>Energy level</span><span>1-10 scale</span></div>
+<div class="progress-row"><span>Neck pain</span><span>1-10 scale</span></div>
+<div class="progress-row"><span>Hours of sleep</span><span>Average for week</span></div>
+</div>
+
+<div class="progress">
+<h3>Expected results after 3 months</h3>
+<div class="progress-row"><span>Cholesterol (LDL)</span><span style="color:#34c759;font-weight:700">↓ 10-15% reduction</span></div>
+<div class="progress-row"><span>Waist circumference</span><span style="color:#34c759;font-weight:700">↓ 2-4 inches</span></div>
+<div class="progress-row"><span>Energy level</span><span style="color:#34c759;font-weight:700">↑ 7-8/10 (from 4-5)</span></div>
+<div class="progress-row"><span>Neck pain</span><span style="color:#34c759;font-weight:700">↓ Significantly reduced or gone</span></div>
+<div class="progress-row"><span>Sleep quality</span><span style="color:#34c759;font-weight:700">↑ Deeper, more restful</span></div>
+<div class="progress-row"><span>Strength</span><span style="color:#34c759;font-weight:700">↑ 2-3x starting weights</span></div>
+</div>
+
+<div class="note" style="margin-top:16px">
+<strong>Important milestones:</strong><br>
+Week 2: Soreness reduces, habit forming<br>
+Week 4: Energy improvement noticeable<br>
+Week 6: Visible body changes begin<br>
+Week 8: Clothes fit differently<br>
+Week 12: Get blood work done — compare cholesterol<br>
+Take a photo on Day 1. You'll thank yourself.
+</div>
+
+<div class="note" style="margin-top:12px;background:#fce4ec">
+<strong>Disclaimer:</strong> I'm an AI, not a certified trainer or nutritionist. This plan is based on general fitness knowledge. Consult your doctor before starting, especially regarding cholesterol medication interactions. Film yourself or have a trainer check your form once on goblet squats, RDLs and rows.
+</div>
+</div>
+
+</div>
+
+<script>
+/* Progressive enhancement only - tabs already work via CSS if this never runs. */
+(function () {
+  try {
+    var bar = document.getElementById('tabs');
+    var radios = document.querySelectorAll('.tab-radio');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener('change', function () {
+        if (!this.checked) return;
+        window.scrollTo(0, 0);
+        var lbl = bar.querySelector('label[for="' + this.id + '"]');
+        if (!lbl) return;
+        try { lbl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
+        catch (e) { bar.scrollLeft = lbl.offsetLeft - (bar.clientWidth - lbl.clientWidth) / 2; }
+      });
+    }
+  } catch (e) {}
+})();
+
+/* Meditation timer */
+(function () {
+  try {
+    var box = document.getElementById('medTimer');
+    if (!box) return;
+    box.style.display = 'block';
+    var steps = [60, 120, 180, 180, 60];
+    var names = ['Arrive', 'Box breathing', 'Body scan', 'Breath counting', 'Close'];
+    var total = 600, elapsed = 0, startTs = 0, base = 0, timer = null, lastIdx = -1;
+    var clock = document.getElementById('tClock'), stepEl = document.getElementById('tStep');
+    var btn = document.getElementById('tStart'), reset = document.getElementById('tReset');
+    function fmt(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+    function idxAt(t) { var acc = 0; for (var i = 0; i < steps.length; i++) { acc += steps[i]; if (t < acc) return i; } return steps.length - 1; }
+    function mark(idx) {
+      for (var i = 0; i < steps.length; i++) {
+        var el = document.getElementById('med-' + i);
+        if (el) el.className = 'med-step' + (i === idx ? ' active' : '');
+      }
+    }
+    function render() {
+      clock.textContent = fmt(total - elapsed);
+      if (elapsed >= total) { stop(); stepEl.textContent = 'Done — well sat.'; mark(-1); lastIdx = -1; btn.textContent = 'Start'; elapsed = 0; base = 0; return; }
+      var idx = idxAt(elapsed);
+      if (idx !== lastIdx) {
+        if (lastIdx !== -1 && navigator.vibrate) { try { navigator.vibrate(200); } catch (e) {} }
+        lastIdx = idx; mark(idx);
+        var el = document.getElementById('med-' + idx);
+        if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+      }
+      stepEl.textContent = 'Step ' + (idx + 1) + ' of 5 · ' + names[idx];
+    }
+    function tick() { elapsed = base + (Date.now() - startTs) / 1000; render(); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    btn.addEventListener('click', function () {
+      if (timer) { stop(); base = elapsed; btn.textContent = 'Resume'; stepEl.textContent = 'Paused'; return; }
+      startTs = Date.now(); timer = setInterval(tick, 250); btn.textContent = 'Pause'; tick();
+    });
+    reset.addEventListener('click', function () {
+      stop(); elapsed = 0; base = 0; lastIdx = -1; mark(-1);
+      clock.textContent = '10:00'; stepEl.textContent = 'Ready when you are'; btn.textContent = 'Start';
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

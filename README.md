@@ -34,3 +34,9 @@ section appears once any entry has `done: true`. The mood board rolls on its own
 
 ## Made memories
 Brajesh's own photos, in `memories` in `data.json`: `img` (key in img/, saved as `m_NN.webp`), `caption` (short, handwritten on the frame), `ratio` (width/height, frame shape), `added`. Shown in the film strip at the bottom of Experiences, newest first; it drifts on its own and can be swiped by hand.
+
+## Random stuff (added 9 Dec 2026)
+A "random stuff" list sits in the footer of the Category tab, under the "wishlink." wordmark (hidden on the other tabs). Each row is a number, a name and a thin arrow, and opens a separate page in the repo root:
+1. `home-workout.html` — Brajesh's 3-month home workout & diet plan (his own file, plus a "← wishlink" button in the header)
+2. `books.html` — empty for now (reading now / want to read / read)
+Every sub-page needs a way back to `./`, because the home-screen web app has no browser back button. To add another page: create the HTML file and add an `<a>` row to `.rnd` in template.html, then run `python build.py`.
