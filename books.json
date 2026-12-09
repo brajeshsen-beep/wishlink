@@ -24,7 +24,7 @@
    "s": "toread",
    "c": "101-essays-that-will-change-the-way-you",
    "tint": "#0c2331",
-   "r": 1.5
+   "r": 1.662
   },
   {
    "t": "11 Rules for Life: Secrets to Level Up",
@@ -32,7 +32,7 @@
    "s": "toread",
    "c": "11-rules-for-life-secrets-to-level-up",
    "tint": "#dfdcdc",
-   "r": 1.37
+   "r": 1.511
   },
   {
    "t": "1929",
@@ -56,7 +56,7 @@
    "s": "toread",
    "c": "a-big-book-of-small-ideas-50-creations-b",
    "tint": "#fef073",
-   "r": 1.5
+   "r": 1.772
   },
   {
    "t": "A Brief History of Time",
@@ -152,7 +152,7 @@
    "s": "toread",
    "c": "digital-minimalism",
    "tint": "#d4f0fe",
-   "r": 1.0
+   "r": 1.568
   },
   {
    "t": "Finance for Non Finance",
@@ -256,7 +256,7 @@
    "s": "toread",
    "c": "surrounded-by-idiots",
    "tint": "#b7bcb4",
-   "r": 1.391
+   "r": 1.635
   },
   {
    "t": "The Accidental Billionaires",
@@ -376,7 +376,7 @@
    "s": "toread",
    "c": "unseen-the-making-of-zomato",
    "tint": "#1d1b1e",
-   "r": 1.401
+   "r": 1.784
   },
   {
    "t": "What If?",
@@ -616,7 +616,7 @@
    "s": "read",
    "c": "the-power-of-your-subconscious-mind",
    "tint": "#c6a29f",
-   "r": 1.081
+   "r": 1.686
   },
   {
    "t": "The Quotable Tycoon",
@@ -680,7 +680,7 @@
    "s": "read",
    "c": "writing-without-bullshit",
    "tint": "#232f55",
-   "r": 0.6
+   "r": 1.504
   }
  ]
 }
