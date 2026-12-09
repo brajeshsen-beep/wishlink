@@ -8,7 +8,8 @@
    "s": "reading",
    "c": "the-art-of-spending-money",
    "tint": "#ddeadf",
-   "r": 1.601
+   "r": 1.601,
+   "g": "Personal finance"
   },
   {
    "t": "1000+ Little Habits of Happy, Successful Relationships",
@@ -16,7 +17,8 @@
    "s": "toread",
    "c": "1000-little-habits-of-happy-successful-r",
    "tint": "#fd748e",
-   "r": 1.5
+   "r": 1.5,
+   "g": "Relationships"
   },
   {
    "t": "101 Essays That Will Change the Way You Think",
@@ -24,7 +26,8 @@
    "s": "toread",
    "c": "101-essays-that-will-change-the-way-you",
    "tint": "#0c2331",
-   "r": 1.662
+   "r": 1.662,
+   "g": "Essays"
   },
   {
    "t": "11 Rules for Life: Secrets to Level Up",
@@ -32,7 +35,8 @@
    "s": "toread",
    "c": "11-rules-for-life-secrets-to-level-up",
    "tint": "#dfdcdc",
-   "r": 1.511
+   "r": 1.511,
+   "g": "Self-help"
   },
   {
    "t": "1929",
@@ -40,7 +44,8 @@
    "s": "toread",
    "c": "1929",
    "tint": "#ee2418",
-   "r": 1.509
+   "r": 1.509,
+   "g": "History"
   },
   {
    "t": "40 Days of Dating: An Experiment",
@@ -48,7 +53,8 @@
    "s": "toread",
    "c": "40-days-of-dating-an-experiment",
    "tint": "#ff3e2f",
-   "r": 1.327
+   "r": 1.327,
+   "g": "Memoir"
   },
   {
    "t": "A Big Book of Small Ideas: 50 Creations by Nendo",
@@ -56,7 +62,8 @@
    "s": "toread",
    "c": "a-big-book-of-small-ideas-50-creations-b",
    "tint": "#fef073",
-   "r": 1.772
+   "r": 1.772,
+   "g": "Design"
   },
   {
    "t": "A Brief History of Time",
@@ -64,7 +71,8 @@
    "s": "toread",
    "c": "a-brief-history-of-time",
    "tint": "#392121",
-   "r": 1.559
+   "r": 1.559,
+   "g": "Science"
   },
   {
    "t": "A Guardian and a Thief",
@@ -72,7 +80,8 @@
    "s": "toread",
    "c": "a-guardian-and-a-thief",
    "tint": "#f1dcad",
-   "r": 1.508
+   "r": 1.508,
+   "g": "Fiction"
   },
   {
    "t": "Am I Overthinking This?",
@@ -80,7 +89,8 @@
    "s": "toread",
    "c": "am-i-overthinking-this",
    "tint": "#cbeffc",
-   "r": 1.5
+   "r": 1.5,
+   "g": "Humour"
   },
   {
    "t": "Atmosphere",
@@ -88,7 +98,8 @@
    "s": "toread",
    "c": "atmosphere",
    "tint": "#87c4dd",
-   "r": 1.52
+   "r": 1.52,
+   "g": "Fiction"
   },
   {
    "t": "Build",
@@ -96,7 +107,8 @@
    "s": "toread",
    "c": "build",
    "tint": "#c0c0c0",
-   "r": 1.599
+   "r": 1.599,
+   "g": "Business"
   },
   {
    "t": "Carbon",
@@ -104,7 +116,8 @@
    "s": "toread",
    "c": "carbon",
    "tint": "#314638",
-   "r": 1.5
+   "r": 1.5,
+   "g": "Environment"
   },
   {
    "t": "Clear Thinking",
@@ -112,7 +125,8 @@
    "s": "toread",
    "c": "clear-thinking",
    "tint": "#b7dbe7",
-   "r": 1.538
+   "r": 1.538,
+   "g": "Thinking"
   },
   {
    "t": "Copywriting Is...",
@@ -120,7 +134,8 @@
    "s": "toread",
    "c": "copywriting-is",
    "tint": "#feed01",
-   "r": 1.537
+   "r": 1.537,
+   "g": "Writing"
   },
   {
    "t": "Creating Signature Stories",
@@ -128,7 +143,8 @@
    "s": "toread",
    "c": "creating-signature-stories",
    "tint": "#bd4f31",
-   "r": 1.531
+   "r": 1.531,
+   "g": "Marketing"
   },
   {
    "t": "Creative Acts for Curious People",
@@ -136,7 +152,8 @@
    "s": "toread",
    "c": "creative-acts-for-curious-people",
    "tint": "#78665a",
-   "r": 1.322
+   "r": 1.322,
+   "g": "Creativity"
   },
   {
    "t": "Dance First. Think Later.",
@@ -144,7 +161,8 @@
    "s": "toread",
    "c": "dance-first-think-later",
    "tint": "#fefa00",
-   "r": 1.499
+   "r": 1.499,
+   "g": "Life advice"
   },
   {
    "t": "Digital Minimalism",
@@ -152,7 +170,8 @@
    "s": "toread",
    "c": "digital-minimalism",
    "tint": "#d4f0fe",
-   "r": 1.568
+   "r": 1.568,
+   "g": "Productivity"
   },
   {
    "t": "Finance for Non Finance",
@@ -160,7 +179,8 @@
    "s": "toread",
    "c": "finance-for-non-finance",
    "tint": "#e9e1de",
-   "r": 1.523
+   "r": 1.523,
+   "g": "Finance"
   },
   {
    "t": "Founders at Work",
@@ -168,7 +188,8 @@
    "s": "toread",
    "c": "founders-at-work",
    "tint": "#f8c53f",
-   "r": 1.51
+   "r": 1.51,
+   "g": "Startups"
   },
   {
    "t": "Four Thousand Weeks",
@@ -176,7 +197,8 @@
    "s": "toread",
    "c": "four-thousand-weeks",
    "tint": "#1488ab",
-   "r": 1.531
+   "r": 1.531,
+   "g": "Productivity"
   },
   {
    "t": "Great at Work",
@@ -184,7 +206,8 @@
    "s": "toread",
    "c": "great-at-work",
    "tint": "#ee1c25",
-   "r": 1.523
+   "r": 1.523,
+   "g": "Work"
   },
   {
    "t": "How to Take Smart Notes",
@@ -192,7 +215,8 @@
    "s": "toread",
    "c": "how-to-take-smart-notes",
    "tint": "#f2e79b",
-   "r": 1.523
+   "r": 1.523,
+   "g": "Productivity"
   },
   {
    "t": "Inward",
@@ -200,7 +224,8 @@
    "s": "toread",
    "c": "inward",
    "tint": "#dbccc7",
-   "r": 1.447
+   "r": 1.447,
+   "g": "Poetry"
   },
   {
    "t": "It Was the Best of Sentences, It Was the Worst of Sentences",
@@ -208,7 +233,8 @@
    "s": "toread",
    "c": "it-was-the-best-of-sentences-it-was-the",
    "tint": "#77553d",
-   "r": 1.401
+   "r": 1.401,
+   "g": "Writing"
   },
   {
    "t": "Microcopy: The Complete Guide",
@@ -216,7 +242,8 @@
    "s": "toread",
    "c": "microcopy-the-complete-guide",
    "tint": "#00bff5",
-   "r": 1.404
+   "r": 1.404,
+   "g": "Writing"
   },
   {
    "t": "Other Minds",
@@ -224,7 +251,8 @@
    "s": "toread",
    "c": "other-minds",
    "tint": "#b39a84",
-   "r": 1.534
+   "r": 1.534,
+   "g": "Science"
   },
   {
    "t": "Power vs. Force",
@@ -232,7 +260,8 @@
    "s": "toread",
    "c": "power-vs-force",
    "tint": "#202121",
-   "r": 1.554
+   "r": 1.554,
+   "g": "Spirituality"
   },
   {
    "t": "REWIRE",
@@ -240,7 +269,8 @@
    "s": "toread",
    "c": "rewire",
    "tint": "#d6a380",
-   "r": 1.609
+   "r": 1.609,
+   "g": "Psychology"
   },
   {
    "t": "Several Short Sentences About Writing",
@@ -248,7 +278,8 @@
    "s": "toread",
    "c": "several-short-sentences-about-writing",
    "tint": "#e0e2e3",
-   "r": 1.542
+   "r": 1.542,
+   "g": "Writing"
   },
   {
    "t": "Surrounded by Idiots",
@@ -256,7 +287,8 @@
    "s": "toread",
    "c": "surrounded-by-idiots",
    "tint": "#b7bcb4",
-   "r": 1.635
+   "r": 1.635,
+   "g": "Psychology"
   },
   {
    "t": "The Accidental Billionaires",
@@ -264,7 +296,8 @@
    "s": "toread",
    "c": "the-accidental-billionaires",
    "tint": "#29292b",
-   "r": 1.538
+   "r": 1.538,
+   "g": "Business"
   },
   {
    "t": "The Choice Factory",
@@ -272,7 +305,8 @@
    "s": "toread",
    "c": "the-choice-factory",
    "tint": "#22232b",
-   "r": 1.543
+   "r": 1.543,
+   "g": "Marketing"
   },
   {
    "t": "The Communication Book",
@@ -280,7 +314,8 @@
    "s": "toread",
    "c": "the-communication-book",
    "tint": "#cccecf",
-   "r": 1.545
+   "r": 1.545,
+   "g": "Communication"
   },
   {
    "t": "The Hitchhiker's Guide to the Galaxy",
@@ -288,7 +323,8 @@
    "s": "toread",
    "c": "the-hitchhikers-guide-to-the-galaxy",
    "tint": "#2b7388",
-   "r": 1.592
+   "r": 1.592,
+   "g": "Sci-fi"
   },
   {
    "t": "The Let Them Theory",
@@ -296,7 +332,8 @@
    "s": "toread",
    "c": "the-let-them-theory",
    "tint": "#08c147",
-   "r": 1.511
+   "r": 1.511,
+   "g": "Self-help"
   },
   {
    "t": "The Narrative Brain",
@@ -304,7 +341,8 @@
    "s": "toread",
    "c": "the-narrative-brain",
    "tint": "#ef4234",
-   "r": 1.546
+   "r": 1.546,
+   "g": "Psychology"
   },
   {
    "t": "The Pathless Path",
@@ -312,7 +350,8 @@
    "s": "toread",
    "c": "the-pathless-path",
    "tint": "#137fa3",
-   "r": 1.543
+   "r": 1.543,
+   "g": "Career"
   },
   {
    "t": "The Persuasive Patterns Workshop Playbook",
@@ -320,7 +359,8 @@
    "s": "toread",
    "c": "the-persuasive-patterns-workshop-playboo",
    "tint": "#84a5a7",
-   "r": 1.401
+   "r": 1.401,
+   "g": "Design"
   },
   {
    "t": "The Psychology Book",
@@ -328,7 +368,8 @@
    "s": "toread",
    "c": "the-psychology-book",
    "tint": "#e52515",
-   "r": 1.189
+   "r": 1.189,
+   "g": "Psychology"
   },
   {
    "t": "The Xiaomi Way",
@@ -336,7 +377,8 @@
    "s": "toread",
    "c": "the-xiaomi-way",
    "tint": "#f04f23",
-   "r": 1.493
+   "r": 1.493,
+   "g": "Business"
   },
   {
    "t": "Therapy Toolkit",
@@ -344,7 +386,8 @@
    "s": "toread",
    "c": "therapy-toolkit",
    "tint": "#0c0e9f",
-   "r": 1.333
+   "r": 1.333,
+   "g": "Wellbeing"
   },
   {
    "t": "Think Again",
@@ -352,7 +395,8 @@
    "s": "toread",
    "c": "think-again",
    "tint": "#cde4ec",
-   "r": 1.511
+   "r": 1.511,
+   "g": "Thinking"
   },
   {
    "t": "Tiny Experiments",
@@ -360,7 +404,8 @@
    "s": "toread",
    "c": "tiny-experiments",
    "tint": "#c9c8bf",
-   "r": 1.585
+   "r": 1.585,
+   "g": "Self-help"
   },
   {
    "t": "Trillion Dollar Coach",
@@ -368,7 +413,8 @@
    "s": "toread",
    "c": "trillion-dollar-coach",
    "tint": "#d78743",
-   "r": 1.535
+   "r": 1.535,
+   "g": "Leadership"
   },
   {
    "t": "Unseen: The Making of Zomato",
@@ -376,7 +422,8 @@
    "s": "toread",
    "c": "unseen-the-making-of-zomato",
    "tint": "#1d1b1e",
-   "r": 1.784
+   "r": 1.784,
+   "g": "Biography"
   },
   {
    "t": "What If?",
@@ -384,7 +431,8 @@
    "s": "toread",
    "c": "what-if",
    "tint": "#d6c7ba",
-   "r": 1.289
+   "r": 1.289,
+   "g": "Science"
   },
   {
    "t": "Why Greatness Cannot Be Planned",
@@ -392,7 +440,8 @@
    "s": "toread",
    "c": "why-greatness-cannot-be-planned",
    "tint": "#c7d8e2",
-   "r": 1.505
+   "r": 1.505,
+   "g": "Thinking"
   },
   {
    "t": "50 Physics Ideas You Really Need to Know",
@@ -400,7 +449,8 @@
    "s": "read",
    "c": "50-physics-ideas-you-really-need-to-know",
    "tint": "#f4e1c5",
-   "r": 1.17
+   "r": 1.17,
+   "g": "Science"
   },
   {
    "t": "Astrophysics for People in a Hurry",
@@ -408,7 +458,8 @@
    "s": "read",
    "c": "astrophysics-for-people-in-a-hurry",
    "tint": "#294751",
-   "r": 1.623
+   "r": 1.623,
+   "g": "Science"
   },
   {
    "t": "Atomic Habits",
@@ -416,7 +467,8 @@
    "s": "read",
    "c": "atomic-habits",
    "tint": "#c2ac8c",
-   "r": 1.54
+   "r": 1.54,
+   "g": "Self-help"
   },
   {
    "t": "Do the Work",
@@ -424,7 +476,8 @@
    "s": "read",
    "c": "do-the-work",
    "tint": "#beb6a9",
-   "r": 1.742
+   "r": 1.742,
+   "g": "Creativity"
   },
   {
    "t": "Eat That Frog!",
@@ -432,7 +485,8 @@
    "s": "read",
    "c": "eat-that-frog",
    "tint": "#121b27",
-   "r": 1.626
+   "r": 1.626,
+   "g": "Productivity"
   },
   {
    "t": "Gung Ho!",
@@ -440,7 +494,8 @@
    "s": "read",
    "c": "gung-ho",
    "tint": "#8d4a45",
-   "r": 1.61
+   "r": 1.61,
+   "g": "Leadership"
   },
   {
    "t": "How to Win Friends and Influence People",
@@ -448,7 +503,8 @@
    "s": "read",
    "c": "how-to-win-friends-and-influence-people",
    "tint": "#fe0000",
-   "r": 1.545
+   "r": 1.545,
+   "g": "Communication"
   },
   {
    "t": "Ideas Are Your Only Currency",
@@ -456,7 +512,8 @@
    "s": "read",
    "c": "ideas-are-your-only-currency",
    "tint": "#f0c310",
-   "r": 1.537
+   "r": 1.537,
+   "g": "Creativity"
   },
   {
    "t": "Ikigai",
@@ -464,7 +521,8 @@
    "s": "read",
    "c": "ikigai",
    "tint": "#cbe2eb",
-   "r": 1.398
+   "r": 1.398,
+   "g": "Philosophy"
   },
   {
    "t": "Inner Engineering",
@@ -472,7 +530,8 @@
    "s": "read",
    "c": "inner-engineering",
    "tint": "#1e4a6a",
-   "r": 1.596
+   "r": 1.596,
+   "g": "Spirituality"
   },
   {
    "t": "Let's Build a Company",
@@ -480,7 +539,8 @@
    "s": "read",
    "c": "lets-build-a-company",
    "tint": "#ee2e2b",
-   "r": 1.54
+   "r": 1.54,
+   "g": "Startups"
   },
   {
    "t": "Let's Talk Money",
@@ -488,7 +548,8 @@
    "s": "read",
    "c": "lets-talk-money",
    "tint": "#d02b29",
-   "r": 1.538
+   "r": 1.538,
+   "g": "Personal finance"
   },
   {
    "t": "Mahabharata Unravelled-I",
@@ -496,7 +557,8 @@
    "s": "read",
    "c": "mahabharata-unravelled-i",
    "tint": "#68717e",
-   "r": 1.596
+   "r": 1.596,
+   "g": "Mythology"
   },
   {
    "t": "Marvel Greatest Comics",
@@ -504,7 +566,8 @@
    "s": "read",
    "c": "marvel-greatest-comics",
    "tint": "#e89a9c",
-   "r": 1.186
+   "r": 1.186,
+   "g": "Comics"
   },
   {
    "t": "Mindset",
@@ -512,7 +575,8 @@
    "s": "read",
    "c": "mindset",
    "tint": "#ffffff",
-   "r": 1.571
+   "r": 1.571,
+   "g": "Psychology"
   },
   {
    "t": "Steal Like an Artist",
@@ -520,7 +584,8 @@
    "s": "read",
    "c": "steal-like-an-artist",
    "tint": "#231f20",
-   "r": 0.995
+   "r": 0.995,
+   "g": "Creativity"
   },
   {
    "t": "The Alchemist",
@@ -528,7 +593,8 @@
    "s": "read",
    "c": "the-alchemist",
    "tint": "#e75725",
-   "r": 1.513
+   "r": 1.513,
+   "g": "Fiction"
   },
   {
    "t": "The Almanack of Naval Ravikant",
@@ -536,7 +602,8 @@
    "s": "read",
    "c": "the-almanack-of-naval-ravikant",
    "tint": "#ffffff",
-   "r": 1.529
+   "r": 1.529,
+   "g": "Philosophy"
   },
   {
    "t": "The Art of War",
@@ -544,7 +611,8 @@
    "s": "read",
    "c": "the-art-of-war",
    "tint": "#1f1712",
-   "r": 1.643
+   "r": 1.643,
+   "g": "Strategy"
   },
   {
    "t": "The Checklist Manifesto",
@@ -552,7 +620,8 @@
    "s": "read",
    "c": "the-checklist-manifesto",
    "tint": "#eef1d0",
-   "r": 1.534
+   "r": 1.534,
+   "g": "Work"
   },
   {
    "t": "The Courage to Be Disliked",
@@ -560,7 +629,8 @@
    "s": "read",
    "c": "the-courage-to-be-disliked",
    "tint": "#ff3222",
-   "r": 1.531
+   "r": 1.531,
+   "g": "Philosophy"
   },
   {
    "t": "The Design of Everyday Things",
@@ -568,7 +638,8 @@
    "s": "read",
    "c": "the-design-of-everyday-things",
    "tint": "#fbdf36",
-   "r": 1.5
+   "r": 1.5,
+   "g": "Design"
   },
   {
    "t": "The Magic",
@@ -576,7 +647,8 @@
    "s": "read",
    "c": "the-magic",
    "tint": "#3f2119",
-   "r": 1.499
+   "r": 1.499,
+   "g": "Spirituality"
   },
   {
    "t": "The Making of a Manager",
@@ -584,7 +656,8 @@
    "s": "read",
    "c": "the-making-of-a-manager",
    "tint": "#7ac8d5",
-   "r": 1.601
+   "r": 1.601,
+   "g": "Leadership"
   },
   {
    "t": "The Midnight Library",
@@ -592,7 +665,8 @@
    "s": "read",
    "c": "the-midnight-library",
    "tint": "#010f34",
-   "r": 1.5
+   "r": 1.5,
+   "g": "Fiction"
   },
   {
    "t": "The Palace of Illusions",
@@ -600,7 +674,8 @@
    "s": "read",
    "c": "the-palace-of-illusions",
    "tint": "#506838",
-   "r": 1.567
+   "r": 1.567,
+   "g": "Mythology"
   },
   {
    "t": "The Power of Now",
@@ -608,7 +683,8 @@
    "s": "read",
    "c": "the-power-of-now",
    "tint": "#99c4be",
-   "r": 1.546
+   "r": 1.546,
+   "g": "Spirituality"
   },
   {
    "t": "The Power of Your Subconscious Mind",
@@ -616,7 +692,8 @@
    "s": "read",
    "c": "the-power-of-your-subconscious-mind",
    "tint": "#c6a29f",
-   "r": 1.686
+   "r": 1.686,
+   "g": "Self-help"
   },
   {
    "t": "The Quotable Tycoon",
@@ -624,7 +701,8 @@
    "s": "read",
    "c": "the-quotable-tycoon",
    "tint": "#c84c45",
-   "r": 1.408
+   "r": 1.408,
+   "g": "Business"
   },
   {
    "t": "The Science of Getting Rich",
@@ -632,7 +710,8 @@
    "s": "read",
    "c": "the-science-of-getting-rich",
    "tint": "#a86553",
-   "r": 1.585
+   "r": 1.585,
+   "g": "Self-help"
   },
   {
    "t": "The Secret Millionaire Blueprint",
@@ -640,7 +719,8 @@
    "s": "read",
    "c": "the-secret-millionaire-blueprint",
    "tint": "#15171c",
-   "r": 1.515
+   "r": 1.515,
+   "g": "Personal finance"
   },
   {
    "t": "The Subtle Art of Not Giving a F*ck",
@@ -648,7 +728,8 @@
    "s": "read",
    "c": "the-subtle-art-of-not-giving-a-f-ck",
    "tint": "#fd5001",
-   "r": 1.499
+   "r": 1.499,
+   "g": "Self-help"
   },
   {
    "t": "Thing Explainer",
@@ -656,7 +737,8 @@
    "s": "read",
    "c": "thing-explainer",
    "tint": "#765a78",
-   "r": 1.44
+   "r": 1.44,
+   "g": "Science"
   },
   {
    "t": "Tuesdays with Morrie",
@@ -664,7 +746,8 @@
    "s": "read",
    "c": "tuesdays-with-morrie",
    "tint": "#f9e9c8",
-   "r": 1.648
+   "r": 1.648,
+   "g": "Memoir"
   },
   {
    "t": "Unposted Letter",
@@ -672,7 +755,8 @@
    "s": "read",
    "c": "unposted-letter",
    "tint": "#4c3c32",
-   "r": 1.48
+   "r": 1.48,
+   "g": "Spirituality"
   },
   {
    "t": "Writing Without Bullshit",
@@ -680,7 +764,8 @@
    "s": "read",
    "c": "writing-without-bullshit",
    "tint": "#232f55",
-   "r": 1.504
+   "r": 1.504,
+   "g": "Writing"
   }
  ]
 }
