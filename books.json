@@ -1,0 +1,686 @@
+{
+ "source": "https://brajeshsen.com/bookshelf",
+ "updated": "2026-12-09",
+ "books": [
+  {
+   "t": "The Art of Spending Money",
+   "a": "Morgan Housel",
+   "s": "reading",
+   "c": "the-art-of-spending-money",
+   "tint": "#ddeadf",
+   "r": 1.601
+  },
+  {
+   "t": "1000+ Little Habits of Happy, Successful Relationships",
+   "a": "Marc & Angel Chernoff",
+   "s": "toread",
+   "c": "1000-little-habits-of-happy-successful-r",
+   "tint": "#fd748e",
+   "r": 1.5
+  },
+  {
+   "t": "101 Essays That Will Change the Way You Think",
+   "a": "Brianna Wiest",
+   "s": "toread",
+   "c": "101-essays-that-will-change-the-way-you",
+   "tint": "#0c2331",
+   "r": 1.5
+  },
+  {
+   "t": "11 Rules for Life: Secrets to Level Up",
+   "a": "Chetan Bhagat",
+   "s": "toread",
+   "c": "11-rules-for-life-secrets-to-level-up",
+   "tint": "#dfdcdc",
+   "r": 1.37
+  },
+  {
+   "t": "1929",
+   "a": "Andrew Ross Sorkin",
+   "s": "toread",
+   "c": "1929",
+   "tint": "#ee2418",
+   "r": 1.509
+  },
+  {
+   "t": "40 Days of Dating: An Experiment",
+   "a": "Timothy Goodman & Jessica Walsh",
+   "s": "toread",
+   "c": "40-days-of-dating-an-experiment",
+   "tint": "#ff3e2f",
+   "r": 1.327
+  },
+  {
+   "t": "A Big Book of Small Ideas: 50 Creations by Nendo",
+   "a": "Oki Sato with Geneviève Gallot",
+   "s": "toread",
+   "c": "a-big-book-of-small-ideas-50-creations-b",
+   "tint": "#fef073",
+   "r": 1.5
+  },
+  {
+   "t": "A Brief History of Time",
+   "a": "Stephen Hawking",
+   "s": "toread",
+   "c": "a-brief-history-of-time",
+   "tint": "#392121",
+   "r": 1.559
+  },
+  {
+   "t": "A Guardian and a Thief",
+   "a": "Megha Majumdar",
+   "s": "toread",
+   "c": "a-guardian-and-a-thief",
+   "tint": "#f1dcad",
+   "r": 1.508
+  },
+  {
+   "t": "Am I Overthinking This?",
+   "a": "Michelle Rial",
+   "s": "toread",
+   "c": "am-i-overthinking-this",
+   "tint": "#cbeffc",
+   "r": 1.5
+  },
+  {
+   "t": "Atmosphere",
+   "a": "Taylor Jenkins Reid",
+   "s": "toread",
+   "c": "atmosphere",
+   "tint": "#87c4dd",
+   "r": 1.52
+  },
+  {
+   "t": "Build",
+   "a": "Tony Fadell",
+   "s": "toread",
+   "c": "build",
+   "tint": "#c0c0c0",
+   "r": 1.599
+  },
+  {
+   "t": "Carbon",
+   "a": "Paul Hawken",
+   "s": "toread",
+   "c": "carbon",
+   "tint": "#314638",
+   "r": 1.5
+  },
+  {
+   "t": "Clear Thinking",
+   "a": "Shane Parrish",
+   "s": "toread",
+   "c": "clear-thinking",
+   "tint": "#b7dbe7",
+   "r": 1.538
+  },
+  {
+   "t": "Copywriting Is...",
+   "a": "Andrew Boulton",
+   "s": "toread",
+   "c": "copywriting-is",
+   "tint": "#feed01",
+   "r": 1.537
+  },
+  {
+   "t": "Creating Signature Stories",
+   "a": "David Aaker",
+   "s": "toread",
+   "c": "creating-signature-stories",
+   "tint": "#bd4f31",
+   "r": 1.531
+  },
+  {
+   "t": "Creative Acts for Curious People",
+   "a": "Sarah Stein Greenberg",
+   "s": "toread",
+   "c": "creative-acts-for-curious-people",
+   "tint": "#78665a",
+   "r": 1.322
+  },
+  {
+   "t": "Dance First. Think Later.",
+   "a": "Kathryn & Ross Petras",
+   "s": "toread",
+   "c": "dance-first-think-later",
+   "tint": "#fefa00",
+   "r": 1.499
+  },
+  {
+   "t": "Digital Minimalism",
+   "a": "Cal Newport",
+   "s": "toread",
+   "c": "digital-minimalism",
+   "tint": "#d4f0fe",
+   "r": 1.0
+  },
+  {
+   "t": "Finance for Non Finance",
+   "a": "Vishal Thakkar",
+   "s": "toread",
+   "c": "finance-for-non-finance",
+   "tint": "#e9e1de",
+   "r": 1.523
+  },
+  {
+   "t": "Founders at Work",
+   "a": "Jessica Livingston",
+   "s": "toread",
+   "c": "founders-at-work",
+   "tint": "#f8c53f",
+   "r": 1.51
+  },
+  {
+   "t": "Four Thousand Weeks",
+   "a": "Oliver Burkeman",
+   "s": "toread",
+   "c": "four-thousand-weeks",
+   "tint": "#1488ab",
+   "r": 1.531
+  },
+  {
+   "t": "Great at Work",
+   "a": "Morten T. Hansen",
+   "s": "toread",
+   "c": "great-at-work",
+   "tint": "#ee1c25",
+   "r": 1.523
+  },
+  {
+   "t": "How to Take Smart Notes",
+   "a": "Sönke Ahrens",
+   "s": "toread",
+   "c": "how-to-take-smart-notes",
+   "tint": "#f2e79b",
+   "r": 1.523
+  },
+  {
+   "t": "Inward",
+   "a": "Yung Pueblo",
+   "s": "toread",
+   "c": "inward",
+   "tint": "#dbccc7",
+   "r": 1.447
+  },
+  {
+   "t": "It Was the Best of Sentences, It Was the Worst of Sentences",
+   "a": "June Casagrande",
+   "s": "toread",
+   "c": "it-was-the-best-of-sentences-it-was-the",
+   "tint": "#77553d",
+   "r": 1.401
+  },
+  {
+   "t": "Microcopy: The Complete Guide",
+   "a": "Kinneret Yifrah",
+   "s": "toread",
+   "c": "microcopy-the-complete-guide",
+   "tint": "#00bff5",
+   "r": 1.404
+  },
+  {
+   "t": "Other Minds",
+   "a": "Peter Godfrey-Smith",
+   "s": "toread",
+   "c": "other-minds",
+   "tint": "#b39a84",
+   "r": 1.534
+  },
+  {
+   "t": "Power vs. Force",
+   "a": "David R. Hawkins",
+   "s": "toread",
+   "c": "power-vs-force",
+   "tint": "#202121",
+   "r": 1.554
+  },
+  {
+   "t": "REWIRE",
+   "a": "Nicole Vignola",
+   "s": "toread",
+   "c": "rewire",
+   "tint": "#d6a380",
+   "r": 1.609
+  },
+  {
+   "t": "Several Short Sentences About Writing",
+   "a": "Verlyn Klinkenborg",
+   "s": "toread",
+   "c": "several-short-sentences-about-writing",
+   "tint": "#e0e2e3",
+   "r": 1.542
+  },
+  {
+   "t": "Surrounded by Idiots",
+   "a": "Thomas Erikson",
+   "s": "toread",
+   "c": "surrounded-by-idiots",
+   "tint": "#b7bcb4",
+   "r": 1.391
+  },
+  {
+   "t": "The Accidental Billionaires",
+   "a": "Ben Mezrich",
+   "s": "toread",
+   "c": "the-accidental-billionaires",
+   "tint": "#29292b",
+   "r": 1.538
+  },
+  {
+   "t": "The Choice Factory",
+   "a": "Richard Shotton",
+   "s": "toread",
+   "c": "the-choice-factory",
+   "tint": "#22232b",
+   "r": 1.543
+  },
+  {
+   "t": "The Communication Book",
+   "a": "Mikael Krogerus & Roman Tschäppeler",
+   "s": "toread",
+   "c": "the-communication-book",
+   "tint": "#cccecf",
+   "r": 1.545
+  },
+  {
+   "t": "The Hitchhiker's Guide to the Galaxy",
+   "a": "Douglas Adams",
+   "s": "toread",
+   "c": "the-hitchhikers-guide-to-the-galaxy",
+   "tint": "#2b7388",
+   "r": 1.592
+  },
+  {
+   "t": "The Let Them Theory",
+   "a": "Mel Robbins",
+   "s": "toread",
+   "c": "the-let-them-theory",
+   "tint": "#08c147",
+   "r": 1.511
+  },
+  {
+   "t": "The Narrative Brain",
+   "a": "Fritz Breithaupt",
+   "s": "toread",
+   "c": "the-narrative-brain",
+   "tint": "#ef4234",
+   "r": 1.546
+  },
+  {
+   "t": "The Pathless Path",
+   "a": "Paul Millerd",
+   "s": "toread",
+   "c": "the-pathless-path",
+   "tint": "#137fa3",
+   "r": 1.543
+  },
+  {
+   "t": "The Persuasive Patterns Workshop Playbook",
+   "a": "Anders Toxboe",
+   "s": "toread",
+   "c": "the-persuasive-patterns-workshop-playboo",
+   "tint": "#84a5a7",
+   "r": 1.401
+  },
+  {
+   "t": "The Psychology Book",
+   "a": "DK",
+   "s": "toread",
+   "c": "the-psychology-book",
+   "tint": "#e52515",
+   "r": 1.189
+  },
+  {
+   "t": "The Xiaomi Way",
+   "a": "Li Wanqiang",
+   "s": "toread",
+   "c": "the-xiaomi-way",
+   "tint": "#f04f23",
+   "r": 1.493
+  },
+  {
+   "t": "Therapy Toolkit",
+   "a": "Linn Martinsen",
+   "s": "toread",
+   "c": "therapy-toolkit",
+   "tint": "#0c0e9f",
+   "r": 1.333
+  },
+  {
+   "t": "Think Again",
+   "a": "Adam Grant",
+   "s": "toread",
+   "c": "think-again",
+   "tint": "#cde4ec",
+   "r": 1.511
+  },
+  {
+   "t": "Tiny Experiments",
+   "a": "Anne-Laure Le Cunff",
+   "s": "toread",
+   "c": "tiny-experiments",
+   "tint": "#c9c8bf",
+   "r": 1.585
+  },
+  {
+   "t": "Trillion Dollar Coach",
+   "a": "Eric Schmidt, Jonathan Rosenberg & Alan Eagle",
+   "s": "toread",
+   "c": "trillion-dollar-coach",
+   "tint": "#d78743",
+   "r": 1.535
+  },
+  {
+   "t": "Unseen: The Making of Zomato",
+   "a": "Megha Vishwanath",
+   "s": "toread",
+   "c": "unseen-the-making-of-zomato",
+   "tint": "#1d1b1e",
+   "r": 1.401
+  },
+  {
+   "t": "What If?",
+   "a": "Randall Munroe",
+   "s": "toread",
+   "c": "what-if",
+   "tint": "#d6c7ba",
+   "r": 1.289
+  },
+  {
+   "t": "Why Greatness Cannot Be Planned",
+   "a": "Kenneth O. Stanley & Joel Lehman",
+   "s": "toread",
+   "c": "why-greatness-cannot-be-planned",
+   "tint": "#c7d8e2",
+   "r": 1.505
+  },
+  {
+   "t": "50 Physics Ideas You Really Need to Know",
+   "a": "Joanne Baker",
+   "s": "read",
+   "c": "50-physics-ideas-you-really-need-to-know",
+   "tint": "#f4e1c5",
+   "r": 1.17
+  },
+  {
+   "t": "Astrophysics for People in a Hurry",
+   "a": "Neil deGrasse Tyson",
+   "s": "read",
+   "c": "astrophysics-for-people-in-a-hurry",
+   "tint": "#294751",
+   "r": 1.623
+  },
+  {
+   "t": "Atomic Habits",
+   "a": "James Clear",
+   "s": "read",
+   "c": "atomic-habits",
+   "tint": "#c2ac8c",
+   "r": 1.54
+  },
+  {
+   "t": "Do the Work",
+   "a": "Steven Pressfield",
+   "s": "read",
+   "c": "do-the-work",
+   "tint": "#beb6a9",
+   "r": 1.742
+  },
+  {
+   "t": "Eat That Frog!",
+   "a": "Brian Tracy",
+   "s": "read",
+   "c": "eat-that-frog",
+   "tint": "#121b27",
+   "r": 1.626
+  },
+  {
+   "t": "Gung Ho!",
+   "a": "Ken Blanchard & Sheldon Bowles",
+   "s": "read",
+   "c": "gung-ho",
+   "tint": "#8d4a45",
+   "r": 1.61
+  },
+  {
+   "t": "How to Win Friends and Influence People",
+   "a": "Dale Carnegie",
+   "s": "read",
+   "c": "how-to-win-friends-and-influence-people",
+   "tint": "#fe0000",
+   "r": 1.545
+  },
+  {
+   "t": "Ideas Are Your Only Currency",
+   "a": "Rod Judkins",
+   "s": "read",
+   "c": "ideas-are-your-only-currency",
+   "tint": "#f0c310",
+   "r": 1.537
+  },
+  {
+   "t": "Ikigai",
+   "a": "Héctor García & Francesc Miralles",
+   "s": "read",
+   "c": "ikigai",
+   "tint": "#cbe2eb",
+   "r": 1.398
+  },
+  {
+   "t": "Inner Engineering",
+   "a": "Sadhguru",
+   "s": "read",
+   "c": "inner-engineering",
+   "tint": "#1e4a6a",
+   "r": 1.596
+  },
+  {
+   "t": "Let's Build a Company",
+   "a": "Harpreet S. Grover & Vibhore Goyal",
+   "s": "read",
+   "c": "lets-build-a-company",
+   "tint": "#ee2e2b",
+   "r": 1.54
+  },
+  {
+   "t": "Let's Talk Money",
+   "a": "Monika Halan",
+   "s": "read",
+   "c": "lets-talk-money",
+   "tint": "#d02b29",
+   "r": 1.538
+  },
+  {
+   "t": "Mahabharata Unravelled-I",
+   "a": "Ami Ganatra",
+   "s": "read",
+   "c": "mahabharata-unravelled-i",
+   "tint": "#68717e",
+   "r": 1.596
+  },
+  {
+   "t": "Marvel Greatest Comics",
+   "a": "Joe Quesada",
+   "s": "read",
+   "c": "marvel-greatest-comics",
+   "tint": "#e89a9c",
+   "r": 1.186
+  },
+  {
+   "t": "Mindset",
+   "a": "Carol S. Dweck",
+   "s": "read",
+   "c": "mindset",
+   "tint": "#ffffff",
+   "r": 1.571
+  },
+  {
+   "t": "Steal Like an Artist",
+   "a": "Austin Kleon",
+   "s": "read",
+   "c": "steal-like-an-artist",
+   "tint": "#231f20",
+   "r": 0.995
+  },
+  {
+   "t": "The Alchemist",
+   "a": "Paulo Coelho",
+   "s": "read",
+   "c": "the-alchemist",
+   "tint": "#e75725",
+   "r": 1.513
+  },
+  {
+   "t": "The Almanack of Naval Ravikant",
+   "a": "Eric Jorgenson",
+   "s": "read",
+   "c": "the-almanack-of-naval-ravikant",
+   "tint": "#ffffff",
+   "r": 1.529
+  },
+  {
+   "t": "The Art of War",
+   "a": "Sun Tzu",
+   "s": "read",
+   "c": "the-art-of-war",
+   "tint": "#1f1712",
+   "r": 1.643
+  },
+  {
+   "t": "The Checklist Manifesto",
+   "a": "Atul Gawande",
+   "s": "read",
+   "c": "the-checklist-manifesto",
+   "tint": "#eef1d0",
+   "r": 1.534
+  },
+  {
+   "t": "The Courage to Be Disliked",
+   "a": "Ichiro Kishimi & Fumitake Koga",
+   "s": "read",
+   "c": "the-courage-to-be-disliked",
+   "tint": "#ff3222",
+   "r": 1.531
+  },
+  {
+   "t": "The Design of Everyday Things",
+   "a": "Don Norman",
+   "s": "read",
+   "c": "the-design-of-everyday-things",
+   "tint": "#fbdf36",
+   "r": 1.5
+  },
+  {
+   "t": "The Magic",
+   "a": "Rhonda Byrne",
+   "s": "read",
+   "c": "the-magic",
+   "tint": "#3f2119",
+   "r": 1.499
+  },
+  {
+   "t": "The Making of a Manager",
+   "a": "Julie Zhuo",
+   "s": "read",
+   "c": "the-making-of-a-manager",
+   "tint": "#7ac8d5",
+   "r": 1.601
+  },
+  {
+   "t": "The Midnight Library",
+   "a": "Matt Haig",
+   "s": "read",
+   "c": "the-midnight-library",
+   "tint": "#010f34",
+   "r": 1.5
+  },
+  {
+   "t": "The Palace of Illusions",
+   "a": "Chitra Banerjee Divakaruni",
+   "s": "read",
+   "c": "the-palace-of-illusions",
+   "tint": "#506838",
+   "r": 1.567
+  },
+  {
+   "t": "The Power of Now",
+   "a": "Eckhart Tolle",
+   "s": "read",
+   "c": "the-power-of-now",
+   "tint": "#99c4be",
+   "r": 1.546
+  },
+  {
+   "t": "The Power of Your Subconscious Mind",
+   "a": "Joseph Murphy",
+   "s": "read",
+   "c": "the-power-of-your-subconscious-mind",
+   "tint": "#c6a29f",
+   "r": 1.081
+  },
+  {
+   "t": "The Quotable Tycoon",
+   "a": "David Olive",
+   "s": "read",
+   "c": "the-quotable-tycoon",
+   "tint": "#c84c45",
+   "r": 1.408
+  },
+  {
+   "t": "The Science of Getting Rich",
+   "a": "Wallace D. Wattles",
+   "s": "read",
+   "c": "the-science-of-getting-rich",
+   "tint": "#a86553",
+   "r": 1.585
+  },
+  {
+   "t": "The Secret Millionaire Blueprint",
+   "a": "Arfeen Khan",
+   "s": "read",
+   "c": "the-secret-millionaire-blueprint",
+   "tint": "#15171c",
+   "r": 1.515
+  },
+  {
+   "t": "The Subtle Art of Not Giving a F*ck",
+   "a": "Mark Manson",
+   "s": "read",
+   "c": "the-subtle-art-of-not-giving-a-f-ck",
+   "tint": "#fd5001",
+   "r": 1.499
+  },
+  {
+   "t": "Thing Explainer",
+   "a": "Randall Munroe",
+   "s": "read",
+   "c": "thing-explainer",
+   "tint": "#765a78",
+   "r": 1.44
+  },
+  {
+   "t": "Tuesdays with Morrie",
+   "a": "Mitch Albom",
+   "s": "read",
+   "c": "tuesdays-with-morrie",
+   "tint": "#f9e9c8",
+   "r": 1.648
+  },
+  {
+   "t": "Unposted Letter",
+   "a": "Mahatria Ra",
+   "s": "read",
+   "c": "unposted-letter",
+   "tint": "#4c3c32",
+   "r": 1.48
+  },
+  {
+   "t": "Writing Without Bullshit",
+   "a": "Josh Bernoff",
+   "s": "read",
+   "c": "writing-without-bullshit",
+   "tint": "#232f55",
+   "r": 0.6
+  }
+ ]
+}

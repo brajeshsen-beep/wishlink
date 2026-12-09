@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A68B2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishlink">
+<title>books — wishlink</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --ink:#24233A; --muted:#7D7A99; --lav:#8A82D0; --lav2:#A9A6DA; --mist:#EDE3F1; --acc:#E5481E;
+  --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:#C9C3EA;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* ---------- top bar ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) clamp(14px,3vw,32px) 0;color:#fff}
+.home{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:13.5px;font-weight:620;letter-spacing:-.01em}
+.home svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.75}
+
+/* ---------- hero + cover flow ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(84px + env(safe-area-inset-top)) 0 26px;
+  background:linear-gradient(180deg,#4D5DAA 0%,#6E7BC6 38%,#9C9FDD 72%,#C9C3EA 100%)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;background:radial-gradient(60% 60% at 70% 30%,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
+.intro{position:relative;padding:0 clamp(20px,4vw,48px);max-width:1200px;margin:0 auto}
+.kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-height:.95;max-width:11ch}
+.sub{margin-top:12px;font-size:15px;font-weight:500;opacity:.85}
+
+.flow{position:relative;height:clamp(300px,52vw,420px);margin-top:10px;perspective:900px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.flow.drag{cursor:grabbing}
+.fi{position:absolute;left:50%;bottom:clamp(70px,11vw,96px);width:var(--w);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;will-change:transform}
+.fi img{width:100%;height:auto;border-radius:3px;background:rgba(255,255,255,.25);box-shadow:0 18px 30px -14px rgba(20,18,60,.55);
+  -webkit-box-reflect:below 3px linear-gradient(transparent 62%,rgba(255,255,255,.28));pointer-events:none}
+.flow{--w:clamp(132px,20vw,190px)}
+
+.now{position:relative;text-align:center;padding:0 24px;min-height:74px}
+.now .t{font-size:clamp(18px,2.4vw,22px);font-weight:680;letter-spacing:-.025em;line-height:1.15;max-width:520px;margin:0 auto;transition:opacity .25s}
+.now .a{font-size:13px;opacity:.8;margin:4px 0 8px}
+.now.swap .t,.now.swap .a,.now.swap .tag{opacity:0}
+
+.ticks{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:30px;margin:16px auto 0;padding:0 16px;touch-action:none;cursor:pointer}
+.ticks i{width:2px;height:12px;border-radius:2px;background:rgba(36,35,58,.22);transition:height .25s var(--ease),background .25s}
+.ticks i.on{background:rgba(36,35,58,.6)}
+.ticks i.cur{height:24px;background:var(--ink)}
+
+/* filter pills */
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:22px 16px 4px}
+.filters button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.55);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);transition:background .25s,color .25s}
+.filters button b{font-family:var(--mono);font-weight:500;font-size:11px;opacity:.6}
+.filters button[aria-pressed=true]{background:#fff;box-shadow:0 6px 18px -8px rgba(40,30,110,.45)}
+
+/* ---------- tags ---------- */
+.tag{display:inline-flex;align-items:center;gap:4px;vertical-align:.15em;font-size:max(9.5px,2.9cqw);font-weight:650;letter-spacing:.01em;line-height:1;padding:max(4px,1.1cqw) max(7px,2.4cqw);border-radius:99px;white-space:nowrap}
+.tag svg{width:1.05em;height:1.05em;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tag.read{background:var(--lav);color:#fff}
+.tag.toread{background:#fff;color:#6F67BE;box-shadow:inset 0 0 0 1px rgba(111,103,190,.35)}
+.tag.reading{background:var(--acc);color:#fff}
+.tag.reading::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.now .tag{font-size:11px;padding:5px 10px;transition:opacity .25s}
+
+/* ---------- canvas ---------- */
+.canvas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1320px;margin:22px auto 0}
+@media (min-width:700px){.canvas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;container-type:inline-size;--t:#9FA3DD;
+  background:linear-gradient(172deg,color-mix(in srgb,var(--t) 20%,#9EA2DC) 0%,color-mix(in srgb,var(--t) 9%,#C7C0EA) 58%,#EEE4F2 100%)}
+.tile .cv{position:absolute;border-radius:max(2px,.9cqw);box-shadow:0 7cqw 10cqw -5cqw rgba(38,30,96,.5),0 1px 2px rgba(0,0,0,.12)}
+.tile .title{font-weight:560;letter-spacing:-.02em;line-height:1.18}
+.tile .au{color:var(--muted);font-size:max(11px,3.6cqw);margin-top:max(4px,1.6cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp4{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* v0: cover + white card */
+.v0 .cv{left:50%;top:9cqw;width:44cqw;transform:translateX(-50%)}
+.v0 .card{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:5.5cqw;padding:max(10px,4.4cqw) max(11px,5cqw);box-shadow:0 8px 24px -14px rgba(40,30,110,.35)}
+.v0 .title{font-size:max(13px,5.4cqw);color:var(--ink)}
+.v0 .title .tag{margin-right:4px}
+
+/* v1: big white title, cover tilted from the corner */
+.v1{background:linear-gradient(178deg,color-mix(in srgb,var(--t) 30%,#4E5CA8) 0%,color-mix(in srgb,var(--t) 12%,#7C86CE) 60%,#AEAEE2 100%);color:#fff}
+.v1 .txt{position:absolute;left:8cqw;top:9cqw;right:12cqw}
+.v1 .lbl{font-size:max(9.5px,3.2cqw);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:max(6px,3cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1 .title{font-size:max(17px,8cqw);font-weight:740;letter-spacing:-.035em;line-height:1.02}
+.v1 .tag{margin-top:max(8px,3.4cqw)}
+.v1 .cv{width:54cqw;right:-6cqw;bottom:-12cqw;transform:rotate(-9deg)}
+
+/* v2: glass panel */
+.v2{background:linear-gradient(180deg,color-mix(in srgb,var(--t) 14%,#A7A9DE) 0%,color-mix(in srgb,var(--t) 8%,#C4C3EA) 50%,#E7E0F1 100%);color:#fff}
+.v2 .glass{position:absolute;left:8cqw;right:8cqw;top:8cqw;height:54cqw;border-radius:7cqw;padding:max(12px,6cqw);background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+.v2 .lbl{font-size:max(10px,3.2cqw);opacity:.85;margin-bottom:max(5px,2.4cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2 .title{font-size:max(15px,6.6cqw);font-weight:540;letter-spacing:-.02em}
+.v2 .cv{left:50%;top:50cqw;width:36cqw;transform:translateX(-50%)}
+.v2 .foot{position:absolute;left:0;right:0;bottom:7cqw;display:flex;justify-content:center}
+.v2 .foot .tag{font-size:max(11px,3.6cqw);padding:max(7px,2.4cqw) max(12px,4.4cqw);box-shadow:0 6px 16px -8px rgba(40,30,110,.4)}
+
+/* group header tiles */
+.grp{background:linear-gradient(176deg,#47549F 0%,#6B76C2 55%,#A1A2DC 100%);color:#fff}
+.grp .txt{position:absolute;left:8cqw;top:9cqw;right:8cqw}
+.grp .lbl{font-size:max(10px,3.4cqw);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:max(6px,3cqw)}
+.grp h2{font-size:max(26px,12cqw);font-weight:760;letter-spacing:-.045em;line-height:.95}
+.grp p{font-size:max(12px,4.4cqw);font-weight:550;opacity:.88;margin-top:max(6px,3cqw)}
+.grp .fan{position:absolute;left:50%;bottom:-4cqw;width:0;height:0}
+.grp .fan img{position:absolute;bottom:0;width:30cqw;border-radius:max(2px,.8cqw);box-shadow:0 6cqw 10cqw -5cqw rgba(20,18,60,.6);transform-origin:50% 120%}
+.grp .fan img:nth-child(1){left:-15cqw;transform:rotate(-14deg) translateX(-14cqw)}
+.grp .fan img:nth-child(3){left:-15cqw;transform:rotate(14deg) translateX(14cqw)}
+.grp .fan img:nth-child(2){left:-15cqw;z-index:2;transform:translateY(-3cqw)}
+
+/* note tiles */
+.note{color:#fff;text-align:center}
+.note .lbl{position:absolute;left:0;right:0;top:9cqw;font-size:max(10px,3.2cqw);opacity:.75}
+.note .q{position:absolute;left:12cqw;right:12cqw;top:50%;transform:translateY(-50%);font-size:max(16px,7cqw);font-weight:620;letter-spacing:-.02em;line-height:1.2}
+.note .dots{position:absolute;left:0;right:0;bottom:12cqw;display:flex;justify-content:center;gap:2.4cqw}
+.note .dots i{width:max(26px,9cqw);height:max(26px,9cqw);border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center}
+.note .dots svg{width:45%;height:45%;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* reveal */
+.tile{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.tile.in{opacity:1;transform:none}
+
+.end{text-align:center;padding:44px 20px calc(54px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+.end a{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tile{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="home" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5"/></svg>wishlink</a>
+  <span class="crumb">random stuff · 02</span>
+</div>
+
+<section class="hero">
+  <div class="intro">
+    <div class="kick">Brajesh's bookshelf</div>
+    <h1 id="h1">A shelf of 85 books</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="flow" id="flow" aria-label="Book carousel"></div>
+  <div class="now" id="now"><div class="t"></div><div class="a"></div><span class="tag"></span></div>
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+</section>
+
+<nav class="filters" id="filters">
+  <button data-f="all" aria-pressed="true">All <b></b></button>
+  <button data-f="reading" aria-pressed="false">Reading <b></b></button>
+  <button data-f="toread" aria-pressed="false">To read <b></b></button>
+  <button data-f="read" aria-pressed="false">Read <b></b></button>
+</nav>
+
+<main class="canvas" id="canvas"></main>
+<p class="end">Synced from <a href="https://brajeshsen.com/bookshelf" target="_blank" rel="noopener">brajeshsen.com/bookshelf</a></p>
+
+<script>
+const DATA = /*__BOOKS__*/;
+const B = DATA.books;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src = b => `img/books/${b.c}.webp`;
+const tintOf = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); let h = 0; if (mx !== mn) { const d = mx - mn; h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return s < .3 || l > .9 || l < .12 || (h > 35 && h < 180) ? '#9FA3DD' : hex; };
+const CHECK = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+const BOOKMARK = '<svg viewBox="0 0 16 16"><path d="M4.5 2.5h7v11L8 11l-3.5 2.5z"/></svg>';
+const TAG = { read: ['Read', CHECK], toread: ['To read', BOOKMARK], reading: ['Reading now', ''] };
+const tag = s => `<span class="tag ${s}">${TAG[s][1]}${TAG[s][0]}</span>`;
+const count = s => B.filter(b => b.s === s).length;
+const N = { all: B.length, reading: count('reading'), toread: count('toread'), read: count('read') };
+
+$('#h1').textContent = `A shelf of ${B.length} books`;
+$('#sub').textContent = `${N.read} read · ${N.toread} to read · ${N.reading} on the nightstand`;
+document.querySelectorAll('#filters button').forEach(b => $('b', b).textContent = N[b.dataset.f]);
+
+/* ---------- cover flow ---------- */
+const flow = $('#flow'), ticks = $('#ticks'), now = $('#now');
+let list = [], els = [], pos = 0, target = 0, cur = -1, dragging = false, pausedUntil = 0, visible = true;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function buildFlow() {
+  flow.innerHTML = ''; ticks.innerHTML = '';
+  els = list.map((b, i) => {
+    const d = document.createElement('div');
+    d.className = 'fi'; d.dataset.i = i;
+    d.innerHTML = `<img alt="${esc(b.t)}" width="440" height="${Math.round(440 * b.r)}" draggable="false">`;
+    flow.appendChild(d);
+    const t = document.createElement('i'); ticks.appendChild(t);
+    return d;
+  });
+  pos = target = 0; cur = -1; render(true);
+}
+function render(force) {
+  const w = els[0] ? els[0].offsetWidth : 150;
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i], n = els.length, d = ((((i - pos) % n) + n + n / 2) % n) - n / 2, ad = Math.abs(d);
+    el._d = d;
+    if (ad > 9) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
+    el.style.display = '';
+    const img = el.firstChild; if (!img.src) img.src = src(list[i]);
+    const t = Math.max(-1, Math.min(1, d));
+    const x = t * w * .78 + (d - t) * w * .2;
+    const z = -Math.abs(t) * w * .9 - (ad - Math.abs(t)) * 8;
+    el.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${-t * 62}deg)`;
+    el.style.zIndex = 100 - Math.round(ad * 10);
+    el.style.opacity = ad > 7 ? Math.max(0, 9 - ad) / 2 : 1;
+  }
+  const c = mod(Math.round(pos), list.length);
+  if (c !== cur || force) setCurrent(c);
+}
+function setCurrent(c) {
+  const prev = cur; cur = c;
+  [...ticks.children].forEach((t, i) => t.className = i === c ? 'cur' : i < c ? 'on' : '');
+  const b = list[c]; if (!b) return;
+  const fill = () => { $('.t', now).textContent = b.t; $('.a', now).textContent = b.a; $('.tag', now).outerHTML = tag(b.s); now.classList.remove('swap'); };
+  if (prev < 0) return fill();
+  now.classList.add('swap'); clearTimeout(setCurrent.tm); setCurrent.tm = setTimeout(fill, 140);
+}
+function loop() {
+  if (!dragging) {
+    const diff = target - pos;
+    if (Math.abs(diff) > .0005) { pos += diff * (reduce ? 1 : .11); render(); }
+  }
+  requestAnimationFrame(loop);
+}
+const mod = (a, n) => ((a % n) + n) % n;
+const hold = (ms = 6000) => pausedUntil = performance.now() + ms;
+setInterval(() => {
+  if (reduce || dragging || !visible || performance.now() < pausedUntil || list.length < 2) return;
+  target = Math.round(target) + 1;
+}, 2200);
+new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(flow);
+
+let sx = 0, sp = 0, lx = 0, lt = 0, vx = 0, moved = false;
+flow.addEventListener('pointerdown', e => {
+  dragging = true; moved = false; sx = lx = e.clientX; sp = pos; lt = performance.now(); vx = 0;
+  flow.classList.add('drag'); flow.setPointerCapture(e.pointerId); hold();
+});
+flow.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true;
+  const w = els[0] ? els[0].offsetWidth : 150;
+  pos = sp - dx / (w * .32);
+  const t = performance.now(); vx = (e.clientX - lx) / Math.max(1, t - lt); lx = e.clientX; lt = t;
+  render();
+});
+function endDrag(e) {
+  if (!dragging) return; dragging = false; flow.classList.remove('drag'); hold();
+  if (!moved) {
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('fi'));
+    if (hit) { const i = +hit.dataset.i; if (i === cur) jumpTo(list[i]); else target = Math.round(pos + hit._d); }
+    return;
+  }
+  target = Math.round(pos - Math.max(-5, Math.min(5, vx * 4)));
+}
+flow.addEventListener('pointerup', endDrag);
+flow.addEventListener('pointercancel', endDrag);
+
+function scrub(e) {
+  const r = ticks.getBoundingClientRect(), kids = ticks.children; if (!kids.length) return;
+  const a = kids[0].getBoundingClientRect().left, z = kids[kids.length - 1].getBoundingClientRect().right;
+  const n = list.length, want = Math.max(0, Math.min(n - 1, Math.round((e.clientX - a) / (z - a) * (n - 1))));
+  let delta = want - mod(Math.round(pos), n); if (delta > n / 2) delta -= n; if (delta < -n / 2) delta += n;
+  target = Math.round(pos) + delta; hold();
+}
+let scrubbing = false;
+ticks.addEventListener('pointerdown', e => { scrubbing = true; ticks.setPointerCapture(e.pointerId); scrub(e); });
+ticks.addEventListener('pointermove', e => scrubbing && scrub(e));
+ticks.addEventListener('pointerup', () => scrubbing = false);
+
+function jumpTo(b) {
+  const el = document.getElementById('b-' + b.c); if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.animate([{ filter: 'brightness(1.18)' }, { filter: 'none' }], { duration: 1200, delay: 450 });
+}
+
+/* ---------- canvas ---------- */
+const canvas = $('#canvas');
+const NOTES = [
+  ['shelf note', 'Read slowly.<br>Underline loudly.', 0],
+  ['shelf note', 'A book a month beats a list of a hundred.', 1],
+  ['shelf note', 'Every spine here was picked on purpose.', 0],
+  ['shelf note', 'The best ones get read twice.', 1],
+  ['shelf note', 'Fewer feeds, more pages.', 0],
+  ['shelf note', 'Notes in the margin count as conversation.', 1],
+];
+const ICONS = [
+  '<i><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M14 2 7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg></i>',
+  '<i><svg viewBox="0 0 16 16"><path d="M4.5 2.5h7v11L8 11l-3.5 2.5z"/></svg></i>'
+];
+const GROUPS = {
+  reading: ['Reading now', n => `${n} book on the nightstand`],
+  toread: ['To read', n => `${n} books waiting their turn`],
+  read: ['Read', n => `${n} books finished`],
+};
+const VARS = [0, 1, 0, 2, 0, 0, 2, 0, 1, 0, 2, 1];
+function bookTile(b, k) {
+  const v = VARS[k % VARS.length], cv = `<img class="cv" src="${src(b)}" alt="" loading="lazy">`;
+  const style = `--t:${tintOf(b.tint)}`;
+  if (v === 1) return `<article class="tile v1" id="b-${b.c}" style="${style}">${cv}<div class="txt"><div class="lbl">${esc(b.a)}</div><div class="title clamp4">${esc(b.t)}</div>${tag(b.s)}</div></article>`;
+  if (v === 2) return `<article class="tile v2" id="b-${b.c}" style="${style}"><div class="glass"><div class="lbl">${esc(b.a)}</div><div class="title clamp2">${esc(b.t)}</div></div>${cv}<div class="foot">${tag(b.s)}</div></article>`;
+  return `<article class="tile v0" id="b-${b.c}" style="${style}">${cv}<div class="card"><div class="title clamp2">${tag(b.s)}${esc(b.t)}</div><div class="au">${esc(b.a)}</div></div></article>`;
+}
+function groupTile(s, books) {
+  const fan = books.length === 1 ? [null, books[0], null] : books.length === 2 ? [books[0], books[1], null] : books.slice(0, 3);
+  const imgs = fan.map(b => b ? `<img src="${src(b)}" alt="" loading="lazy">` : '<img alt="" style="visibility:hidden">').join('');
+  return `<section class="tile grp"><div class="txt"><div class="lbl">Bookshelf</div><h2>${GROUPS[s][0]}</h2><p>${GROUPS[s][1](books.length)}</p></div><div class="fan">${imgs}</div></section>`;
+}
+const noteTile = ([l, q, ic]) => `<aside class="tile note"><div class="lbl">${l}</div><div class="q">${q}</div><div class="dots">${ICONS[ic]}</div></aside>`;
+
+function buildCanvas(f) {
+  let h = '', k = 0, n = 0;
+  for (const s of ['reading', 'toread', 'read']) {
+    if (f !== 'all' && f !== s) continue;
+    const g = B.filter(b => b.s === s);
+    h += groupTile(s, g);
+    g.forEach((b, i) => {
+      h += bookTile(b, k++);
+      if (f === 'all' && k % 9 === 4 && n < NOTES.length) h += noteTile(NOTES[n++]);
+    });
+  }
+  canvas.innerHTML = h;
+  canvas.querySelectorAll('.tile').forEach(t => io.observe(t));
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : { observe: t => t.classList.add('in') };
+
+function setFilter(f) {
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  list = f === 'all' ? ['reading', 'toread', 'read'].flatMap(s => B.filter(b => b.s === s)) : B.filter(b => b.s === f);
+  buildFlow(); buildCanvas(f); hold(2500);
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
+window.addEventListener('resize', () => render(true));
+setFilter('all');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

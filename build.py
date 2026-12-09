@@ -48,3 +48,13 @@ html = html.replace("/*__IMG__*/", json.dumps(img))
 out.write_text(html)
 xs = data.get("experiences", [])
 print(f"{out.name}: {out.stat().st_size/1e3:.0f} KB · {len(data['wishes'])} wishes · ₹{sum(w['price'] for w in data['wishes']):,} · {len(xs)} experiences ({sum(1 for x in xs if x.get('done'))} done)")
+
+# Books page (Random stuff · 02): books.json + books.template.html -> books.html
+bj = ROOT / "books.json"
+if bj.exists() and not inline:
+    books = json.loads(bj.read_text())
+    miss = [b["c"] for b in books["books"] if not (ROOT / "img" / "books" / f"{b['c']}.webp").exists()]
+    if miss: sys.exit(f"missing book covers: {miss}")
+    page = (ROOT / "books.template.html").read_text().replace("/*__BOOKS__*/", json.dumps(books, ensure_ascii=False).replace("</", "<\\/"))
+    (ROOT / "books.html").write_text(page)
+    print(f"books.html: {len(books['books'])} books")
