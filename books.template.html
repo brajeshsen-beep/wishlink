@@ -73,10 +73,10 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 .now .tag{font-size:11px;padding:5px 10px;transition:opacity .25s}
 
 /* ---------- canvas ---------- */
-.canvas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1320px;margin:22px auto 0}
+.canvas{display:grid;gap:2px;background:#EFE9F7;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1320px;margin:22px auto 0}
 @media (min-width:700px){.canvas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{position:relative;aspect-ratio:5/7;overflow:hidden;container-type:inline-size;--t:#9FA3DD;
-  background:linear-gradient(172deg,color-mix(in srgb,var(--t) 20%,#9EA2DC) 0%,color-mix(in srgb,var(--t) 9%,#C7C0EA) 58%,#EEE4F2 100%)}
+  background:linear-gradient(178deg,var(--c1) 0%,var(--c2) 100%)}
 .tile .cv{position:absolute;width:50cqw;height:75cqw;object-fit:cover;border-radius:max(2px,.9cqw);box-shadow:0 7cqw 10cqw -5cqw rgba(38,30,96,.5),0 1px 2px rgba(0,0,0,.12)}
 .tile .title{font-weight:560;letter-spacing:-.02em;line-height:1.18}
 .tile .gn{font-size:max(9.5px,2.9cqw);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:max(4px,1.6cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -93,12 +93,12 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 .v0 .title .tag{margin-right:4px}
 
 /* v1: big white title, cover tilted from the corner */
-.v1{background:linear-gradient(178deg,color-mix(in srgb,var(--t) 30%,#4E5CA8) 0%,color-mix(in srgb,var(--t) 12%,#7C86CE) 60%,#AEAEE2 100%);color:#fff}
-.v1 .txt{position:absolute;left:8cqw;top:8cqw;right:10cqw}
+.v1{color:#fff}
+.v1 .txt{position:absolute;left:8cqw;top:8cqw;right:10cqw;z-index:1}
 .v1 .lbl{font-size:max(9.5px,3.2cqw);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:max(6px,3cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v1 .title{font-size:max(17px,8cqw);font-weight:740;letter-spacing:-.035em;line-height:1.02}
+.v1 .title{font-size:max(16px,7.6cqw);font-weight:740;letter-spacing:-.035em;line-height:1.02}
 .v1 .tag{margin-top:max(8px,3.4cqw)}
-.v1 .cv{right:-1cqw;bottom:-9cqw;transform:rotate(-8deg)}
+.v1 .cv{width:62cqw;height:93cqw;right:-5cqw;bottom:-9cqw;transform:rotate(-8deg)}
 .v1 .gn{opacity:.85}
 .v1 .au{color:rgba(255,255,255,.82);margin-top:max(5px,2cqw)}
 
@@ -116,7 +116,7 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 .v2 .foot .tag{font-size:max(11px,3.6cqw);padding:max(7px,2.4cqw) max(12px,4.4cqw);box-shadow:0 6px 16px -8px rgba(40,30,110,.4)}
 
 /* group header tiles */
-.grp{background:linear-gradient(176deg,#47549F 0%,#6B76C2 55%,#A1A2DC 100%);color:#fff}
+.grp{color:#fff}
 .grp .txt{position:absolute;left:8cqw;top:9cqw;right:8cqw}
 .grp .lbl{font-size:max(10px,3.4cqw);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:max(6px,3cqw)}
 .grp h2{font-size:max(26px,12cqw);font-weight:760;letter-spacing:-.045em;line-height:.95}
@@ -312,10 +312,10 @@ const GROUPS = {
   toread: ['To read', n => `${n} books waiting their turn`],
   read: ['Read', n => `${n} books finished`],
 };
-const VARS = [0, 1, 0, 2, 0, 0, 2, 0, 1, 0, 2, 1];
+const VARS = [1];
 function bookTile(b, k) {
   const v = VARS[k % VARS.length], cv = `<img class="cv" src="${src(b)}" alt="" loading="lazy" decoding="async">`;
-  const style = `--t:${tintOf(b.tint)}`, gn = `<div class="gn">${esc(b.g || '')}</div>`, au = `<div class="au">${esc(b.a)}</div>`;
+  const style = pal(), gn = `<div class="gn">${esc(b.g || '')}</div>`, au = `<div class="au">${esc(b.a)}</div>`;
   if (v === 1) return `<article class="tile v1" id="b-${b.c}" style="${style}">${cv}<div class="txt">${gn}<div class="title clamp3">${esc(b.t)}</div>${au}${tag(b.s)}</div></article>`;
   if (v === 2) return `<article class="tile v2" id="b-${b.c}" style="${style}"><div class="glass"><div class="hd">${gn}${tag(b.s)}</div><div class="title clamp2">${esc(b.t)}</div>${au}</div>${cv}</article>`;
   return `<article class="tile v0" id="b-${b.c}" style="${style}">${cv}<div class="card">${gn}<div class="title clamp2">${tag(b.s)}${esc(b.t)}</div>${au}</div></article>`;
@@ -323,12 +323,15 @@ function bookTile(b, k) {
 function groupTile(s, books) {
   const fan = books.length === 1 ? [null, books[0], null] : books.length === 2 ? [books[0], books[1], null] : books.slice(0, 3);
   const imgs = fan.map(b => b ? `<img src="${src(b)}" alt="" loading="lazy">` : '<img alt="" style="visibility:hidden">').join('');
-  return `<section class="tile grp"><div class="txt"><div class="lbl">Bookshelf</div><h2>${GROUPS[s][0]}</h2><p>${GROUPS[s][1](books.length)}</p></div><div class="fan">${imgs}</div></section>`;
+  return `<section class="tile grp" style="${pal()}"><div class="txt"><div class="lbl">Bookshelf</div><h2>${GROUPS[s][0]}</h2><p>${GROUPS[s][1](books.length)}</p></div><div class="fan">${imgs}</div></section>`;
 }
-const noteTile = ([l, q, ic]) => `<aside class="tile note"><div class="lbl">${l}</div><div class="q">${q}</div><div class="dots">${ICONS[ic]}</div></aside>`;
+const noteTile = ([l, q, ic]) => `<aside class="tile note" style="${pal()}"><div class="lbl">${l}</div><div class="q">${q}</div><div class="dots">${ICONS[ic]}</div></aside>`;
 
+const PAL = [['#4F5DAA', '#929BDA'], ['#7B5A8F', '#B3A5D5'], ['#2E6C8C', '#88B5D0'], ['#9E5579', '#D8A8C4'], ['#33306F', '#7069B5']];
+let palI = 0;
+const pal = () => { const [a, b] = PAL[palI++ % PAL.length]; return `--c1:${a};--c2:${b}`; };
 function buildCanvas(f) {
-  let h = '', k = 0, n = 0;
+  let h = '', k = 0, n = 0; palI = 0;
   for (const s of ['toread', 'read']) {
     if (f !== 'all' && f !== s) continue;
     const g = B.filter(b => inGroup(b, s)).sort((a, b) => (b.s === 'reading') - (a.s === 'reading'));
