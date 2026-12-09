@@ -1,6 +1,6 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-08T23:10:02+05:30",
+ "updated": "2026-12-09T11:40:00+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
@@ -433,7 +433,8 @@
      "acton_s3",
      0
     ]
-   ]
+   ],
+   "owned": true
   },
   {
    "id": "nike-pegasus-42-gore-tex",
