@@ -41,9 +41,9 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 
 .flow{position:relative;height:clamp(300px,52vw,420px);margin-top:10px;perspective:900px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .flow.drag{cursor:grabbing}
-.fi{position:absolute;left:50%;bottom:clamp(70px,11vw,96px);width:var(--w);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;will-change:transform}
-.fi img{width:100%;height:auto;border-radius:3px;background:rgba(255,255,255,.25);box-shadow:0 18px 30px -14px rgba(20,18,60,.55);
-  -webkit-box-reflect:below 3px linear-gradient(transparent 62%,rgba(255,255,255,.28));pointer-events:none}
+.fi{position:absolute;left:50%;bottom:clamp(70px,11vw,96px);width:var(--w);margin-left:calc(var(--w) / -2);will-change:transform;contain:layout style}
+.fi img{width:100%;height:auto;border-radius:3px;background:rgba(255,255,255,.25);box-shadow:0 14px 22px -12px rgba(20,18,60,.5);pointer-events:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flow::after{content:"";position:absolute;left:8%;right:8%;bottom:clamp(40px,7vw,64px);height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,32,90,.32),transparent);pointer-events:none}
 .flow{--w:clamp(132px,20vw,190px)}
 
 .now{position:relative;text-align:center;padding:0 24px;min-height:74px}
@@ -85,7 +85,7 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 
 /* v0: cover + white card */
 .v0 .cv{left:50%;top:9cqw;width:44cqw;transform:translateX(-50%)}
-.v0 .card{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:5.5cqw;padding:max(10px,4.4cqw) max(11px,5cqw);box-shadow:0 8px 24px -14px rgba(40,30,110,.35)}
+.v0 .card{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;background:rgba(255,255,255,.9);border-radius:5.5cqw;padding:max(10px,4.4cqw) max(11px,5cqw);box-shadow:0 8px 24px -14px rgba(40,30,110,.35)}
 .v0 .title{font-size:max(13px,5.4cqw);color:var(--ink)}
 .v0 .title .tag{margin-right:4px}
 
@@ -99,7 +99,7 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 
 /* v2: glass panel */
 .v2{background:linear-gradient(180deg,color-mix(in srgb,var(--t) 14%,#A7A9DE) 0%,color-mix(in srgb,var(--t) 8%,#C4C3EA) 50%,#E7E0F1 100%);color:#fff}
-.v2 .glass{position:absolute;left:8cqw;right:8cqw;top:8cqw;height:54cqw;border-radius:7cqw;padding:max(12px,6cqw);background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+.v2 .glass{position:absolute;left:8cqw;right:8cqw;top:8cqw;height:54cqw;border-radius:7cqw;padding:max(12px,6cqw);background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
 .v2 .lbl{font-size:max(10px,3.2cqw);opacity:.85;margin-bottom:max(5px,2.4cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v2 .title{font-size:max(15px,6.6cqw);font-weight:540;letter-spacing:-.02em}
 .v2 .cv{left:50%;top:50cqw;width:36cqw;transform:translateX(-50%)}
@@ -154,7 +154,6 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 
 <nav class="filters" id="filters">
   <button data-f="all" aria-pressed="true">All <b></b></button>
-  <button data-f="reading" aria-pressed="false">Reading <b></b></button>
   <button data-f="toread" aria-pressed="false">To read <b></b></button>
   <button data-f="read" aria-pressed="false">Read <b></b></button>
 </nav>
@@ -174,10 +173,11 @@ const BOOKMARK = '<svg viewBox="0 0 16 16"><path d="M4.5 2.5h7v11L8 11l-3.5 2.5z
 const TAG = { read: ['Read', CHECK], toread: ['To read', BOOKMARK], reading: ['Reading now', ''] };
 const tag = s => `<span class="tag ${s}">${TAG[s][1]}${TAG[s][0]}</span>`;
 const count = s => B.filter(b => b.s === s).length;
-const N = { all: B.length, reading: count('reading'), toread: count('toread'), read: count('read') };
+const inGroup = (b, g) => g === 'toread' ? b.s === 'toread' || b.s === 'reading' : b.s === g;
+const N = { all: B.length, toread: B.filter(b => inGroup(b, 'toread')).length, read: count('read') };
 
 $('#h1').textContent = `A shelf of ${B.length} books`;
-$('#sub').textContent = `${N.read} read · ${N.toread} to read · ${N.reading} on the nightstand`;
+$('#sub').textContent = `${N.read} read · ${N.toread} to read`;
 document.querySelectorAll('#filters button').forEach(b => $('b', b).textContent = N[b.dataset.f]);
 
 /* ---------- cover flow ---------- */
@@ -190,27 +190,30 @@ function buildFlow() {
   els = list.map((b, i) => {
     const d = document.createElement('div');
     d.className = 'fi'; d.dataset.i = i;
-    d.innerHTML = `<img alt="${esc(b.t)}" width="440" height="${Math.round(440 * b.r)}" draggable="false">`;
+    d.innerHTML = `<img alt="${esc(b.t)}" width="440" height="${Math.round(440 * b.r)}" decoding="async" draggable="false">`;
     flow.appendChild(d);
     const t = document.createElement('i'); ticks.appendChild(t);
     return d;
   });
-  pos = target = 0; cur = -1; render(true);
+  pos = target = 0; cur = -1; measure(); render(true);
 }
+let W = 150;
+const measure = () => { W = els[0] ? els[0].offsetWidth : 150; };
 function render(force) {
-  const w = els[0] ? els[0].offsetWidth : 150;
+  const w = W;
   for (let i = 0; i < els.length; i++) {
     const el = els[i], n = els.length, d = ((((i - pos) % n) + n + n / 2) % n) - n / 2, ad = Math.abs(d);
     el._d = d;
-    if (ad > 9) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
-    el.style.display = '';
+    if (ad > 7) { if (!el._off) { el.style.visibility = 'hidden'; el._off = true; el._tf = ''; } continue; }
+    if (el._off) { el.style.visibility = ''; el._off = false; }
     const img = el.firstChild; if (!img.src) img.src = src(list[i]);
     const t = Math.max(-1, Math.min(1, d));
     const x = t * w * .78 + (d - t) * w * .2;
     const z = -Math.abs(t) * w * .9 - (ad - Math.abs(t)) * 8;
-    el.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${-t * 62}deg)`;
-    el.style.zIndex = 100 - Math.round(ad * 10);
-    el.style.opacity = ad > 7 ? Math.max(0, 9 - ad) / 2 : 1;
+    const tf = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(-t * 62).toFixed(2)}deg)`;
+    if (tf !== el._tf) { el.style.transform = tf; el._tf = tf; }
+    const zi = 100 - Math.round(ad * 10); if (zi !== el._zi) { el.style.zIndex = zi; el._zi = zi; }
+    const op = ad > 5.5 ? Math.max(0, (7 - ad) / 1.5).toFixed(2) : '1'; if (op !== el._op) { el.style.opacity = op; el._op = op; }
   }
   const c = mod(Math.round(pos), list.length);
   if (c !== cur || force) setCurrent(c);
@@ -226,7 +229,8 @@ function setCurrent(c) {
 function loop() {
   if (!dragging) {
     const diff = target - pos;
-    if (Math.abs(diff) > .0005) { pos += diff * (reduce ? 1 : .11); render(); }
+    if (Math.abs(diff) > .002) { pos += diff * (reduce ? 1 : .12); render(); }
+    else if (diff !== 0) { pos = target; render(); }
   }
   requestAnimationFrame(loop);
 }
@@ -246,8 +250,7 @@ flow.addEventListener('pointerdown', e => {
 flow.addEventListener('pointermove', e => {
   if (!dragging) return;
   const dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true;
-  const w = els[0] ? els[0].offsetWidth : 150;
-  pos = sp - dx / (w * .32);
+  pos = sp - dx / (W * .32);
   const t = performance.now(); vx = (e.clientX - lx) / Math.max(1, t - lt); lx = e.clientX; lt = t;
   render();
 });
@@ -317,9 +320,9 @@ const noteTile = ([l, q, ic]) => `<aside class="tile note"><div class="lbl">${l}
 
 function buildCanvas(f) {
   let h = '', k = 0, n = 0;
-  for (const s of ['reading', 'toread', 'read']) {
+  for (const s of ['toread', 'read']) {
     if (f !== 'all' && f !== s) continue;
-    const g = B.filter(b => b.s === s);
+    const g = B.filter(b => inGroup(b, s)).sort((a, b) => (b.s === 'reading') - (a.s === 'reading'));
     h += groupTile(s, g);
     g.forEach((b, i) => {
       h += bookTile(b, k++);
@@ -333,11 +336,11 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 
 function setFilter(f) {
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-  list = f === 'all' ? ['reading', 'toread', 'read'].flatMap(s => B.filter(b => b.s === s)) : B.filter(b => b.s === f);
+  list = f === 'all' ? ['reading', 'toread', 'read'].flatMap(s => B.filter(b => b.s === s)) : B.filter(b => inGroup(b, f)).sort((a, b) => (b.s === 'reading') - (a.s === 'reading'));
   buildFlow(); buildCanvas(f); hold(2500);
 }
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
-window.addEventListener('resize', () => render(true));
+window.addEventListener('resize', () => { measure(); render(true); });
 setFilter('all');
 requestAnimationFrame(loop);
 </script>
