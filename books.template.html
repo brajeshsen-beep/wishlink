@@ -131,6 +131,9 @@ h1{font-weight:760;font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;line-he
 .note{color:#fff;text-align:center}
 .note .lbl{position:absolute;left:0;right:0;top:9cqw;font-size:max(10px,3.2cqw);opacity:.75}
 .note .q{position:absolute;left:12cqw;right:12cqw;top:50%;transform:translateY(-50%);font-size:max(16px,7cqw);font-weight:620;letter-spacing:-.02em;line-height:1.2}
+.note.qt .q{font-size:max(15px,6.2cqw);font-weight:600;line-height:1.22}
+.note .mk{display:block;font-family:Georgia,serif;font-size:2.4em;line-height:.6;opacity:.55;margin-bottom:.15em}
+.note .src{display:block;margin-top:max(12px,5cqw);font-size:max(10.5px,3.3cqw);font-weight:500;letter-spacing:0;opacity:.78}
 .note .dots{position:absolute;left:0;right:0;bottom:12cqw;display:flex;justify-content:center;gap:2.4cqw}
 .note .dots i{width:max(26px,9cqw);height:max(26px,9cqw);border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center}
 .note .dots svg{width:45%;height:45%;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -295,17 +298,20 @@ function jumpTo(b) {
 
 /* ---------- canvas ---------- */
 const canvas = $('#canvas');
-const NOTES = [
-  ['shelf note', 'Read slowly.<br>Underline loudly.', 0],
-  ['shelf note', 'A book a month beats a list of a hundred.', 1],
-  ['shelf note', 'Every spine here was picked on purpose.', 0],
-  ['shelf note', 'The best ones get read twice.', 1],
-  ['shelf note', 'Fewer feeds, more pages.', 0],
-  ['shelf note', 'Notes in the margin count as conversation.', 1],
-];
-const ICONS = [
-  '<i><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M14 2 7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg></i>',
-  '<i><svg viewBox="0 0 16 16"><path d="M4.5 2.5h7v11L8 11l-3.5 2.5z"/></svg></i>'
+const FILLERS = [
+  ['q', 'Habits are the compound interest of self-improvement.', 'Atomic Habits', 'James Clear'],
+  ['n', 'Read slowly.<br>Underline loudly.'],
+  ['q', 'When you want something, all the universe conspires in helping you to achieve it.', 'The Alchemist', 'Paulo Coelho'],
+  ['q', 'Seek wealth, not money or status.', 'The Almanack of Naval Ravikant', 'Eric Jorgenson'],
+  ['q', 'All problems are interpersonal relationship problems.', 'The Courage to Be Disliked', 'Kishimi & Koga'],
+  ['n', 'A book a month beats a list of a hundred.'],
+  ['q', 'Once you learn how to die, you learn how to live.', 'Tuesdays with Morrie', 'Mitch Albom'],
+  ['q', 'Realize deeply that the present moment is all you have.', 'The Power of Now', 'Eckhart Tolle'],
+  ['q', 'Nothing is original.', 'Steal Like an Artist', 'Austin Kleon'],
+  ['n', 'Every spine here was picked on purpose.'],
+  ['q', 'The supreme art of war is to subdue the enemy without fighting.', 'The Art of War', 'Sun Tzu'],
+  ['q', 'You don\'t have to understand life. You just have to live it.', 'The Midnight Library', 'Matt Haig'],
+  ['q', 'Who you are is defined by what you\'re willing to struggle for.', 'The Subtle Art of Not Giving a F*ck', 'Mark Manson'],
 ];
 const GROUPS = {
   reading: ['Reading now', n => `${n} book on the nightstand`],
@@ -325,7 +331,9 @@ function groupTile(s, books) {
   const imgs = fan.map(b => b ? `<img src="${src(b)}" alt="" loading="lazy">` : '<img alt="" style="visibility:hidden">').join('');
   return `<section class="tile grp" style="${pal()}"><div class="txt"><div class="lbl">Bookshelf</div><h2>${GROUPS[s][0]}</h2><p>${GROUPS[s][1](books.length)}</p></div><div class="fan">${imgs}</div></section>`;
 }
-const noteTile = ([l, q, ic]) => `<aside class="tile note" style="${pal()}"><div class="lbl">${l}</div><div class="q">${q}</div><div class="dots">${ICONS[ic]}</div></aside>`;
+const fillerTile = ([kind, q, book, au]) => kind === 'q'
+  ? `<aside class="tile note qt" style="${pal()}"><div class="lbl">from the shelf</div><div class="q"><span class="mk">“</span>${esc(q)}<span class="src">${esc(book)} · ${esc(au)}</span></div></aside>`
+  : `<aside class="tile note" style="${pal()}"><div class="lbl">shelf note</div><div class="q">${q}</div></aside>`;
 
 const PAL = [['#4F5DAA', '#929BDA'], ['#7B5A8F', '#B3A5D5'], ['#2E6C8C', '#88B5D0'], ['#9E5579', '#D8A8C4'], ['#33306F', '#7069B5']];
 let palI = 0;
@@ -338,7 +346,7 @@ function buildCanvas(f) {
     h += groupTile(s, g);
     g.forEach((b, i) => {
       h += bookTile(b, k++);
-      if (f === 'all' && k % 9 === 4 && n < NOTES.length) h += noteTile(NOTES[n++]);
+      if (k % 6 === 3 && n < FILLERS.length) h += fillerTile(FILLERS[n++]);
     });
   }
   canvas.innerHTML = h;
