@@ -1,12 +1,50 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-09T11:40:00+05:30",
+ "updated": "2026-12-09T11:45:00+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "firefox-dominator-27-5-green",
+   "added": "2026-12-09T11:45:00+05:30",
+   "owned": true,
+   "name": "Dominator 27.5″, Green",
+   "brand": "Firefox",
+   "cat": "Everyday",
+   "sub": "Cycling",
+   "price": 15990,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Sold by Firefox Bikes on Flipkart, ₹15,990 (listed at ₹16,990); lifetime frame warranty",
+   "desc": "A single-speed hardtail mountain bike on 27.5-inch tyres, with a steel frame, lockout front suspension, mechanical disc brakes at both ends and a quick-release front wheel. Sized for riders about 5′1″ to 5′7″.",
+   "why": "No gears to fuss with: just get on and ride. The suspension and disc brakes handle broken roads and the odd trail.",
+   "links": [
+    {
+     "store": "Flipkart",
+     "note": "Firefox Bikes · ₹15,990",
+     "url": "https://www.flipkart.com/firefox-dominator-27-5-27-5-t-inch-mountain-cycle/p/itmc5c197ba1d899?pid=CCEHJHUYNAQMVNDH"
+    },
+    {
+     "store": "Firefox Bikes",
+     "note": "Official site",
+     "url": "https://www.firefoxbikes.com/"
+    }
+   ],
+   "hero": "dominator_hero",
+   "shots": [
+    [
+     "dominator_s1",
+     2
+    ],
+    [
+     "dominator_s2",
+     0
+    ]
+   ]
+  },
   {
    "id": "field-notes-national-parks-series-c",
    "added": "2026-12-08T23:10:02+05:30",
