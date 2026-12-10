@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1EFEA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishlink">
+<title>puzzle box — wishlink</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-ext-wght-normal-rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#F1EFEA; --card:#FBFAF7; --ink:#111110; --ink2:#3a3936; --muted:#7c7871; --line:rgba(17,17,16,.10);
+  --acc:#E5481E; --blue:#2F5BD3; --green:#3D6B4F; --hl:#FFE08A;
+  --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --serif:"Instrument Serif",Georgia,serif; --hand:"Caveat","Bradley Hand",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:0 clamp(18px,4vw,40px) calc(48px + env(safe-area-inset-bottom))}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 0}
+.home{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:620;letter-spacing:-.01em}
+.home svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+.mast{padding:34px 0 18px;border-bottom:2px solid var(--ink)}
+.kick{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(54px,15vw,100px);letter-spacing:-.035em;line-height:.9;margin-top:14px}
+h1 span{font-style:normal}
+.sub{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink2);max-width:34ch}
+
+/* scoreboard */
+.board{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-radius:18px;background:var(--ink);color:#fff;overflow:hidden}
+.board div{padding:12px 14px 13px;position:relative}
+.board div+div{box-shadow:inset 1px 0 rgba(255,255,255,.12)}
+.board small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.board b{display:inline-block;margin-top:4px;font-size:26px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.board b.bump{animation:bump .6s var(--spring)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.board .flame{display:inline-block;width:16px;height:20px;margin-left:4px;vertical-align:-1px;color:#FF8A3D;transform-origin:50% 100%}
+.board .flame.hot{animation:flick 1s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) rotate(4deg)}}
+.board .flame.cold{color:rgba(255,255,255,.25)}
+.board .of{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);margin-left:3px}
+.plus{position:absolute;left:14px;top:4px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--hl);pointer-events:none;opacity:0}
+
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;padding:4px;border-radius:18px;background:rgba(17,17,16,.05)}
+.levels button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:52px;border-radius:14px;font-size:12.5px;font-weight:620;letter-spacing:-.01em;color:var(--muted);transition:background .25s,color .25s,transform .25s var(--spring)}
+.levels button:active{transform:scale(.94)}
+.levels button[aria-pressed=true]{background:var(--ink);color:#fff}
+.levels small{font-family:var(--mono);font-size:9.5px;font-weight:400;opacity:.65}
+
+/* deck */
+.deck{position:relative;margin-top:30px}
+.stagewrap{position:relative}
+.ghost{position:absolute;inset:0;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--spring)}
+.ghost.g1{transform:translateY(10px) rotate(2.2deg) scale(.97);background:#F7F4EE}
+.ghost.g2{transform:translateY(18px) rotate(-2.4deg) scale(.94);background:#F2EEE6}
+.flip{position:relative;display:grid}
+.face{grid-area:1/1;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 22px 44px -28px rgba(17,17,16,.55);padding:22px 20px 20px;display:flex;flex-direction:column;min-height:420px}
+.front{position:relative;overflow:hidden}
+.front::after{content:"?";position:absolute;right:-6px;bottom:86px;font-family:var(--serif);font-style:italic;font-size:210px;line-height:1;color:rgba(17,17,16,.045);pointer-events:none}
+.front>*{position:relative;z-index:1}
+.back{visibility:hidden;background:var(--ink);color:#fff;box-shadow:0 22px 44px -28px rgba(17,17,16,.7)}
+.dealt{animation:deal .65s var(--spring) both}
+@keyframes deal{from{opacity:0;transform:translateY(26px) scale(.92) rotate(-2deg)}}
+
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#fff}
+.lvl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.back .lvl{color:rgba(255,255,255,.6)}
+.dots{display:inline-flex;gap:2.5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.25}
+.dots i.on{opacity:1}
+.q{margin-top:18px;font-size:clamp(19px,5.2vw,23px);line-height:1.38;font-weight:580;letter-spacing:-.02em}
+.q .w{display:inline-block;opacity:0;transform:translateY(6px);animation:fade .4s var(--ease) forwards}
+@keyframes fade{to{opacity:1;transform:none}}
+.spacer{flex:1;min-height:18px}
+.hint{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease),margin .45s var(--ease)}
+.hint>div{overflow:hidden}
+.hint p{padding:12px 14px;border-radius:14px;background:#FFF4D1;font-size:15px;line-height:1.45;color:var(--ink2)}
+.hint p::before{content:"hint · ";font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.hint.open{grid-template-rows:1fr;margin-top:14px}
+.timer{display:flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.timer .tick{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;position:relative}
+.timer .tick::after{content:"";position:absolute;left:7px;top:2.5px;width:1.5px;height:6px;background:currentColor;border-radius:1px;transform-origin:50% 5.5px;animation:sweep 4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.timer b{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btns button{flex:1;height:48px;border-radius:99px;font-size:15px;font-weight:640;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s var(--spring),opacity .2s,background .2s}
+.btns button:active{transform:scale(.95)}
+.btns svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.b-hint{box-shadow:inset 0 0 0 1.5px var(--ink);flex:.7!important}
+.b-hint[disabled]{opacity:.35;pointer-events:none}
+.b-rev{background:var(--ink);color:#fff}
+.skip{align-self:center;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+
+.back .lbl{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ans{margin-top:20px}
+.ans h2{margin-top:6px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(36px,10vw,52px);line-height:1;letter-spacing:-.02em;color:var(--hl)}
+.why{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.2)}
+.why p{margin-top:6px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88)}
+.took{margin-top:14px;font-family:var(--hand);font-size:22px;color:#FFB48A;transform:rotate(-1.5deg)}
+.back .btns button{height:50px}
+.b-got{background:#3FB37A;color:#062b18}
+.b-miss{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff}
+.back .ask{margin-top:18px;text-align:center;font-size:13px;color:rgba(255,255,255,.6)}
+
+.note{margin-top:28px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.45;color:var(--ink2);display:none}
+.note.on{display:block;animation:fade .4s var(--ease) forwards}
+.note b{color:var(--ink)}
+.confetti{position:fixed;left:50%;top:40%;width:0;height:0;z-index:50;pointer-events:none}
+.confetti i{position:absolute;width:8px;height:12px;margin:-6px -4px;border-radius:2px}
+.reset{margin-top:34px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5"/></svg>wishlink</a>
+    <span class="crumb">random stuff · 05</span>
+  </div>
+
+  <header class="mast">
+    <div class="kick"><i></i>puzzle box</div>
+    <h1>thought, <span>through</span></h1>
+    <p class="sub">One puzzle at a time. Think it through before you peek; the clock is only there to keep you honest.</p>
+  </header>
+
+  <div class="board">
+    <div><small>score</small><b id="sScore">0</b><span class="plus" id="plus"></span></div>
+    <div><small>streak</small><b id="sStreak">0</b><svg class="flame cold" id="flame" viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" d="M8 0c.6 3.2 4.8 5.6 4.8 10.6A4.8 4.8 0 0 1 8 19.5a4.8 4.8 0 0 1-4.8-4.9c0-2.6 1.6-4 2.3-6 .9 1.3 1.1 2.5 1.1 2.5S8.7 8.2 8 0Z"/></svg></div>
+    <div><small>solved</small><b id="sSolved">0</b><span class="of" id="sOf">/ 0</span></div>
+  </div>
+  <div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
+
+  <div class="deck" id="deck"></div>
+  <div class="note" id="note"></div>
+
+  <button class="reset" id="reset">reset my score and progress</button>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script src="puzzles-data.js?v=20261210"></script>
+<script>
+const P=(window.PUZZLES||[]).map(p=>({lv:p[0],type:p[1],q:p[2],hint:p[3],a:p[4],why:p[5],id:hash(p[2])}));
+const LV=["all","warm-up","tricky","brain-bender"];
+const TYPE={logic:"#2F5BD3",lateral:"#E5481E",numbers:"#111110",patterns:"#3D6B4F",chance:"#8A4FC2",endless:"#A86A12"};
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=store.get("wl-puzzles",{done:{},score:0,streak:0,best:0,level:0});
+S.done=S.done||{};
+const save=()=>store.set("wl-puzzles",S);
+const dots=n=>`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- endless: freshly generated puzzles ---------- */
+function seq(terms){return terms.join(", ")+", …"}
+const GEN={
+1:[
+ ()=>{const a=R(2,40),d=R(3,13),t=[0,1,2,3,4].map(i=>a+i*d);return ["patterns","What comes next? "+seq(t),"Check the gap between neighbours.",a+5*d,`Each number goes up by ${d}.`]},
+ ()=>{const a=R(2,7),r=R(2,3),t=[0,1,2,3].map(i=>a*r**i);return ["patterns","What comes next? "+seq(t),"Divide each number by the one before it.",a*r**4,`Each number is ×${r} the one before.`]},
+ ()=>{const a=R(60,120),d=R(4,11),t=[0,1,2,3,4].map(i=>a-i*d);return ["patterns","What comes next? "+seq(t),"Is it growing or shrinking?",a-5*d,`Each number goes down by ${d}.`]},
+ ()=>{const n=R(3,9),p=R(12,45),k=R(2,5);return ["numbers",`A pack of ${n} pencils costs ₹${n*p}. How much do ${n*k} pencils cost?`,"Find the price of one pencil first.",`₹${n*p*k}`,`One pencil is ₹${p}, so ${n*k} cost ${n*k} × ₹${p} = ₹${n*p*k}.`]},
+],
+2:[
+ ()=>{const a=R(1,12),d=R(1,5),dd=R(1,4);let t=[a],g=d;for(let i=0;i<4;i++){t.push(t[t.length-1]+g);g+=dd}return ["patterns","What comes next? "+seq(t),"Write down the gaps between the numbers. Do the gaps follow a pattern?",t[4]+g,`The gaps grow by ${dd} each time (${d}, ${d+dd}, ${d+2*dd}…), so the next gap is ${g}.`]},
+ ()=>{const a=R(1,9),d=R(2,6),b=R(30,60),e=R(2,5),t=[];for(let i=0;i<3;i++){t.push(a+i*d,b-i*e)}return ["patterns","What comes next? "+seq(t),"Two patterns are taking turns.",a+3*d,`Odd positions go up by ${d} (${a}, ${a+d}, ${a+2*d}…); even positions go down by ${e}.`]},
+ ()=>{const k=R(3,5),c=R(Math.ceil(24/k),14),f=k*c,y=(k-2)*c;return ["numbers",`A mother is ${k} times as old as her daughter. In ${y} years she'll be exactly twice her daughter's age. How old are they now?`,"Call the daughter's age d and write one equation.",`Daughter ${c}, mother ${f}`,`${k}d + ${y} = 2(d + ${y}) → ${k===3?"":k-2}d = ${y} → d = ${c}.`]},
+ ()=>{const [a,b,t]=pickOne([[3,6,2],[4,12,3],[6,12,4],[10,15,6],[12,24,8],[20,30,12],[5,20,4],[6,30,5],[8,24,6],[12,36,9]]);return ["numbers",`Asha can finish a job in ${a} hours; Vik takes ${b} hours. Working together, how long do they take?`,"Add up how much of the job each does in one hour.",`${t} hours`,`Asha does 1/${a} and Vik 1/${b} per hour. Together that's 1/${t} per hour, so ${t} hours.`]},
+ ()=>{const s=R(2,6),t=[0,1,2,3,4].map(i=>(s+i)**2+1);return ["patterns","What comes next? "+seq(t),"Try subtracting 1 from each.",(s+5)**2+1,`They're square numbers plus 1: ${s}²+1, ${s+1}²+1 … ${s+5}²+1.`]},
+ ()=>{const p=pickOne([200,400,500,800,1000,1200]),u=pickOne([10,20,25,50]),d=pickOne([10,20,25,50]);const mid=p*(100+u)/100,r=Math.round(mid*(100-d))/100;return ["numbers",`A price of ₹${p} goes up ${u}%, then the new price drops ${d}%. What's the final price?`,"The second percentage is of the new, higher price.",`₹${r}`,`₹${p} + ${u}% = ₹${mid}. Then ₹${mid} − ${d}% = ₹${r}.`]},
+],
+3:[
+ ()=>{const m=R(2,3),c=pickOne([-3,-2,-1,1,2,3,5]),a=R(2,6);let t=[a];for(let i=0;i<4;i++)t.push(t[i]*m+c);return ["patterns","What comes next? "+seq(t),"Each number is built from the one before it with two operations.",t[4]*m+c,`Each term is ×${m} then ${c<0?"−":"+"}${Math.abs(c)}.`]},
+ ()=>{const a=R(1,20),d=R(1,4);let t=[a],g=d;for(let i=0;i<4;i++){t.push(t[t.length-1]+g);g*=2}return ["patterns","What comes next? "+seq(t),"Look at the gaps. How do the gaps grow?",t[4]+g,`The gaps double each time (${d}, ${2*d}, ${4*d}, ${8*d}), so the next gap is ${g}.`]},
+ ()=>{let t=[R(0,2),R(1,3),R(1,4)];while(t.length<6)t.push(t[t.length-1]+t[t.length-2]+t[t.length-3]);return ["patterns","What comes next? "+seq(t),"Fibonacci adds two numbers. What if you add more?",t[3]+t[4]+t[5],"Each number is the sum of the three before it."]},
+ ()=>{const a=R(1,5),k=R(1,6);let t=[a];for(let i=0;i<5;i++)t.push(i%2?t[i]+k:t[i]*2);return ["patterns","What comes next? "+seq(t),"Two different operations take turns.",t[5]*2,`Alternate ×2 and +${k}.`]},
+ ()=>{const b=R(5,14),k=R(2,4),x=R(1,Math.min(6,b-2)),me=k*b-(k-1)*x;return ["numbers",`${x} years ago, I was ${k} times as old as my cousin. Today I'm ${me-b} years older than him. How old are we now?`,"The age gap never changes.",`Me ${me}, cousin ${b}`,`Gap = ${me-b}. ${x} years ago: me−${x} = ${k}(c−${x}) and me = c + ${me-b} → c = ${b}.`]},
+ ()=>{const s=R(2,5),t=[0,1,2,3,4].map(i=>(s+i)**3-(s+i));return ["patterns","What comes next? "+seq(t),"Think cubes, then adjust.",(s+5)**3-(s+5),`Each term is n³ − n for n = ${s}, ${s+1}, ${s+2}…`]},
+]};
+function generate(lv){
+  const [type,q,hint,a,why]=pickOne(GEN[lv])();
+  return {lv,type,q,hint,a:String(a),why,id:"g"+Date.now().toString(36)+R(0,999),auto:true,realType:type};
+}
+
+/* ---------- deck ---------- */
+let deck=[],cur=null,t0=0,tick=null,usedHint=false,count=0,busy=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  const lv=S.level,pool=P.filter(p=>!lv||p.lv===lv);
+  const fresh=shuffle(pool.filter(p=>!S.done[p.id]));
+  const missed=shuffle(pool.filter(p=>S.done[p.id]==="miss"));
+  if(!lv){fresh.sort((a,b)=>a.lv-b.lv||0);/* gentle ramp in 'all' */ for(let i=0;i<fresh.length;i++){const j=Math.min(fresh.length-1,i+R(0,6));[fresh[i],fresh[j]]=[fresh[j],fresh[i]]}}
+  deck=[...fresh,...missed];
+  note();
+}
+function nextCard(){
+  count++;
+  if(!deck.length)build();
+  if(deck.length&&count%5!==0)return deck.shift();   /* every 5th card is a freshly made one, for variety */
+  return generate(S.level||(deck.length?deck[0].lv:R(1,3)));
+}
+function note(){
+  const lv=S.level,pool=P.filter(p=>!lv||p.lv===lv),left=pool.filter(p=>S.done[p.id]!=="got").length;
+  const n=$("#note");
+  if(!left){n.innerHTML=`<b>You've solved every hand-picked ${lv?LV[lv]+" ":""}puzzle.</b> Endless mode is on: fresh ones are made for you each time, so you won't run out.`;n.classList.add("on")}
+  else n.classList.remove("on");
+}
+function render(){
+  cur=nextCard();usedHint=false;busy=false;
+  const p=cur,col=TYPE[p.auto?"endless":p.type];
+  const no=p.auto?"∞":String(P.indexOf(p)+1).padStart(3,"0");
+  const words=esc(p.q).split(" ").map((w,i)=>`<span class="w" style="animation-delay:${180+i*22}ms">${w}</span>`).join(" ");
+  $("#deck").innerHTML=`<div class="ghost g2"></div><div class="ghost g1"></div>
+  <div class="stagewrap dealt" id="sw"><div class="flip" id="flip">
+    <section class="face front">
+      <div class="meta"><span class="no">No. ${no}</span><span class="chip" style="background:${col}">${p.auto?"endless · "+p.type:p.type}</span><span class="lvl">${dots(p.lv)}${LV[p.lv]}</span></div>
+      <p class="q">${words}</p>
+      <div class="spacer"></div>
+      <div class="hint" id="hint"><div><p>${esc(p.hint)}</p></div></div>
+      <div class="timer"><span class="tick"></span>thinking for <b id="clock">0:00</b></div>
+      <div class="btns">
+        <button class="b-hint" id="bHint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 15h5M8.5 18h3M10 2a5.5 5.5 0 0 0-3.2 10c.5.4.7 1 .7 1.6V15h5v-1.4c0-.6.3-1.2.7-1.6A5.5 5.5 0 0 0 10 2Z"/></svg>hint</button>
+        <button class="b-rev" id="bRev">reveal answer</button>
+      </div>
+      <button class="skip" id="bSkip">skip this one →</button>
+    </section>
+    <section class="face back">
+      <div class="meta"><span class="no">No. ${no}</span><span class="lvl">${dots(p.lv)}${LV[p.lv]}</span></div>
+      <div class="ans"><div class="lbl">answer</div><h2>${esc(p.a)}</h2></div>
+      <div class="why"><div class="lbl">why</div><p>${esc(p.why)}</p></div>
+      <p class="took" id="took"></p>
+      <div class="spacer"></div>
+      <p class="ask">Be honest: did you get it?</p>
+      <div class="btns">
+        <button class="b-miss" id="bMiss">not this time</button>
+        <button class="b-got" id="bGot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>got it</button>
+      </div>
+    </section>
+  </div></div>`;
+  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const el=$("#clock");if(el)el.textContent=fmt(Date.now()-t0)},1000);
+  $("#bHint").onclick=()=>{usedHint=true;$("#hint").classList.add("open");$("#bHint").disabled=true};
+  $("#bRev").onclick=reveal;
+  $("#bSkip").onclick=()=>{if(busy)return;busy=true;clearInterval(tick);fly(-1,()=>{if(!cur.auto)deck.push(cur);render()})};
+  $("#bGot").onclick=()=>grade(true);
+  $("#bMiss").onclick=()=>grade(false);
+}
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function reveal(){
+  clearInterval(tick);
+  const ms=Date.now()-t0;
+  $("#took").textContent=ms<15000?"that was quick…":`you thought for ${fmt(ms)}${usedHint?" (with a hint)":""}`;
+  const f=$("#flip");
+  f.animate([{transform:"perspective(1400px) rotateY(0)"},{transform:"perspective(1400px) rotateY(90deg)"}],{duration:260,easing:"cubic-bezier(.5,0,.9,.6)"}).onfinish=()=>{
+    f.querySelector(".front").style.visibility="hidden";f.querySelector(".back").style.visibility="visible";
+    f.animate([{transform:"perspective(1400px) rotateY(-90deg)"},{transform:"perspective(1400px) rotateY(8deg)",offset:.7},{transform:"perspective(1400px) rotateY(0)"}],{duration:520,easing:"cubic-bezier(.2,.7,.3,1)"});
+  };
+  const top=$("#deck").getBoundingClientRect().top;if(top<70||top>innerHeight*.4)scrollTo({top:scrollY+top-80,behavior:"smooth"});
+}
+function grade(got){
+  if(busy)return;busy=true;
+  const p=cur;
+  if(got){
+    const pts=usedHint?Math.max(1,p.lv-1):p.lv;
+    S.score+=pts;S.streak++;S.best=Math.max(S.best,S.streak);
+    if(!p.auto)S.done[p.id]="got";
+    floatPlus(pts);confetti();
+  }else{
+    S.streak=0;
+    if(!p.auto&&S.done[p.id]!=="got")S.done[p.id]="miss";
+    if(!p.auto)deck.push(p);
+  }
+  save();stats(got);note();
+  setTimeout(()=>fly(got?1:-1,render),got?380:120);
+}
+function fly(dir,done){
+  const w=$("#sw");if(!w){done();return}
+  w.classList.remove("dealt");
+  w.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dir*130}%,40px) rotate(${dir*16}deg)`,opacity:0}],{duration:430,easing:"cubic-bezier(.5,0,.75,.3)",fill:"forwards"}).onfinish=done;
+  document.querySelectorAll(".ghost").forEach(g=>g.style.transform="translateY(4px) rotate(0) scale(.99)");
+}
+function floatPlus(n){
+  const el=$("#plus");el.textContent="+"+n;
+  el.animate([{transform:"translateY(14px)",opacity:0},{transform:"translateY(0)",opacity:1,offset:.3},{transform:"translateY(-14px)",opacity:0}],{duration:1100,easing:"ease-out"});
+}
+function confetti(){
+  const box=$("#confetti"),cols=["#E5481E","#FFE08A","#3FB37A","#2F5BD3","#111110","#FF8A3D"];
+  for(let i=0;i<26;i++){
+    const el=document.createElement("i");el.style.background=cols[i%cols.length];box.appendChild(el);
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*130,x=Math.cos(a)*d,y=Math.sin(a)*d-60;
+    el.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*540}deg)`,opacity:1,offset:.5},{transform:`translate(${x*1.15}px,${y+180}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>el.remove();
+  }
+}
+function bump(id){const el=$(id);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function stats(got){
+  const lv=S.level,pool=P.filter(p=>!lv||p.lv===lv);
+  $("#sScore").textContent=S.score;$("#sStreak").textContent=S.streak;
+  $("#sSolved").textContent=pool.filter(p=>S.done[p.id]==="got").length;$("#sOf").textContent="/ "+pool.length;
+  const fl=$("#flame");fl.classList.toggle("hot",S.streak>=2);fl.classList.toggle("cold",S.streak===0);
+  if(got===true){bump("#sScore");bump("#sStreak");bump("#sSolved")}else if(got===false)bump("#sStreak");
+}
+function renderLevels(){
+  $("#levels").innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===S.level}" data-l="${i}">${l}<small>${i?P.filter(p=>p.lv===i).length:P.length} + ∞</small></button>`).join("");
+  $("#levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.l===S.level)return;S.level=+b.dataset.l;save();renderLevels();stats();build();count=0;fly(-1,render)});
+}
+$("#reset").onclick=()=>{if(!confirm("Reset your score and solved puzzles?"))return;S={done:{},score:0,streak:0,best:0,level:S.level};save();stats();build();count=0;render()};
+renderLevels();stats();build();render();
+</script>
+</body>
