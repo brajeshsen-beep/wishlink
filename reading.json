@@ -7,13 +7,17 @@
    "url": "https://hcokim.com/ai-design",
    "source": "hcokim.com",
    "mins": 2,
-   "summary": "A short essay arguing that AI will take over the routine production side of design rather than replace designers. Like fast fashion next to tailoring, cheap good-enough design will sit alongside crafted work, and the premium will move to whatever can't be mass-produced.",
+   "summary": "The essay argues that AI will automate the routine production side of product design rather than make designers obsolete. As with earlier mass production, cheap “good enough” design will sit alongside crafted work, and value will shift to taste and care.",
    "points": [
-    "When everyone can design fast, speed stops being an edge; taste and care become the difference.",
-    "Losing busywork (redlines, layer naming, exporting sizes) frees time to explore more ideas and get feedback sooner.",
-    "Designers who keep doing the same tasks are at risk; the ones who move up to taste and experience gain."
+    "Cheap mass-made options haven't killed premium craft elsewhere (the author cites fast fashion, quartz watches and instant coffee), and Canva didn't end demand for distinctive brands.",
+    "Taste keeps moving: once something becomes common, value shifts to what can't easily be mass-produced, and the cycle repeats.",
+    "Faster production is available to every competitor, so speed and volume stop being advantages.",
+    "Losing busywork, like redlining specs, naming layers and exporting assets in many sizes, is a gain; that time can go to exploring more ideas and faster feedback.",
+    "As with automation in farming, the work shifts rather than ends: designers who keep doing the same tasks risk displacement, while others move up to taste and experience.",
+    "The author sees AI as the next step in the steady improvement of web design since 2000."
    ],
-   "take": "A calm counterpoint to 'AI will kill design': the job moves up a level, it doesn't vanish."
+   "take": "Put your effort into taste and judgment, the parts of design that AI doesn't make cheap.",
+   "caveat": "The case rests on analogies (fashion, watches, farming) rather than evidence from design teams, in a short piece of about 450 words."
   },
   {
    "id": "noah-zender-ideas",
@@ -22,14 +26,7 @@
    "title": "Ideas — Noah Zender",
    "url": "https://www.noahzender.com/ideas",
    "source": "noahzender.com",
-   "author": "Noah Zender",
-   "summary": "A personal library of roughly 500 short idea notes by writer and product builder Noah Zender: mental models, patterns and frameworks for thinking clearly, building well and living with intention. Each entry is a one-concept page you can dip into.",
-   "points": [
-    "Grouped into themes such as decisions, learning, craft and writing, product and startups, marketing, AI, investing, psychology and leadership.",
-    "Mixes classics (first principles, margin of safety, Conway's law) with less familiar ones (regret discounting, Semmelweis reflex).",
-    "Best used as a browse-a-few-at-a-time site, not read end to end."
-   ],
-   "take": "A good place to pick up one new mental model a day."
+   "author": "Noah Zender"
   },
   {
    "id": "systems-thinking-reading-list",
@@ -39,13 +36,17 @@
    "source": "Substack",
    "author": "Monica Storss",
    "mins": 6,
-   "summary": "An entry point to systems thinking: seeing problems as connected structures of feedback loops, delays and incentives instead of one-off events. It explains why quick fixes often backfire, then lays out a beginner-friendly list of books, films and free courses.",
+   "summary": "Monica Storss introduces systems thinking: seeing problems as connected structures of feedback loops, delays and incentives rather than isolated events. Her core claim is that quick, linear fixes often create new problems, and seeing the whole system shows better places to act. She follows this with a beginner reading list.",
    "points": [
-    "Start with Donella Meadows' Thinking in Systems; then The Fifth Discipline, The Systems Bible and others.",
-    "Films like The Big Short, Moneyball and Chernobyl are each paired with a systems idea they illustrate.",
-    "Free courses from MIT and others, plus a practical first step: map one recurring frustration as a loop."
+    "Quick fixes can backfire; she gives the examples of adding road lanes or paying overtime, which can create new problems.",
+    "She lists three benefits: it moves blame from individuals to the incentives around them, it helps with “wicked problems” (complex ones with no single fix) like climate change and AI ethics, and it links technical and human views.",
+    "Leverage points, places where a small change shifts the whole system, are the central practical tool.",
+    "Books: start with Donella Meadows' Thinking in Systems, then Peter Senge's The Fifth Discipline, David Peter Stroh's Systems Thinking for Social Change, John Gall's The Systems Bible and adrienne maree brown's Emergent Strategy.",
+    "Films and TV, each tied to a systems idea: Arrival, The Big Short, The Wire, Moneyball, Jurassic Park, Temple Grandin and Chernobyl.",
+    "Free courses: MIT OCW's System Dynamics workshop, MITx's Introduction to System Dynamics, Otto Scharmer's u-lab on edX, and Johns Hopkins' Systems Thinking in Public Health on Coursera.",
+    "Storss draws on her own work in innovation education at MIT and digital transformation at HP and Intel."
    ],
-   "take": "Useful for catalog and ops work: look at the incentives and loops before blaming people or patching symptoms."
+   "take": "Read one book alongside one film, then map one recurring frustration of your own as loops, delays and incentives."
   },
   {
    "id": "harvey-frontier-marketing-org",
@@ -55,13 +56,18 @@
    "source": "Harvey blog",
    "author": "Shawn Farsai & Gabe Pereyra",
    "mins": 7,
-   "summary": "Harvey's marketing team explains how AI agents now run much of their design and video production inside Figma, connected to other tools through MCP. The core idea: treat the brand like a codebase, with shared components, written rules and parallel agent workflows, so creative output becomes repeatable at scale.",
+   "summary": "Harvey's marketing team describes how AI agents now run their design and video production from start to finish, working in Figma and connected to other tools through MCP (a standard way for AI agents to plug into apps). Their argument: when brand work rests on shared rules, reusable components and parallel workflows, agents turn creative ideas into repeatable output at scale.",
    "points": [
-    "Agents rebuilt the product's screens as a component library and codified motion rules, so one fix updates every film.",
-    "A script-to-film engine plus parallel agent 'lanes' produced 36 personalised demo films in about an hour.",
-    "Teammates request changes in a Slack thread; the agent edits in Figma and reports what needs human review."
+    "Agents rebuilt the app's screens as Figma components and codified motion rules like camera moves and click rhythm, so one fix updates every film.",
+    "A roughly 750-line JavaScript engine turns a script into a film and checks for clipped text, small type and stray pointers before human review.",
+    "Sales demos are personalised from 44 neutral flows, with scripts drawn from sales calls, CRM notes and internal chat, read by a cloned voice.",
+    "Figma allows one agent per file, so they split work into three “lane” files plus a coordinator agent: 36 films in 69 minutes, then 97 more overnight.",
+    "Brand guidelines are run like a codebase, and moved from markdown to a visual Figma library because layout is hard to describe in text.",
+    "Teammates request changes in Slack; their internal agent, Spectre, edits in Figma and flags what needs human review.",
+    "One person used about 15.6 billion tokens in 14 days."
    ],
-   "take": "A close blueprint for automating content ops: rules and components first, then agents do the volume."
+   "take": "Set up rules and reusable components first; then a small design team can produce work at a scale like engineering teams do.",
+   "caveat": "It's a company describing its own work: output quality, review effort and cost aren't measured."
   },
   {
    "id": "craftspersonship-creativity",
@@ -71,13 +77,14 @@
    "source": "anthonyhobday.com",
    "author": "Anthony Hobday",
    "mins": 1,
-   "summary": "One short chapter from a 28-chapter online book on what makes craft good, grouped by the maker, the object and the audience. This one says a maker who truly cares about the thing they're making becomes inventive: using materials in clever ways and adding small touches beyond the brief, which someone just following instructions never does.",
+   "summary": "This short chapter argues that creativity is a mark of good craftsmanship. A maker who feels personally connected to what they're making tends to invent as they go, in a way that someone who only follows instructions doesn't.",
    "points": [
-    "Creativity comes from personal investment in the object.",
-    "Small unplanned details are a sign of a maker who cares.",
-    "The rest of the book (passion, care, precision, simplicity…) is worth a browse too."
+    "Engaged makers use materials cleverly or in unexpected ways.",
+    "They add small details or variations beyond the original design, which the author reads as a sign of creative investment.",
+    "That in-the-moment invention comes from the maker's personal stake in the object."
    ],
-   "take": "A reminder for team quality: ownership is what produces the extra 5%."
+   "take": "Better work comes from people who have a personal stake in what they make, not just a brief to follow.",
+   "caveat": "At about 90 words, the chapter states the idea without examples or evidence."
   }
  ]
 }

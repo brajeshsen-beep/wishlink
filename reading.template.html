@@ -77,7 +77,10 @@ h2 a:active .go{transform:scale(.88)}
 .row.open .gist{opacity:1;transform:none}
 .gist::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
 .gist p{font-size:15px;line-height:1.55;color:var(--ink2)}
-.gist ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.gist h4{margin-top:14px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gist ul{list-style:none;margin-top:8px;display:grid;gap:8px}
+.gist .cav{margin-top:10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.gist .cav b{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
 .gist li{position:relative;padding-left:22px;font-size:14px;line-height:1.45;color:var(--ink2)}
 .gist li::before{content:attr(data-n);position:absolute;left:0;top:.2em;font-family:var(--mono);font-size:10px;color:var(--acc)}
 .gist .take{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;line-height:1.45}
@@ -104,7 +107,7 @@ footer i{color:var(--acc);font-style:normal}
   <header class="mast">
     <div class="kick"><i></i>reading list</div>
     <h1>read, <span>later</span></h1>
-    <p class="sub">Articles saved for someday and websites to explore. Tap the gist for a quick skim.</p>
+    <p class="sub">Articles saved for someday and websites to explore. Tap “the gist” on an article for a quick skim.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -147,15 +150,15 @@ function row(a, i, xs){
       <h2><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<span class="go">${arrow}</span></a></h2>
       ${a.author?`<div class="by">by ${esc(a.author)}</div>`:''}
     </div>
-    <button class="tog" aria-expanded="false">${isSite(a)?'what’s here':'the gist'}<i></i></button>
-    <div class="gw"><div><div class="gist"><p>${esc(a.summary)}</p>${pts?`<ul>${pts}</ul>`:''}${a.take?`<div class="take"><b>so what</b>${esc(a.take)}</div>`:''}</div></div></div>
+    ${a.summary?`<button class="tog" aria-expanded="false">the gist<i></i></button>
+    <div class="gw"><div><div class="gist"><p>${esc(a.summary)}</p>${pts?`<h4>key pointers</h4><ul>${pts}</ul>`:''}${a.take?`<div class="take"><b>so what</b>${esc(a.take)}</div>`:''}${a.caveat?`<div class="cav"><b>worth noting</b>${esc(a.caveat)}</div>`:''}</div></div></div>`:''}
   </article>`;
 }
 const list = document.getElementById('list');
 function setOpen(r, on){ r.classList.toggle('open', on); r.querySelector('.tog').setAttribute('aria-expanded', on); }
-function syncAll(){ const rs=[...list.querySelectorAll('.row')]; allBtn.textContent = rs.length && rs.every(r=>r.classList.contains('open')) ? 'close all' : 'open all'; }
+function syncAll(){ const rs=[...list.querySelectorAll('.row')].filter(r=>r.querySelector('.tog')); allBtn.hidden = !rs.length; allBtn.textContent = rs.length && rs.every(r=>r.classList.contains('open')) ? 'close all' : 'open all'; }
 list.addEventListener('click', e => { const t = e.target.closest('.tog'); if(!t) return; const r = t.closest('.row'); setOpen(r, !r.classList.contains('open')); syncAll(); });
-allBtn.addEventListener('click', () => { const on = allBtn.textContent==='open all'; list.querySelectorAll('.row').forEach(r => setOpen(r, on)); syncAll(); });
+allBtn.addEventListener('click', () => { const on = allBtn.textContent==='open all'; list.querySelectorAll('.row').forEach(r => r.querySelector('.tog') && setOpen(r, on)); syncAll(); });
 function draw(){
   const xs = cur==='site' ? web : art;
   list.innerHTML = xs.length ? xs.map((a,i)=>row(a,i,xs)).join('')
