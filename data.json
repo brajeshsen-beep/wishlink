@@ -8,6 +8,52 @@
  },
  "wishes": [
   {
+   "id": "casio-g-shock-gbd-200sm-1a5",
+   "added": "2026-12-10T19:31:00+05:30",
+   "name": "G-Shock GBD-200SM-1A5",
+   "brand": "Casio",
+   "cat": "Wear",
+   "sub": "Watch",
+   "price": 12995,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Casio India lists it at ₹12,995 MRP (code G1195). Sold out on Casio's Bhawar online store right now, and it's known to be hard to find, so watch for a restock",
+   "desc": "A G-Squad sports watch from Casio's Vital Bright series: a see-through orange-red resin case on a grey strap, a sharp memory-in-pixel display, step and run tracking (distance, pace, calories) from a built-in motion sensor, and Bluetooth sync with the Casio Watches app. 200 m water resistant, 58 g, and about two years on a coin cell.",
+   "why": "Proper G-Shock toughness in a light case that tracks your runs and steps without needing a charge every few days. The translucent colourway is the fun one in the range.",
+   "links": [
+    {
+     "store": "Casio India",
+     "note": "Official · ₹12,995 MRP",
+     "url": "https://www.casio.com/in/watches/gshock/product.GBD-200SM-1A5/"
+    },
+    {
+     "store": "Bhawar Casio Store",
+     "note": "Casio's online store · sold out now",
+     "url": "https://casiostore.bhawar.com/products/casio-g-shock-gbd-200sm-1a5dr-digital-mens-watch"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=casio+gbd-200sm-1a5dr"
+    }
+   ],
+   "hero": "gbd200_hero",
+   "shots": [
+    [
+     "gbd200_s1",
+     2
+    ],
+    [
+     "gbd200_s2",
+     2
+    ],
+    [
+     "gbd200_s3",
+     2
+    ]
+   ]
+  },
+  {
    "id": "firefox-dominator-27-5-green",
    "added": "2026-12-09T11:45:00+05:30",
    "owned": true,
