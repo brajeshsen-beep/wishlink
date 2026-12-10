@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "fix-your-entire-life-in-1-day",
+   "added": "2026-12-10T19:30:00+05:30",
+   "title": "How to fix your entire life in 1 day",
+   "url": "https://x.com/thedankoe/status/2010751592346030461",
+   "source": "X",
+   "author": "Dan Koe",
+   "mins": 23,
+   "summary": "Dan Koe argues that resolutions fail because people change their actions but not who they are. Every behaviour serves a goal, often a hidden one like avoiding judgement, so lasting change means changing the goals and self-image underneath.",
+   "points": [
+    "Adopt the lifestyle that produces an outcome before you reach it; willpower alone slides back once the push fades.",
+    "Behaviour always aims at something: procrastinating may shield you from judgement, staying in a dull job may buy safety. Change the goal and behaviour follows.",
+    "Identity is a loop of goal, attention, action, habit and 'I'm the type of person who…'; changing means no longer defending the old self-image.",
+    "Borrowing from cybernetics, he defines intelligence as getting what you want: set a goal, act, check where you are, adjust, persist.",
+    "His one-day protocol: in the morning, picture an ordinary day 5 and 10 years on if nothing changes (the 'anti-vision'), then a 3-year vision; through the day, phone reminders asking 'what am I avoiding right now?'; at night, one-line anti-vision and vision plus 1-year, 1-month and daily goals.",
+    "Run it like a game: vision is how you win, anti-vision the stakes, the yearly goal the mission, the monthly project the boss fight, daily tasks the quests."
+   ],
+   "take": "The useful part is the diagnosis: ask what your current habits really get you, then set goals strong enough to replace that payoff.",
+   "caveat": "His claims about stages of ego development and a formula for success are stated as fact but rest on frameworks and his own observation."
+  },
+  {
    "id": "remember-everything-you-learn",
    "added": "2026-12-10T16:44:59+05:30",
    "title": "How To Remember Everything You Learn",
