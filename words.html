@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1EFEA">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wishlink">
+<title>word roulette — wishlink</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#F1EFEA; --card:#FBFAF7; --ink:#111110; --ink2:#3a3936; --muted:#7c7871; --line:rgba(17,17,16,.10);
+  --acc:#E5481E; --blue:#2F5BD3; --green:#3D6B4F; --hl:#FFE08A;
+  --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --serif:"Instrument Serif",Georgia,serif; --hand:"Caveat","Bradley Hand",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:0 clamp(18px,4vw,40px) calc(48px + env(safe-area-inset-bottom))}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 0}
+.home{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:620;letter-spacing:-.01em}
+.home svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+.mast{padding:34px 0 18px;border-bottom:2px solid var(--ink)}
+.kick{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(54px,15vw,100px);letter-spacing:-.035em;line-height:.9;margin-top:14px}
+h1 span{font-style:normal}
+.sub{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink2);max-width:34ch}
+.stats{display:flex;gap:18px;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.stats b{color:var(--ink);font-weight:500;display:inline-block}
+.stats b.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.45);color:var(--acc)}}
+
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:16px;padding:4px;border-radius:18px;background:rgba(17,17,16,.05)}
+.levels button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:52px;border-radius:14px;font-size:12.5px;font-weight:620;letter-spacing:-.01em;color:var(--muted);transition:background .25s,color .25s,transform .25s var(--spring)}
+.levels button:active{transform:scale(.94)}
+.levels button[aria-pressed=true]{background:var(--ink);color:#fff}
+.levels small{font-family:var(--mono);font-size:9.5px;font-weight:400;opacity:.65}
+.dots{display:inline-flex;gap:2.5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.25}
+.dots i.on{opacity:1}
+
+/* wheel */
+.stage{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:34px auto 0}
+.rim{position:absolute;inset:-12px;border-radius:50%;background:var(--ink);box-shadow:0 22px 40px -18px rgba(17,17,16,.55)}
+.bulbs{position:absolute;inset:-12px}
+.bulbs i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFE7B0;opacity:.35}
+.spinning .bulbs i{animation:blink .36s steps(1) infinite}
+.spinning .bulbs i:nth-child(odd){animation-delay:.18s}
+.landed .bulbs i{animation:blink .14s steps(1) 6}
+@keyframes blink{0%{opacity:1;box-shadow:0 0 8px 2px rgba(255,214,120,.8)}50%{opacity:.25;box-shadow:none}}
+.wclip{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform:translateZ(0)}
+.wheel{position:absolute;inset:0;will-change:transform;transform:rotate(0deg)}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel text{font-family:var(--mono);font-size:8.6px;font-weight:500;letter-spacing:.09em;fill:#fff}
+.hub{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);box-shadow:0 0 0 5px var(--ink),0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;z-index:3;transition:transform .25s var(--spring)}
+.hub:active{transform:translate(-50%,-50%) scale(.92)}
+.hub span{display:block;line-height:1}
+.hub small{display:block;font-size:8.5px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.spinning .hub{pointer-events:none}
+.landed .hub{animation:hubpop .6s var(--spring)}
+@keyframes hubpop{40%{transform:translate(-50%,-50%) scale(1.14)}}
+.pointer{position:absolute;left:50%;top:-24px;width:34px;height:44px;margin-left:-17px;z-index:4;transform-origin:50% 12px}
+.pointer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.confetti{position:absolute;left:50%;top:0;width:0;height:0;z-index:5;pointer-events:none}
+.confetti i{position:absolute;width:8px;height:12px;margin:-6px -4px;border-radius:2px}
+
+.spinbtn{display:flex;margin:34px auto 0;height:52px;padding:0 26px;align-items:center;gap:10px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:640;letter-spacing:-.01em;transition:transform .25s var(--spring),opacity .2s}
+.spinbtn:active{transform:scale(.95)}
+.spinbtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.spinning ~ .spinbtn,.spinbtn[disabled]{opacity:.35;pointer-events:none}
+.spinning ~ .spinbtn svg{animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* card */
+.card{position:relative;margin-top:30px;background:var(--card);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -26px rgba(17,17,16,.45);padding:24px 22px 22px;overflow:hidden}
+.card.empty{text-align:center;padding:38px 22px}
+.card.empty p{font-family:var(--hand);font-size:27px;line-height:1.1;color:var(--ink2)}
+.card.empty small{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card.in{animation:cardin .6s var(--spring) both}
+@keyframes cardin{from{opacity:0;transform:translateY(40px) scale(.94) rotate(-1.5deg)}}
+.chip{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:99px;color:#fff;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.chip i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8}
+.cnt{position:absolute;right:22px;top:28px;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+.cnt .dots{color:var(--ink)}
+.word{margin-top:16px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(48px,14vw,76px);line-height:.95;letter-spacing:-.025em;word-break:break-word}
+.word span{display:inline-block;animation:drop .55s var(--spring) both}
+@keyframes drop{from{opacity:0;transform:translateY(.45em) rotate(-10deg)}}
+.pron{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pron b{font-weight:500;color:var(--ink)}
+.say{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:10.5px;color:var(--ink)}
+.say svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.say.on{background:var(--ink);color:#fff}
+.blk{margin-top:18px;opacity:0;transform:translateY(10px);animation:fade .5s var(--ease) forwards}
+@keyframes fade{to{opacity:1;transform:none}}
+.lbl{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mean{margin-top:6px;font-size:18px;line-height:1.4;font-weight:560;letter-spacing:-.015em}
+.ex{margin-top:6px;font-size:16.5px;line-height:1.5;color:var(--ink2);padding-left:14px;border-left:3px solid var(--acc)}
+.ex mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 85%/0% 45%;color:var(--ink);font-weight:620;transition:background-size .7s var(--ease) .9s}
+.ex.go mark{background-size:100% 45%}
+.inst{margin-top:6px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.inst s{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.turn{margin-top:18px;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--acc);transform:rotate(-1.5deg)}
+.acts{display:flex;gap:8px;margin-top:20px}
+.acts button{flex:1;height:46px;border-radius:99px;font-size:14.5px;font-weight:620;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s var(--spring),background .2s,color .2s}
+.acts button:active{transform:scale(.95)}
+.acts svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.keep{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.keep.on{background:var(--acc);color:#fff;box-shadow:none}
+.keep.on svg{fill:currentColor}
+.keep.pop svg{animation:heart .5s var(--spring)}
+@keyframes heart{40%{transform:scale(1.6)}}
+.again{background:var(--ink);color:#fff}
+
+/* kept */
+.kept{margin-top:40px}
+.kept h3{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kept h3 i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{height:38px;padding:0 15px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--serif);font-style:italic;font-size:20px;letter-spacing:-.01em;animation:fade .4s var(--ease) forwards;opacity:0;transform:translateY(6px)}
+.chips button:active{transform:scale(.95)}
+.none{margin-top:14px;font-size:14px;color:var(--muted)}
+.reset{margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5"/></svg>wishlink</a>
+    <span class="crumb">random stuff · 04</span>
+  </div>
+
+  <header class="mast">
+    <div class="kick"><i></i>word roulette</div>
+    <h1>said, <span>better</span></h1>
+    <p class="sub">Spin for a word worth using. Read it, say it out loud, then slip it into one conversation or note today.</p>
+    <div class="stats"><span><b id="sSeen">0</b> / <span id="sTotal">0</span> explored</span><span><b id="sKept">0</b> kept</span></div>
+  </header>
+  <div class="levels" id="levels" role="group" aria-label="Level"></div>
+
+  <div class="stage" id="stage">
+    <div class="rim"></div>
+    <div class="bulbs" id="bulbs"></div>
+    <div class="wclip"><div class="wheel" id="wheel"></div></div>
+    <div class="pointer" id="pointer"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43 4.5 17A13 13 0 1 1 29.5 17Z" fill="#E5481E" stroke="#F1EFEA" stroke-width="2.5" stroke-linejoin="round"/><circle cx="17" cy="13" r="4.2" fill="#F1EFEA"/></svg></div>
+    <div class="confetti" id="confetti"></div>
+    <button class="hub" id="hub" aria-label="Spin the wheel"><span>SPIN<small>tap me</small></span></button>
+  </div>
+  <button class="spinbtn" id="spinbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7M16.5 3v3.6h-3.6"/></svg>spin a word</button>
+
+  <section id="cardSlot"><div class="card empty"><p>the wheel picks a theme,<br>you get a word ↑</p><small id="emptyNote">8 themes · 3 levels</small></div></section>
+
+  <section class="kept">
+    <h3><i></i>words I kept</h3>
+    <div class="chips" id="chips"></div>
+  </section>
+  <button class="reset" id="reset">start fresh (clears explored + kept)</button>
+</div>
+
+<script src="words-data.js?v=20261210"></script>
+<script>
+const CATS=[
+  ["work","at work","#111110"],["people","describing people","#E5481E"],["ideas","ideas & thinking","#2F5BD3"],["feelings","feelings","#3D6B4F"],
+  ["flair","writing flair","#111110"],["everyday","everyday talk","#E5481E"],["moments","tricky situations","#2F5BD3"],["playful","playful ones","#3D6B4F"]];
+const LV=["all levels","beginner","intermediate","advanced"];
+const W=window.WORDS||[];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let seen=new Set(store.get("wl-words-seen",[])), kept=store.get("wl-words-kept",[]), level=store.get("wl-words-level",0);
+const dots=n=>`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+const inLevel=w=>!level||w[1]===level;
+
+/* build wheel */
+const N=CATS.length, SEG=360/N, R=96;
+const pt=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+let svg='<svg viewBox="-100 -100 200 200" aria-hidden="true">';
+CATS.forEach((c,i)=>{
+  const [x1,y1]=pt(i*SEG,R),[x2,y2]=pt((i+1)*SEG,R);
+  svg+=`<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${c[2]}" stroke="#F1EFEA" stroke-width="1.6"/>`;
+  svg+=`<text transform="rotate(${i*SEG+SEG/2-90})" x="34" y="0" dominant-baseline="central">${c[0].toUpperCase()}</text>`;
+});
+svg+='<circle r="96" fill="none" stroke="#F1EFEA" stroke-width="1.6"/></svg>';
+$("#wheel").innerHTML=svg;
+const bulbs=$("#bulbs");
+for(let i=0;i<24;i++){const a=i*15*Math.PI/180,r=47.2,el=document.createElement("i");el.style.left=(50+r*Math.sin(a))+"%";el.style.top=(50-r*Math.cos(a))+"%";bulbs.appendChild(el)}
+
+function stats(bumpWhich){
+  const pool=W.filter(inLevel);
+  $("#sTotal").textContent=pool.length;
+  $("#sSeen").textContent=pool.filter(w=>seen.has(w[2])).length;$("#sKept").textContent=kept.length;
+  if(bumpWhich){const el=$(bumpWhich);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+}
+
+/* spin */
+const stage=$("#stage"),wheel=$("#wheel"),pointer=$("#pointer");
+let rot=0,busy=false,current=null;
+const easeOut=t=>1-Math.pow(1-t,4);
+function spin(){
+  if(busy)return;busy=true;
+  stage.classList.remove("landed");stage.classList.add("spinning");
+  const target=Math.floor(Math.random()*N);
+  const jitter=(Math.random()-.5)*SEG*.7;
+  const want=-(target*SEG+SEG/2)+jitter;
+  const delta=360*5+(((want-rot)%360)+360)%360;
+  const from=rot,to=rot+delta,dur=4200+Math.random()*700,t0=performance.now();
+  let lastSeg=Math.floor(((-from%360)+360)%360/SEG*2);
+  function frame(now){
+    const t=Math.min(1,(now-t0)/dur),r=from+delta*easeOut(t);
+    wheel.style.transform=`rotate(${r}deg)`;
+    const s=Math.floor(((-r%360)+360)%360/SEG*2); /* tick twice per segment (on pegs) */
+    if(s!==lastSeg){lastSeg=s;pointer.animate([{transform:"rotate(0)"},{transform:"rotate(-22deg)",offset:.3},{transform:"rotate(0)"}],{duration:160,easing:"ease-out"})}
+    if(t<1)requestAnimationFrame(frame);else{rot=to;land(target)}
+  }
+  requestAnimationFrame(frame);
+}
+function land(ci){
+  stage.classList.remove("spinning");stage.classList.add("landed");
+  confetti(CATS[ci][2]);
+  const pool=W.filter(w=>w[0]===ci&&inLevel(w));
+  const fresh=pool.filter(w=>!seen.has(w[2]));
+  const pick=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length||pool.length))];
+  const isNew=!seen.has(pick[2]);
+  seen.add(pick[2]);store.set("wl-words-seen",[...seen]);
+  setTimeout(()=>{show(pick);stats(isNew?"#sSeen":null);busy=false},380);
+}
+function confetti(col){
+  const box=$("#confetti"),cols=[col,"#E5481E","#FFE08A","#111110","#2F5BD3","#3D6B4F"];
+  for(let i=0;i<22;i++){
+    const el=document.createElement("i");el.style.background=cols[i%cols.length];box.appendChild(el);
+    const a=(Math.random()*160-80)*Math.PI/180,d=60+Math.random()*110;
+    const x=Math.sin(a)*d,y=-Math.cos(a)*d*.8;
+    el.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*540}deg)`,opacity:1,offset:.55},{transform:`translate(${x*1.2}px,${y+140}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>el.remove();
+  }
+}
+
+/* card */
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(w,scroll=true){
+  current=w;
+  const [ci,lv,word,pron,pos,mean,ex,inst]=w,c=CATS[ci];
+  const letters=[...word].map((ch,i)=>`<span style="animation-delay:${i*38}ms">${esc(ch)}</span>`).join("");
+  const exHtml=esc(ex).replace(/\*(.+?)\*/,"<mark>$1</mark>");
+  const on=kept.includes(word);
+  const d0=word.length*38;
+  $("#cardSlot").innerHTML=`<article class="card in">
+    <span class="chip" style="background:${c[2]}"><i></i>${c[1]}</span>
+    <span class="cnt">${dots(lv)}${LV[lv]}</span>
+    <h2 class="word" aria-label="${esc(word)}">${letters}</h2>
+    <div class="pron"><span><b>${esc(pron)}</b></span><span>${esc(pos)}</span>${"speechSynthesis" in window?`<button class="say" id="say"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L9 13V3L5.1 6zM11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>hear it</button>`:""}</div>
+    <div class="blk" style="animation-delay:${d0+120}ms"><div class="lbl">means</div><p class="mean">${esc(mean)}</p></div>
+    <div class="blk" style="animation-delay:${d0+300}ms"><div class="lbl">use it like this</div><p class="ex" id="ex">${exHtml}</p></div>
+    <div class="blk" style="animation-delay:${d0+480}ms"><div class="lbl">say it instead of</div><p class="inst"><s>${esc(inst)}</s> → <b>${esc(word)}</b></p></div>
+    <p class="turn blk" style="animation-delay:${d0+700}ms">your turn: use it once today ✎</p>
+    <div class="acts blk" style="animation-delay:${d0+800}ms">
+      <button class="keep${on?" on":""}" id="keep"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5S3 12.3 3 7.6A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 7 1.6c0 4.7-7 8.9-7 8.9z"/></svg><span>${on?"kept":"keep it"}</span></button>
+      <button class="again" id="again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7M16.5 3v3.6h-3.6"/></svg>spin again</button>
+    </div></article>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("#ex").classList.add("go")));
+  $("#keep").onclick=toggleKeep;
+  $("#again").onclick=()=>{window.scrollTo({top:stage.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});setTimeout(spin,450)};
+  const sb=$("#say");if(sb)sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-GB";u.rate=.85;sb.classList.add("on");u.onend=()=>sb.classList.remove("on");speechSynthesis.speak(u)}catch(e){}};
+  if(scroll){const top=$("#cardSlot").getBoundingClientRect().top+scrollY-70;if(top>scrollY+innerHeight*.35)window.scrollTo({top,behavior:"smooth"})}
+}
+function toggleKeep(){
+  const w=current[2],btn=$("#keep");
+  if(kept.includes(w))kept=kept.filter(x=>x!==w);else kept.unshift(w);
+  store.set("wl-words-kept",kept);
+  const on=kept.includes(w);btn.classList.toggle("on",on);btn.querySelector("span").textContent=on?"kept":"keep it";
+  btn.classList.remove("pop");void btn.offsetWidth;if(on)btn.classList.add("pop");
+  renderKept();stats("#sKept");
+}
+function renderKept(){
+  const el=$("#chips");
+  if(!kept.length){el.innerHTML='<p class="none">Tap “keep it” on a word you want to come back to.</p>';return}
+  el.innerHTML=kept.map((w,i)=>`<button data-w="${esc(w)}" style="animation-delay:${Math.min(i,12)*30}ms">${esc(w)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const w=W.find(x=>x[2]===b.dataset.w);if(w)show(w)});
+}
+$("#hub").onclick=spin;$("#spinbtn").onclick=spin;
+$("#reset").onclick=()=>{if(!confirm("Clear explored and kept words?"))return;seen=new Set();kept=[];store.set("wl-words-seen",[]);store.set("wl-words-kept",[]);renderKept();stats()};
+function renderLevels(){
+  $("#levels").innerHTML=LV.map((l,i)=>`<button aria-pressed="${i===level}" data-l="${i}">${i?l:"all"}<small>${i?W.filter(w=>w[1]===i).length:W.length} words</small></button>`).join("");
+  $("#levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=+b.dataset.l;store.set("wl-words-level",level);renderLevels();stats("#sTotal")});
+}
+$("#emptyNote").textContent=`${W.length} words · 8 themes · 3 levels`;
+renderLevels();renderKept();stats();
+</script>
+</body>
