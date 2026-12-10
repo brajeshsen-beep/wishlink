@@ -59,6 +59,7 @@ h1 span{font-style:normal}
 .meta .no{color:var(--ink);font-weight:500}
 .meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
 .meta .done{color:#1F7A4D}
+.meta .site{color:var(--acc)}
 h2{margin-top:10px;font-size:clamp(23px,5.6vw,30px);font-weight:680;letter-spacing:-.035em;line-height:1.08}
 h2 a{display:inline}
 h2 .go{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:-.12em;border-radius:50%;background:var(--acc);color:#fff;transition:transform .3s var(--ease)}
@@ -95,7 +96,7 @@ footer i{color:var(--acc);font-style:normal}
   <header class="mast">
     <div class="kick"><i></i>reading list</div>
     <h1>read, <span>later</span></h1>
-    <p class="sub">Articles saved for someday. Each one comes with the gist, so a skim is enough.</p>
+    <p class="sub">Articles saved for someday. Each one comes with the gist, so a skim is enough. Websites to explore live here too.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -117,7 +118,8 @@ document.getElementById('stats').innerHTML =
   `<span><b>${arts.length}</b> saved</span><span><b>${unread}</b> unread</span>` +
   (arts.length ? `<span><b>${arts.reduce((s,a)=>s+(a.mins||0),0)}</b> min total</span>` : '');
 
-const F = [['all','All',arts.length],['unread','Unread',unread],['read','Read',arts.length-unread]];
+const sites = arts.filter(a => a.kind==='site').length;
+const F = [['all','All',arts.length],['unread','Unread',unread],['read','Read',arts.length-unread]].concat(sites?[['site','Websites',sites]]:[]);
 let cur = 'all';
 const fEl = document.getElementById('filters');
 function drawFilters(){
@@ -130,15 +132,15 @@ function card(a, i){
   const src = a.source || host(a.url);
   const pts = (a.points||[]).map((p,k) => `<li data-n="${String(k+1).padStart(2,'0')}">${esc(p)}</li>`).join('');
   return `<article class="art" style="animation-delay:${Math.min(i,8)*50}ms">
-    <div class="meta"><span class="no">${n}</span><span>${esc(src)}</span>${a.mins?`<i class="dot"></i><span>${a.mins} min read</span>`:''}<i class="dot"></i><span>saved ${day(a.added)}</span>${a.read?'<i class="dot"></i><span class="done">✓ read</span>':''}</div>
+    <div class="meta"><span class="no">${n}</span><span>${esc(src)}</span>${a.kind==='site'?'<i class="dot"></i><span class="site">website to explore</span>':a.mins?`<i class="dot"></i><span>${a.mins} min read</span>`:''}<i class="dot"></i><span>saved ${day(a.added)}</span>${a.read?'<i class="dot"></i><span class="done">✓ read</span>':''}</div>
     <h2><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<span class="go">${arrow}</span></a></h2>
     ${a.author?`<div class="by">by ${esc(a.author)}</div>`:''}
-    <div class="gist"><h3>the gist</h3><p>${esc(a.summary)}</p>${pts?`<ul>${pts}</ul>`:''}${a.take?`<div class="take"><b>so what</b>${esc(a.take)}</div>`:''}</div>
+    <div class="gist"><h3>${a.kind==='site'?'what’s here':'the gist'}</h3><p>${esc(a.summary)}</p>${pts?`<ul>${pts}</ul>`:''}${a.take?`<div class="take"><b>so what</b>${esc(a.take)}</div>`:''}</div>
   </article>`;
 }
 function draw(){
   const list = document.getElementById('list');
-  const show = arts.filter(a => cur==='all' || (cur==='read' ? a.read : !a.read));
+  const show = arts.filter(a => cur==='all' || (cur==='site' ? a.kind==='site' : cur==='read' ? a.read : !a.read));
   list.innerHTML = show.length ? show.map(card).join('')
     : `<div class="empty"><div class="big">${arts.length ? 'nothing here' : 'nothing saved yet'}</div><p>${arts.length ? 'Try another filter.' : 'Send an article link in chat and it lands here,<br>with a summary you can skim.'}</p></div>`;
 }
