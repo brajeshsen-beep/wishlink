@@ -58,3 +58,11 @@ if bj.exists() and not inline:
     page = (ROOT / "books.template.html").read_text().replace("/*__BOOKS__*/", json.dumps(books, ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "books.html").write_text(page)
     print(f"books.html: {len(books['books'])} books")
+
+# Reading list (Random stuff · 03): reading.json + reading.template.html -> reading.html
+rj = ROOT / "reading.json"
+if rj.exists() and not inline:
+    reading = json.loads(rj.read_text())
+    page = (ROOT / "reading.template.html").read_text().replace("/*__READING__*/", json.dumps(reading, ensure_ascii=False).replace("</", "<\\/"))
+    (ROOT / "reading.html").write_text(page)
+    print(f"reading.html: {len(reading['articles'])} articles")
