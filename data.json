@@ -1,12 +1,53 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-09T11:45:00+05:30",
+ "updated": "2026-12-11T12:11:00+05:30",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "amazon-kindle-paperwhite-12th-gen",
+   "added": "2026-12-11T12:11:00+05:30",
+   "name": "Kindle Paperwhite (12th gen, 16 GB), Black",
+   "brand": "Amazon",
+   "cat": "Tech",
+   "sub": "Reading",
+   "price": 20999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Sold by Amazon.in at ₹20,999 today (MRP ₹21,999). It has dropped to ₹16,999 during sales, so worth waiting for one",
+   "desc": "Amazon's thinnest and fastest Paperwhite: a 7-inch, 300 ppi glare-free E Ink screen with page turns about 25% quicker than before, an adjustable warm light and dark mode, 16 GB of storage, IPX8 waterproofing and a battery that lasts up to 12 weeks. It weighs 211 g and charges over USB-C.",
+   "why": "A screen for books and nothing else: no notifications, easy on the eyes at night, and light enough to read lying down. It would make a real dent in the to-read pile on the bookshelf.",
+   "links": [
+    {
+     "store": "Amazon.in",
+     "note": "₹20,999 · MRP ₹21,999",
+     "url": "https://www.amazon.in/dp/B0DKTZ6592"
+    },
+    {
+     "store": "PriceBefore",
+     "note": "Amazon price history · low ₹16,999",
+     "url": "https://www.pricebefore.com/new-amazon-kindle-paperwhite-16-gb-b0dktz6592-m905578.html"
+    }
+   ],
+   "hero": "kindlepw_hero",
+   "shots": [
+    [
+     "kindlepw_s1",
+     2
+    ],
+    [
+     "kindlepw_s2",
+     0
+    ],
+    [
+     "kindlepw_s3",
+     0
+    ]
+   ]
+  },
   {
    "id": "casio-g-shock-gbd-200sm-1a5",
    "added": "2026-12-10T19:31:00+05:30",
