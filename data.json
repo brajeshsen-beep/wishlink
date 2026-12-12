@@ -8,6 +8,48 @@
  },
  "wishes": [
   {
+   "id": "hoto-autocare-air-duster-vacuum",
+   "added": "2026-12-12T22:10:00+05:30",
+   "name": "AutoCare 4-in-1 Air Duster & Vacuum",
+   "brand": "HOTO",
+   "cat": "Home",
+   "sub": "Cleaning",
+   "price": 10867,
+   "orig": null,
+   "india": "in",
+   "stock": false,
+   "indiaNote": "Sold by HOTO India at ₹10,867 (MRP ₹14,670) with a 12-month India warranty. Sold out right now, so watch for a restock",
+   "desc": "A cordless grey tube about the size of a soda can stacked twice (17 cm, 352 g) that vacuums, blows, inflates and vacuum-seals. A 96,000 RPM brushless motor gives up to 20,000 Pa of suction, with three levels and a boost on one button. Comes with five snap-on nozzles, a pop-open dust cup, and charges over USB-C.",
+   "why": "One tool for the crumbs in the car, the dust in the keyboard and the pool float on holiday, and it lives in the glove box. It replaces cans of compressed air for good.",
+   "links": [
+    {
+     "store": "HOTO India",
+     "note": "₹10,867 · MRP ₹14,670 · sold out",
+     "url": "https://www.hoto.life/products/hoto-autocare-air-duster-vacuum"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=hoto+autocare+air+duster+vacuum"
+    }
+   ],
+   "hero": "hotoautocare_hero",
+   "shots": [
+    [
+     "hotoautocare_s1",
+     2
+    ],
+    [
+     "hotoautocare_s2",
+     2
+    ],
+    [
+     "hotoautocare_s3",
+     0
+    ]
+   ]
+  },
+  {
    "id": "clapbox-cb50-cajon-black",
    "added": "2026-12-12T10:36:00+05:30",
    "name": "CB50 Adjustable Snare Cajón, Black",
