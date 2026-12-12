@@ -1,12 +1,53 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-11T12:11:00+05:30",
+ "updated": "2026-12-12",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "aluminium-perpetual-desk-calendar",
+   "added": "2026-12-12T09:18:00+05:30",
+   "name": "Perpetual Desk Calendar, Aluminium",
+   "brand": "Unbranded",
+   "cat": "Home",
+   "sub": "Workspace",
+   "price": 114,
+   "orig": "₹66–114 on Alibaba, before shipping",
+   "india": "import",
+   "indiaNote": "Not stocked by Indian stores. Alibaba sellers list it at ₹66–114 a piece with 5-day dispatch; shipping to India is extra and may cost more than the calendar",
+   "desc": "A thin, folding aluminium desk calendar. A plate with the weekdays printed along the top and a grid of holes slides sideways over printed dates, so the right numbers show through for any month, and a small tab shows the month name. No pages, no batteries, and it folds flat.",
+   "why": "A calendar that never expires: one slide at the start of each month and it is right again, for every year after. A quiet metal object for the desk that turns the first of the month into a small ritual.",
+   "links": [
+    {
+     "store": "Alibaba",
+     "note": "₹66–114 a piece · shipping extra",
+     "url": "https://www.alibaba.com/trade/search?SearchText=aluminum+perpetual+desk+calendar"
+    },
+    {
+     "store": "UChange Promo",
+     "note": "$3.65 · custom-print maker",
+     "url": "https://uchangepromo.com/products/ultra-thin-aluminum-alloy-desktop-perpetual-calendar"
+    }
+   ],
+   "hero": "permcal_hero",
+   "shots": [
+    [
+     "permcal_s1",
+     2
+    ],
+    [
+     "permcal_s2",
+     0
+    ],
+    [
+     "permcal_s3",
+     0
+    ]
+   ]
+  },
   {
    "id": "amazon-kindle-paperwhite-12th-gen",
    "added": "2026-12-11T12:11:00+05:30",
