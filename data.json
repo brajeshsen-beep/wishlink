@@ -8,6 +8,52 @@
  },
  "wishes": [
   {
+   "id": "clapbox-cb50-cajon-black",
+   "added": "2026-12-12T10:36:00+05:30",
+   "name": "CB50 Adjustable Snare Cajón, Black",
+   "brand": "Clapbox",
+   "cat": "Everyday",
+   "sub": "Music",
+   "price": 4512,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Made in India by Clapbox (New Delhi). About ₹4,512 on Flipkart (MRP ₹14,500, 69% off, the same discount Amazon.in shows). Bajaao is out of stock",
+   "desc": "A box drum you sit on and play with your hands: an oak-wood front panel (the tapa) on a solid MDF body, 50 × 30 × 30 cm and about 4 kg. Three sets of snare wires sit inside, and a knob on the side tightens or loosens them, from a crisp snare crack to a snare-off, bass-heavy thump. Big feet keep it steady.",
+   "why": "A whole drum kit in one quiet box that doubles as a seat. Easy to pick up with no lessons, loud enough for a jam with friends, and it works with just your hands, anywhere in the house.",
+   "links": [
+    {
+     "store": "Amazon.in",
+     "note": "69% off · Amazon's Choice",
+     "url": "https://amzn.in/d/08FXoWqf"
+    },
+    {
+     "store": "Flipkart",
+     "note": "₹4,512 · MRP ₹14,500 · 4.4★ (1,820)",
+     "url": "https://www.flipkart.com/clapbox-cb50-cajons/p/itmcadd8d4d2e666"
+    },
+    {
+     "store": "Bajaao",
+     "note": "Out of stock",
+     "url": "https://www.bajaao.com/products/clapbox-cb50-adjustable-cajon-oakwood"
+    }
+   ],
+   "hero": "clapbox_hero",
+   "shots": [
+    [
+     "clapbox_s1",
+     2
+    ],
+    [
+     "clapbox_s2",
+     2
+    ],
+    [
+     "clapbox_s3",
+     2
+    ]
+   ]
+  },
+  {
    "id": "aluminium-perpetual-desk-calendar",
    "added": "2026-12-12T09:18:00+05:30",
    "name": "Perpetual Desk Calendar, Aluminium",
