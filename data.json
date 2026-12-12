@@ -8,6 +8,47 @@
  },
  "wishes": [
   {
+   "id": "hoto-3-6v-screwdriver-toolset",
+   "added": "2026-12-12T22:12:00+05:30",
+   "name": "3.6V Screwdriver Tool Set, 17 pieces",
+   "brand": "HOTO",
+   "cat": "Home",
+   "sub": "Tools",
+   "price": 9854,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "In stock at HOTO India, ₹9,854 (MRP ₹13,303), with a 12-month India warranty",
+   "desc": "A grey carry case that opens like a book to hold a 3.6V cordless screwdriver (three torque levels, ring light around the tip) with 10 steel bits, plus a claw hammer with a magnetic nail starter, needle-nose pliers, an adjustable spanner, a 3 m self-locking tape and a utility knife. The design has won iF and Red Dot awards and is sold at the MoMA Design Store.",
+   "why": "Every small job at home, from hanging a frame to tightening a cycle wheel, in one case that's nice enough to leave out on a shelf instead of hiding in a drawer.",
+   "links": [
+    {
+     "store": "HOTO India",
+     "note": "₹9,854 · MRP ₹13,303 · in stock",
+     "url": "https://www.hoto.life/products/hoto-3-6v-screwdriver-toolset"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=hoto+3.6v+screwdriver+tool+set"
+    }
+   ],
+   "hero": "hototoolset_hero",
+   "shots": [
+    [
+     "hototoolset_s1",
+     2
+    ],
+    [
+     "hototoolset_s2",
+     0
+    ],
+    [
+     "hototoolset_s3",
+     0
+    ]
+   ]
+  },
+  {
    "id": "hoto-autocare-air-duster-vacuum",
    "added": "2026-12-12T22:10:00+05:30",
    "name": "AutoCare 4-in-1 Air Duster & Vacuum",
