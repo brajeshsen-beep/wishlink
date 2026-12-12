@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "28-best-articles-moritz",
+   "added": "2026-12-12T21:43:00+05:30",
+   "title": "The 28 Best Articles I've Ever Read",
+   "url": "https://x.com/MoritzW42/status/2131528568395997514",
+   "source": "X",
+   "author": "Moritz Wallawitsch",
+   "mins": 3,
+   "summary": "RemNote co-founder Moritz Wallawitsch lists the 28 blog posts he rates highest, sorted into seven themes with a one-line takeaway each. He keeps updating it.",
+   "points": [
+    "Startups is the biggest section: Khosla on hiring to remove your biggest risks, seed rounds that close in 2–4 weeks, Bill Gurley's ten-point marketplace test, and marketplaces as sellers of lower transaction costs.",
+    "Status: Kevin Simler treats status like money, each community with its own currency; Eugene Wei says social networks sell status users earn through skill.",
+    "Life: time seems to speed up with age as novelty fades; David Deutsch argues beauty is objective, since flowers made for insects please people too.",
+    "Epistemology: an idea wins only if no criticism of it is left unanswered; the author argues LLMs can't create new knowledge because they rely on induction.",
+    "Economics: Marc Andreessen says regulation stops AI from causing overall unemployment; another essay says good systems make bad rulers cheap to replace.",
+    "Biography: Mona Simpson's eulogy for Steve Jobs, and Sequoia's Don Valentine testing everything with 'Why? Who cares? So what?'",
+    "Love: dating apps earn most from users who keep paying, which works against them finding someone."
+   ],
+   "take": "A ready-made reading queue: the one-liners help you pick which pieces deserve your time, with startups and marketplaces the richest part.",
+   "caveat": "It's one person's list; 7 of the 28 are his own posts, and he plugs his own bookmarking app, Understand."
+  },
+  {
    "id": "most-lucrative-ai-business-2027",
    "added": "2026-12-12T09:17:00+05:30",
    "title": "The most lucrative AI business to start in 2027",
