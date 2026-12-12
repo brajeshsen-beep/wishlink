@@ -8,6 +8,52 @@
  },
  "wishes": [
   {
+   "id": "nuuk-lit-pro-dusk-blue",
+   "added": "2026-12-12T22:15:00+05:30",
+   "name": "LĪT PRO Rechargeable Table Fan, Dusk Blue",
+   "brand": "Nuuk",
+   "cat": "Home",
+   "sub": "Appliances",
+   "price": 3999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "Indian brand. ₹3,999 on nuuk.in (MRP ₹5,499) in Dusk Blue or Serene Grey; Nordic White is sold out. Also at Vijay Sales",
+   "desc": "A cordless table fan with a 9-inch head on a stem that pulls up to about 50 cm, so it works on a desk or as a short floor fan. An 8,000 mAh battery runs it for up to 20 hours on low, two quiet BLDC motors give five speeds plus a breeze-like wave mode, and it swings 120° on its own. The grille doubles as a mood light, and a small magnetic puck works as the remote. Charges over USB-C and can top up your phone.",
+   "why": "A fan that follows you around the house with no cable, stays whisper-quiet at night, and keeps working through a power cut. It won a Red Dot design award in 2026, so it looks good left out.",
+   "links": [
+    {
+     "store": "Nuuk",
+     "note": "Official · ₹3,999 · MRP ₹5,499",
+     "url": "https://nuuk.in/products/lit-pro-rechargeable-table-fan-with-prolift-adjustable-stem-and-mood-light"
+    },
+    {
+     "store": "Vijay Sales",
+     "note": "Dusk Blue",
+     "url": "https://www.vijaysales.com/p/257336/nuuk-lit-pro-rechargeable-table-fan-20-hrs-run-time-8000-mah-battery-super-silent-bldc-motor-120-auto-oscillation-type-c-charging-3-mood-lights-9-inch-wireless-fan-with-magnetic-remote-fn121427dbr-dusk-blue"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=nuuk+lit+pro+table+fan"
+    }
+   ],
+   "hero": "nuuklitpro_hero",
+   "shots": [
+    [
+     "nuuklitpro_s1",
+     2
+    ],
+    [
+     "nuuklitpro_s2",
+     2
+    ],
+    [
+     "nuuklitpro_s3",
+     0
+    ]
+   ]
+  },
+  {
    "id": "hoto-3-6v-screwdriver-toolset",
    "added": "2026-12-12T22:12:00+05:30",
    "name": "3.6V Screwdriver Tool Set, 17 pieces",
