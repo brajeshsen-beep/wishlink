@@ -8,6 +8,57 @@
  },
  "wishes": [
   {
+   "id": "xiaomi-beard-trimmer-2",
+   "added": "2026-12-14T12:22:00+05:30",
+   "name": "Beard Trimmer 2",
+   "brand": "Xiaomi",
+   "cat": "Everyday",
+   "sub": "Personal care",
+   "price": 1999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "₹1,999 on mi.com and Flipkart (MRP ₹3,499), in stock. Also at Croma and Amazon.in",
+   "desc": "A matte-black cordless trimmer with self-sharpening stainless-steel blades and a rotary dial for 40 length settings in 0.5 mm steps (0.5–20 mm across two combs). It runs 90 minutes on a charge, charges over USB-C (5 minutes gives about 12 minutes of trimming), shows battery on an LED display, has a travel lock, and is IPX7 waterproof so the whole body rinses under the tap.",
+   "why": "Precise stubble control from a dial instead of fiddly clip-on combs, a phone charger instead of a proprietary one, and a body you can just wash. At ₹1,999 it's an easy upgrade.",
+   "links": [
+    {
+     "store": "Xiaomi India",
+     "note": "Official · ₹1,999",
+     "url": "https://www.mi.com/in/product/xiaomi-beard-trimmer-2/"
+    },
+    {
+     "store": "Flipkart",
+     "note": "₹1,999 · MRP ₹3,499",
+     "url": "https://www.flipkart.com/mi-beard-trimmer-2-90-min-runtime-40-length-settings/p/itm482585e48ba9b"
+    },
+    {
+     "store": "Croma",
+     "note": "Product page",
+     "url": "https://www.croma.com/xiaomi-trimmer-2-rechargeable-corded-cordless-dry-trimmer-for-beard-moustache-with-40-length-settings-for-men-90mins-runtime-ipx7-waterproof-black-/p/306991"
+    },
+    {
+     "store": "Amazon.in",
+     "note": "Search listings",
+     "url": "https://www.amazon.in/s?k=xiaomi+beard+trimmer+2"
+    }
+   ],
+   "hero": "mibeard2_hero",
+   "shots": [
+    [
+     "mibeard2_s1",
+     2
+    ],
+    [
+     "mibeard2_s2",
+     0
+    ],
+    [
+     "mibeard2_s3",
+     0
+    ]
+   ]
+  },
+  {
    "id": "nuuk-lit-pro-dusk-blue",
    "added": "2026-12-12T22:15:00+05:30",
    "name": "LĪT PRO Rechargeable Table Fan, Dusk Blue",
