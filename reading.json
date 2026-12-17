@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "42-favorite-books-moritz",
+   "added": "2026-12-17T20:22:00+05:30",
+   "title": "My 42 Favorite Books",
+   "url": "https://scalingknowledge.substack.com/p/my-42-favorite-books",
+   "source": "Scaling Knowledge (Substack)",
+   "author": "Moritz Wallawitsch",
+   "mins": 7,
+   "summary": "Moritz Wallawitsch lists the 42 books by authors who most changed how he thinks, each with a one-line reason. It leans towards startups, science and clear thinking, led by David Deutsch's The Beginning of Infinity, his all-time favourite.",
+   "points": [
+    "Deutsch tops it twice: The Beginning of Infinity, the base for much of his blog, and The Fabric of Reality, on why human understanding has no limit.",
+    "Startups and tech: Zero to One, The Founders, The PayPal Wars, The Power Law (his best VC history), The Nvidia Way and The Upstarts.",
+    "Thinking and science: Magee's easy route into Karl Popper, Being Logical, The Art of Thinking Clearly (his first self-help read, at 15), and Science Fictions on flawed research.",
+    "Economics and societies: Basic Economics, How Innovation Works, Peak Human, plus Startup Nation and Shimon Peres's memoir on Israel.",
+    "Best in their field, he says: Klinkenborg on writing, An Elegant Puzzle on engineering management, Yu-kai Chou on gamification.",
+    "Sci-fi: Vinge's Rainbows End and Ted Chiang's stories; he quit Accelerando 70% in.",
+    "Ends with eight books he dropped, including Sapiens for its pessimism."
+   ],
+   "take": "A ready-made shortlist for a to-read shelf, with a reason per book; strongest on startups, science and thinking clearly.",
+   "caveat": "One founder's taste with a clear lean (pro-markets, optimistic about progress); the one-liners say why he liked a book more than what's in it."
+  },
+  {
    "id": "aditya-singh-tweets",
    "added": "2026-12-17T13:39:00+05:30",
    "kind": "site",
