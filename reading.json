@@ -1,7 +1,6 @@
 {
  "articles": [
   {
-<<<<<<< HEAD
    "id": "42-favorite-books-moritz",
    "added": "2026-12-17T20:22:00+05:30",
    "title": "My 42 Favorite Books",
@@ -53,8 +52,6 @@
    "caveat": "It's one person's list; 7 of the 28 are his own posts, and he plugs his own bookmarking app, Understand."
   },
   {
-=======
->>>>>>> 347def3 (Add Clapbox CB50 cajón (black) to wishes)
    "id": "most-lucrative-ai-business-2027",
    "added": "2026-12-12T09:17:00+05:30",
    "title": "The most lucrative AI business to start in 2027",

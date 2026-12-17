@@ -8,7 +8,6 @@
  },
  "wishes": [
   {
-<<<<<<< HEAD
    "id": "xiaomi-beard-trimmer-2",
    "added": "2026-12-14T12:22:00+05:30",
    "name": "Beard Trimmer 2",
@@ -189,8 +188,6 @@
    ]
   },
   {
-=======
->>>>>>> 347def3 (Add Clapbox CB50 cajón (black) to wishes)
    "id": "clapbox-cb50-cajon-black",
    "added": "2026-12-12T10:36:00+05:30",
    "name": "CB50 Adjustable Snare Cajón, Black",
@@ -2090,8 +2087,4 @@
    "added": "2026-12-08T18:40:00+05:30"
   }
  ]
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 347def3 (Add Clapbox CB50 cajón (black) to wishes)
