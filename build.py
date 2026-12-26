@@ -49,7 +49,7 @@ out.write_text(html)
 xs = data.get("experiences", [])
 print(f"{out.name}: {out.stat().st_size/1e3:.0f} KB · {len(data['wishes'])} wishes · ₹{sum(w['price'] for w in data['wishes']):,} · {len(xs)} experiences ({sum(1 for x in xs if x.get('done'))} done)")
 
-# Books page (Random stuff · 02): books.json + books.template.html -> books.html
+# Books page (Random stuff · 01): books.json + books.template.html -> books.html
 bj = ROOT / "books.json"
 if bj.exists() and not inline:
     books = json.loads(bj.read_text())
@@ -59,7 +59,7 @@ if bj.exists() and not inline:
     (ROOT / "books.html").write_text(page)
     print(f"books.html: {len(books['books'])} books")
 
-# Reading list (Random stuff · 03): reading.json + reading.template.html -> reading.html
+# Reading list (Random stuff · 02): reading.json + reading.template.html -> reading.html
 rj = ROOT / "reading.json"
 if rj.exists() and not inline:
     reading = json.loads(rj.read_text())
