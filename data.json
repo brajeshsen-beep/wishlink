@@ -1,12 +1,48 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-12",
+ "updated": "2026-12-26",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "fieldwrks-sidewalk-backpack-dad-brown",
+   "added": "2026-12-26T17:59:00+05:30",
+   "name": "Sidewalk Backpack, Dad Brown",
+   "brand": "Fieldwrks",
+   "cat": "Everyday",
+   "sub": "Bags",
+   "price": 3899,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "₹3,899 on getfieldwrks.com (MRP ₹6,999), in stock. ₹3,799 if you prepay by UPI or card",
+   "desc": "A 26-litre everyday backpack in water-resistant nylon, brown with an orange base and green drawcords. It weighs 700 g and has a padded sleeve for laptops up to 15.6 in, a wide-opening main compartment with a bright orange lining, a front pocket big enough for headphones, two drawcord bottle pockets and a luggage sleeve.",
+   "why": "It holds a full workday, slides onto a suitcase handle for trips, and weighs very little. The brown and orange make a nice change from the usual black laptop bag.",
+   "links": [
+    {
+     "store": "Fieldwrks",
+     "note": "Official · ₹3,899",
+     "url": "https://getfieldwrks.com/products/sidewalk-backpack?variant=52553185919266"
+    }
+   ],
+   "hero": "sidewalk_hero",
+   "shots": [
+    [
+     "sidewalk_s1",
+     2
+    ],
+    [
+     "sidewalk_s2",
+     0
+    ],
+    [
+     "sidewalk_s3",
+     2
+    ]
+   ]
+  },
   {
    "id": "xiaomi-beard-trimmer-2",
    "added": "2026-12-14T12:22:00+05:30",
