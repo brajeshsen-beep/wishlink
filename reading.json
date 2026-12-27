@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "claude-duet-mastered-aiedge",
+   "added": "2026-12-27T19:47:00+05:30",
+   "title": "Claude Duet, Mastered (FULL GUIDE)",
+   "url": "https://x.com/aiedge_/status/2133217756925575558",
+   "source": "X",
+   "author": "AI Edge",
+   "mins": 2,
+   "summary": "A setup-and-prompts guide to Claude Duet, Anthropic's AI agent that works across your connected apps. AI Edge argues it is the most proactive agent available, and shows how to use it as an assistant, a multi-project worker and a tool builder.",
+   "points": [
+    "Setup takes about two minutes: open claude.ai/duet or the app, sign in, and connect work apps such as Gmail, Calendar, Drive and Slack. Existing connections, memory and Skills carry over.",
+    "As an assistant, it can scan 14 days of email, calendar and meeting notes for promises you haven't kept, then draft the documents and replies. The sample prompt forbids sending without approval.",
+    "Give each project its own channel and split the work into tasks that run side by side; finished files appear under Make.",
+    "It can build small tools from your data, such as an email-priority widget or a one-page brief before each external meeting.",
+    "It has its own cloud browser for sites without a connector, and you can take over a step. Clear sensitive information before handing it back.",
+    "It's included in Pro, Max, Ultra and eligible Team plans, but not in the UK, EEA or Switzerland. Background work counts toward usage limits, and apps are checked periodically, not in real time."
+   ],
+   "take": "Start with the 14-day commitments prompt, and keep the article's guardrails: ask for sources, and allow nothing to be sent or published without your approval.",
+   "caveat": "The \"most proactive\" claim is enthusiasm, with no tests or comparisons shown; the promotional credits end on 8 January 2027."
+  },
+  {
    "id": "koyomi-drex",
    "added": "2026-12-17T20:49:00+05:30",
    "kind": "site",
