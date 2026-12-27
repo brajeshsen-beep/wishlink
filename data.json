@@ -1,12 +1,48 @@
 {
  "owner": "Brajesh",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "fx": {
   "USD": 93,
   "EUR": 108,
   "CHF": 109
  },
  "wishes": [
+  {
+   "id": "portronics-mopcop-ultra",
+   "added": "2026-12-27T20:00:00+05:30",
+   "name": "Mopcop Ultra",
+   "brand": "Portronics",
+   "cat": "Home",
+   "sub": "Cleaning",
+   "price": 2999,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "₹2,999 on portronics.com (MRP ₹4,999), in stock",
+   "desc": "A cordless handheld vacuum that also works as an air blower. It has 18,000 Pa of suction, three speeds, a 0.5-litre dust bin and a washable HEPA filter. It charges over USB-C and comes with a storage dock, an extension hose, brushes, blower tips and a small floor mop head.",
+   "why": "One small tool for car seats, sofa corners and a dusty keyboard, and everything parks on a single dock. Expect about 50 minutes on low, or 14 on full power.",
+   "links": [
+    {
+     "store": "Portronics",
+     "note": "Official · ₹2,999",
+     "url": "https://www.portronics.com/products/mopcop-ultra"
+    }
+   ],
+   "hero": "mopcop_hero",
+   "shots": [
+    [
+     "mopcop_s1",
+     2
+    ],
+    [
+     "mopcop_s2",
+     0
+    ],
+    [
+     "mopcop_s3",
+     0
+    ]
+   ]
+  },
   {
    "id": "fieldwrks-sidewalk-backpack-dad-brown",
    "added": "2026-12-26T17:59:00+05:30",
