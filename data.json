@@ -8,6 +8,42 @@
  },
  "wishes": [
   {
+   "id": "portronics-torque-x",
+   "added": "2026-12-27T20:01:00+05:30",
+   "name": "Torque X Pressure Washer",
+   "brand": "Portronics",
+   "cat": "Home",
+   "sub": "Cleaning",
+   "price": 5499,
+   "orig": null,
+   "india": "in",
+   "indiaNote": "₹5,499 on portronics.com (MRP ₹6,999), in stock, with a 12-month warranty",
+   "desc": "A cordless pressure washer shaped like a drill, with a handle that folds away. It draws water from a bucket or a standard 2-litre bottle, sprays at 1.5 MPa, and has a rotating nozzle with five patterns, from a sharp jet to a soft shower. It has three speeds, a small battery display and USB-C charging.",
+   "why": "You can wash the bike, car or balcony without a tap or power point nearby. It claims up to 70 minutes on a charge, then folds small enough for a shelf.",
+   "links": [
+    {
+     "store": "Portronics",
+     "note": "Official · ₹5,499",
+     "url": "https://www.portronics.com/products/torque-x"
+    }
+   ],
+   "hero": "torquex_hero",
+   "shots": [
+    [
+     "torquex_s1",
+     2
+    ],
+    [
+     "torquex_s2",
+     0
+    ],
+    [
+     "torquex_s3",
+     0
+    ]
+   ]
+  },
+  {
    "id": "portronics-mopcop-ultra",
    "added": "2026-12-27T20:00:00+05:30",
    "name": "Mopcop Ultra",
